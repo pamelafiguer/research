@@ -276,7 +276,21 @@ The command in `colab.yaml` `run` (normally `run_all.py`) must:
 - print progress as `#PROG {json}` lines (level, n, total, desc), which the
   notebook draws as a live text bar per level (count, %, rate, time left) that
   keeps its last state when saved. Never print widget bars: they are saved at
-  0 % and hide what ran;
+  0 % and hide what ran. Four rules decide whether that bar is useful:
+  - **One bar per `level`.** When two bars must coexist, use a new `level`
+    (`epoch LSTM`, `epoch TFT`), never a new `desc`.
+  - **`desc` stays fixed within a phase.** The renderer restarts its clock when
+    `desc` changes, so a `desc` that varies per item reports `0.0/s` and
+    `left ?`. The varying label belongs in your own `[FIT] …` / `[SAVE] …` line:
+    `prog("model", i, n, spec.id)` prints `11/14 79% 0.0/s elapsed 00:00 left ?`;
+    `prog("model", i, n, "fitting configurations")` prints a real rate and ETA.
+  - **`n` is the global counter** over `total`, emitted once before the loop
+    starts (the clock needs a start) and always for the last unit (the bar closes).
+  - **Print the stage's `timings.yaml` estimate before it starts**, so the bar has
+    a denominator from the first second even when no unit has finished yet.
+
+  Behaviour under test: `tests/test_colab_runtime.py`. Reference emitter:
+  `papers/c17-2026/experiments/_progress.py`;
 - never keep every downloaded or computed chunk in memory until the end of a
   loop; release each one once written (Colab free has ~12 GB of RAM);
 - stop at the first failed stage and mark the rest `not_run`;
