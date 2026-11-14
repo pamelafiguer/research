@@ -1,0 +1,147 @@
+---
+title: "Subseasonal Air Temperature Forecasting in the Central Andes via Thermal Anomaly Decomposition, Gradient Boosting Models, Long Short-Term Memory Networks, and Temporal Fusion Transformer"
+format:
+  elsevier-cas-pdf:
+    keep-tex: true
+  elsevier-cas-docx: {}
+# journal.* lives at the top level (not under a single format) so that BOTH
+# targets see it: the PDF template reads $journal.*$, and cas-docx.lua builds
+# the Word front matter from it.
+journal:
+  name: "Engineering Applications of Artificial Intelligence"
+  issn: "0952-1976"
+  publisher: "Elsevier"
+  short-title: "Subseasonal temperature forecasting in the Central Andes"
+  cite-style: authoryear
+  formatting: doubleblind
+  corresponding:
+    - mark: cor1
+      text: "Corresponding author"
+author:
+  - name: "Moisés Evangelista Gamarra"
+    affiliation: "Servicio Nacional de Adiestramiento en Trabajo Industrial, Perú"
+    email: "mevangelistag@senati.pe"
+    orcid: "0009-0002-5382-1390"
+    corresponding: true
+    note: "cor1"
+  - name: "Daniel Antony Chura Revilla"
+    affiliation: "SENATI, Perú"
+    email: "1539307@senati.pe"
+    orcid: "0009-0009-6936-0120"
+  - name: "Pamela Estefani Figueroa Rosas"
+    affiliation: "SENATI, Perú"
+    email: "1546935@senati.pe"
+    orcid: "0009-0007-6100-9382"
+abstract: |
+  Pending: to be written once the experimental results are available. Maximum
+  250 words, and it must state the AI contribution separately from the
+  engineering application (EAAI desk-reject gate).
+keywords:
+  - subseasonal temperature forecasting
+  - high-Andean climate
+  - gradient boosting
+  - Temporal Fusion Transformer
+  - leakage-free evaluation
+  - Central Andes
+bibliography: references.bib
+---
+
+<!--
+  PAPER SKELETON — c17-2026.
+  Repo conventions (see AGENTS.md):
+  - Citations: [@bibtex_key], never hand-written [1]/[2].
+  - Do NOT write a "# References" section: Quarto generates it from references.bib.
+  - Equations: $$ ... $$ (native LaTeX), never as an image.
+  - Section numbering: added by the journal template; do not write "I.", "A.".
+  - Figures: files live in `media/`; every figure gets an id `{#fig-label}` after
+    its caption and is registered in manifest.yaml under figures[].
+  - No number, table or claim enters this file until its source exists in
+    outputs/ and is listed in manifest.yaml under claims[].
+-->
+
+# Introduction
+
+<!--
+  Gap → objective → contribution. End with an explicit, enumerated list of
+  contributions. State the AI contribution and the engineering application in
+  separate sentences: the abstract, introduction and conclusion are where the
+  desk-reject gate is applied.
+-->
+
+# Related work
+
+<!--
+  Subseasonal-to-seasonal temperature forecasting; statistical post-processing
+  versus learned forecasters; gradient-boosted trees on tabular climate
+  features; deep sequence models (LSTM) and attention-based multi-horizon
+  models (TFT); evaluation of long-horizon forecasts under serial dependence.
+-->
+
+# Materials and methods
+
+## Study area and observations
+
+<!-- Huayao station (IGP), Junín, Peru, 3329 m a.s.l.; hourly series 2018–2025. -->
+
+## Target definition and thermal anomaly decomposition
+
+<!-- Predictand, horizon H = 720 h, decomposition into thermal anomalies. -->
+
+## Forecasters
+
+### Gradient boosting models
+
+<!-- LightGBM, XGBoost, CatBoost; feature blocks A (wind), B (T-dependent), C (anomaly). -->
+
+### LSTM
+
+### Temporal Fusion Transformer
+
+### Reference forecasters
+
+<!-- Climatology, daily persistence. -->
+
+## Leakage-free evaluation protocol
+
+<!-- Temporal windows, origin calendar (corrected and original), anti-leakage test. -->
+
+## Ablation and sensitivity design
+
+<!-- 2x2x2 ablation; precipitation policy sensitivity. -->
+
+## Statistical analysis
+
+<!-- DM-HLN on 12 windows, paired block bootstrap, within-window MBB, Holm correction. -->
+
+# Results
+
+<!-- Every number comes from outputs/ and is registered in manifest.yaml claims[]. -->
+
+# Discussion
+
+# Conclusion
+
+# CRediT authorship contribution statement
+
+<!-- Moisés Evangelista Gamarra: Conceptualization, Methodology, Software,
+Validation, Formal analysis, Investigation, Data curation, Writing – original
+draft, Writing – review & editing, Visualization, Supervision, Project
+administration. Daniel Antony Chura Revilla: ... Pamela Estefani Figueroa
+Rosas: ... — confirm the exact roles with the authors before submission. -->
+
+# Declaration of competing interest
+
+The authors declare that they have no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+# Data availability
+
+<!-- EAAI requires a data statement (Option C: the dataset is deposited and cited). -->
+<!-- Pending: dataset DOI / repository once the reproducibility package is archived. -->
+
+# Declaration of generative AI and AI-assisted technologies
+
+<!-- Pending: complete with the tools actually used, per Elsevier policy. -->
+
+# Acknowledgements
+
+<!-- Pending. -->

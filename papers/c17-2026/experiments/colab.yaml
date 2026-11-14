@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Jerremi Aron Chancan Labajos
+# Colab spec for c17-2026. The notebook is generated from this file:
+#   python scripts/paper_notebook.py --slug c17-2026
+# Never edit notebooks/experiments.ipynb by hand. Rules: COLAB.md (repo root).
+
+title: "c17-2026: Subseasonal air temperature forecasting in the Central Andes via thermal anomaly decomposition, gradient boosting, long short-term memory networks and a Temporal Fusion Transformer"
+drive_folder: paper-code/c17-2026 # MyDrive/<drive_folder>/{code,data,outputs}
+
+# required | optional | none. Stage 03 recommends a GPU (T4, tens of minutes)
+# but runs on CPU (roughly 2-3x slower); nothing else needs one.
+gpu: optional
+
+# Installed once per runtime (cell 2); same set as requirements.txt.
+# Never list torch: Colab ships a CUDA build (COLAB.md).
+pip: [lightgbm==4.6.0, xgboost==3.4.1, catboost==1.2.10, scikit-learn==1.6.1, pyarrow, pyyaml, joblib]
+
+# Commands run in order before the pipeline (cell 2); a non-zero exit stops the
+# notebook. setup = verify the input CSV and its SHA-256, naming the Drive path
+# when it is missing. probes = seconds-long checks of what stage 03 depends on.
+setup:
+  - [colab_run.py, --check-data]
+probes: []
+
+# The pipeline entry point (cell 3). It must accept --mode full|smoke, --force,
+# --only STAGE..., --from/--to, and report failures through _colab_runtime
+# (COLAB.md, "The pipeline contract").
+run: [colab_run.py]
+report: []
+# figures: outputs/steps/03_deep_models/figures/*.png, outputs/steps/05_figures/figures/*.png
+
+# Files hashed into every stage fingerprint (paths under data/ or outputs/).
+state_inputs:
+  - data/raw/huayao_hourly_2018_2025.csv
+# Code hashed into every fingerprint besides the stage file itself (globs).
+shared_modules: ["_*.py", "src/*.py", "config.yaml"]
+# First stage whose work changes in smoke mode (EXP_FAST=1); earlier stages are
+# shared by smoke and full runs. 01 is cheap and identical in both modes.
+smoke_from: 02_boosted_trees
+
+# Stage -> what it writes, shown in notebooks/README.md.
+stages:
+  01_integrity: outputs/steps/01_integrity/artefactos_entrenamiento.json
+  02_boosted_trees: outputs/steps/02_boosted_trees/predicciones_largas.parquet
+  03_deep_models: outputs/steps/03_deep_models/predicciones_combinadas_fases2_3.parquet
+  04_statistics: outputs/steps/04_statistics/tables/T00_index.csv
+  05_figures: outputs/steps/05_figures/figures/Fig15_LightGBM_vs_TFT.png

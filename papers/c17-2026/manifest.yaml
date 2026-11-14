@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Jerremi Aron Chancan Labajos
+# papers/c17-2026/manifest.yaml
+# Single source of truth for this paper's metadata. Does NOT duplicate author
+# data: it references authors/<id>.yaml by id only.
+
+paper: c17-2026
+title: "Subseasonal Air Temperature Forecasting in the Central Andes via Thermal Anomaly Decomposition, Gradient Boosting Models, Long Short-Term Memory Networks, and Temporal Fusion Transformer"
+
+# --- Editorial target ---
+journal: engineering-applications-of-artificial-intelligence          # must exist under templates/journals/<journal>/
+internal_code: "C17-2026" # institutional code (empty "" if none)
+
+# --- Funding / institution ---
+institution: "SENATI"
+funding: "This work was funded by SENATI, Peru (Project C17-2026)."             # exact text for the paper's Funding section
+
+# --- Authors (id + role + order for THIS paper only) ---
+# Full details (name, orcid, email, affiliation) live in authors/<id>.yaml
+authors:
+  - id: moises
+    role: corresponding
+    order: 1
+  - id: chura
+    role: author
+    order: 2
+  - id: pamela
+    role: author
+    order: 3
+
+# --- Claims: verifiable statements made by the paper ---
+# Each claim anchors a number/result in the text to its origin in the pipeline,
+# so paper-refs and the reviewers can audit that nothing was fabricated.
+# Empty until the pipeline runs: a claim enters here only with a real source.
+claims: []
+
+# --- Figures: registry of each figure and its origin ---
+figures: []
+
+# --- Colab ---
+# MyDrive/paper-code/c17-2026/{code,data,outputs}
+drive_folder: paper-code/c17-2026
+zenodo_title: "Subseasonal air temperature forecasting in the Central Andes via thermal anomaly decomposition, gradient boosting models, LSTM and Temporal Fusion Transformer: code and Colab notebook"
+
+# --- Zenodo archive (populated by paper_zenodo.py) ---
+# zenodo_status: draft | published
+# zenodo_doi: "10.5281/zenodo.XXXX"        # only after --publish/--yes
+# zenodo_deposit_id: XXXX
+# zenodo_draft_url: "https://zenodo.org/deposit/XXXX"   # draft only
+# zenodo_reserved_doi: "10.5281/zenodo.XXXX"            # draft only
+# zenodo_record_url: "https://zenodo.org/records/XXXX" # published only
+# zenodo_version: "1.0.0"
