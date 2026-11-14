@@ -228,3 +228,6 @@ papers/*/experiments/skills-lock.json
 # ---- Browser/agent scratch (machine-local) ----
 # Playwright MCP dumps console logs and page snapshots on every session.
 .playwright-mcp/
+
+# pnpm store (machine-local, never part of the repo)
+.pnpm-store/
