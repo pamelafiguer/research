@@ -286,13 +286,42 @@ local function metadata_filter(meta)
     if formatting ~= '' and formatting ~= 'none' then
       options[#options + 1] = formatting
     end
+    -- singleblind/doubleblind: the class hides the authors on the page; the
+    -- templates read cas-blind to keep them out of the PDF metadata as well.
+    if formatting:match('blind$') then
+      meta['cas-blind'] = true
+    end
     if to_string(journal['cite-style']) == 'authoryear' then
-      meta['biblio-style'] = pandoc.MetaString('cas-model2-names')
+      -- journal.biblio-style picks a shipped variant, e.g.
+      -- cas-model2-names-etal (six authors, then "et al.").
+      local style = to_string(journal['biblio-style'])
+      meta['biblio-style'] = pandoc.MetaString(style ~= '' and style or 'cas-model2-names')
+    end
+  end
+
+  -- Optional per-paper overrides (absent = the sample's behaviour):
+  --   journal.equations: centered  -> drop fleqn (display equations centred)
+  --   journal.natbib-options: "..." -> replace authoryear,longnamesfirst, e.g.
+  --     "authoryear" when the journal wants "et al." from the first citation.
+  local natbib_options = NATBIB_OPTIONS
+  if journal ~= nil and type(journal) == 'table' then
+    if to_string(journal['equations']) == 'centered' then
+      local kept = {}
+      for _, option in ipairs(options) do
+        if option ~= 'fleqn' then
+          kept[#kept + 1] = option
+        end
+      end
+      options = kept
+    end
+    local custom = to_string(journal['natbib-options'])
+    if custom ~= '' then
+      natbib_options = custom
     end
   end
 
   meta = set_class_options(meta, options)
-  meta['natbiboptions'] = pandoc.MetaString(NATBIB_OPTIONS)
+  meta['natbiboptions'] = pandoc.MetaString(natbib_options)
   meta = normalize_authors(meta)
   meta = set_short_authors(meta)
   return meta
@@ -309,6 +338,11 @@ local CROSSREF_PREFIXES = {
 }
 
 local function crossref_cites(cite)
+  if type(FORMAT) ~= 'string' or FORMAT:find('latex', 1, true) == nil then
+    -- docx: leave @fig-x/@tbl-x/@sec-x to Quarto's crossref, which renders
+    -- them as text ("Figure 1"); raw LaTeX would be dropped by the writer.
+    return nil
+  end
   local refs = {}
   for _, citation in ipairs(cite.citations) do
     -- Quarto reserves both spellings: `@fig:x` (pandoc) and `@fig-x`

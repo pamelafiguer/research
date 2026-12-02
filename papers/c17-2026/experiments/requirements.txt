@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Jerremi Aron Chancan Labajos
+# papers/c17-2026/experiments/requirements.txt
+#
+# Extra packages installed once per Colab runtime (colab.yaml `pip`).
+#
+# Model-determining libraries are pinned to the versions of the article
+# (legacy reproducibility notebook, section 2a).
+# Torch is deliberately absent: Colab ships a CUDA build, and installing a
+# wheel over it breaks the GPU (COLAB.md).
+# NumPy, pandas, SciPy and Matplotlib are left to the Colab image on purpose:
+# pinning them forces a runtime restart and the versions actually used are
+# recorded in outputs/steps/*/config_entorno.json on every run.
+lightgbm==4.6.0
+xgboost==3.4.1
+catboost==1.2.10
+scikit-learn==1.6.1
+# Not part of the Colab image: unpinned, any current wheel works.
+pyarrow
+pyyaml
+joblib

@@ -71,6 +71,39 @@ end
 -- ": caption {#tbl:x}" into the table attributes; the strip below is a
 -- belt-and-braces fallback if a literal "{#tbl:x}" survives in the text
 -- (same acceptance rules as cas.lua's caption_and_label).
+-- Table notes: a span [text]{.note} inside a table caption is taken out of the
+-- caption and set under the table (small, ragged right), so the caption can
+-- stay short. Captions without such a span are untouched.
+local function split_note(blocks)
+  local note = {}
+  local kept = pandoc.List()
+  local function strip(inlines)
+    local out = pandoc.List()
+    for _, inline in ipairs(inlines) do
+      if inline.t == 'Span' and inline.classes:includes('note') then
+        for _, x in ipairs(inline.content) do
+          note[#note + 1] = x
+        end
+      else
+        out:insert(inline)
+      end
+    end
+    return out
+  end
+  for _, block in ipairs(blocks) do
+    if block.t == 'Plain' or block.t == 'Para' then
+      kept:insert(pandoc[block.t](strip(block.content)))
+    else
+      kept:insert(block)
+    end
+  end
+  local tex = ''
+  if #note > 0 then
+    tex = to_latex({ pandoc.Plain(note) })
+  end
+  return kept, tex
+end
+
 local function caption_and_label(blocks, attr_id)
   local text = to_latex(blocks)
   local id = attr_id or ''
@@ -108,6 +141,57 @@ local function to_latex_row(row)
   return table.concat(cells, ' & ') .. ' \\\\'
 end
 
+-- --------------------------------------------------------------------------
+-- docx table notes: a [..]{.note} span inside a table caption becomes its
+-- own paragraph right after the table. Word has no \par note block, and the
+-- raw LaTeX cas-pre-ast emits for the PDF would simply be dropped by the
+-- docx writer, so the note travels as text with a private-use sentinel that
+-- cas_docx_post.py strips, styles and folds back into the float.
+-- --------------------------------------------------------------------------
+
+local NOTE_MARK = '\u{E010}'
+
+local function docx_table_notes(tbl)
+  if is_latex_output() then
+    return nil
+  end
+  local note = pandoc.List()
+  local kept = pandoc.List()
+  local changed = false
+  for _, block in ipairs(caption_blocks(tbl.caption)) do
+    if block.t == 'Plain' or block.t == 'Para' then
+      local out = pandoc.List()
+      for _, inline in ipairs(block.content) do
+        if inline.t == 'Span' and inline.classes:includes('note') then
+          changed = true
+          for _, x in ipairs(inline.content) do
+            note:insert(x)
+          end
+        else
+          out:insert(inline)
+        end
+      end
+      kept:insert(pandoc[block.t](out))
+    else
+      kept:insert(block)
+    end
+  end
+  if not changed or #note == 0 then
+    return nil
+  end
+  local short = nil
+  local ok, s = pcall(function() return tbl.caption.short end)
+  if ok then
+    short = s
+  end
+  tbl.caption = pandoc.Caption(kept, short)
+  local inlines = pandoc.List({ pandoc.Str(NOTE_MARK) })
+  for _, x in ipairs(note) do
+    inlines:insert(x)
+  end
+  return { tbl, pandoc.Para(inlines) }
+end
+
 local function attr_or(attributes, key, default)
   local value = attributes and attributes[key]
   if value == nil or value == '' then
@@ -126,13 +210,18 @@ end
 --     \begin{tabular*}{\tblwidth}{@{} LRCR@{}} ... \end{tabular*}
 --   \end{table}
 local function table_filter(tbl)
+  local docx = docx_table_notes(tbl)
+  if docx ~= nil then
+    return docx
+  end
   if not is_latex_output() then
     return nil -- HTML/other formats keep pandoc's own table rendering
   end
 
   local attributes = tbl.attributes or {}
   local attr_id = tbl.attr and tbl.attr.identifier or ''
-  local caption, identifier = caption_and_label(caption_blocks(tbl.caption), attr_id)
+  local cap_blocks, note = split_note(caption_blocks(tbl.caption))
+  local caption, identifier = caption_and_label(cap_blocks, attr_id)
 
   local columns = {}
   for _, colspec in ipairs(tbl.colspecs) do
@@ -185,6 +274,9 @@ local function table_filter(tbl)
 
   out[#out + 1] = '\\bottomrule'
   out[#out + 1] = '\\end{tabular*}'
+  if note ~= '' then
+    out[#out + 1] = '\\par\\vspace{2pt}{\\footnotesize\\raggedright ' .. note .. '\\par}'
+  end
   out[#out + 1] = '\\end{table}'
 
   return pandoc.RawBlock('latex', table.concat(out, '\n'))

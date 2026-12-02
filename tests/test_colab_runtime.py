@@ -530,3 +530,37 @@ def test_tail_keeps_the_top_of_a_long_traceback(tmp_path):
     out = rt.tail(p, 30)
     assert "07b_deep.py" in out and "OutOfMemoryError" in out and "omitted" in out
     assert len(out.splitlines()) <= 31
+
+def test_load_spec_reads_a_named_spec(tmp_path):
+    (tmp_path / "colab.yaml").write_text("title: main\n", encoding="utf-8")
+    (tmp_path / "colab_figures.yaml").write_text(
+        "title: figures\nrun: [run_all.py, --only, 11]\n", encoding="utf-8")
+    assert rt.load_spec(tmp_path)["title"] == "main"
+    spec = rt.load_spec(tmp_path, "colab_figures.yaml")
+    assert spec["title"] == "figures" and spec["run"][-1] == 11 and spec["gpu"] == "none"
+
+
+def test_progress_keeps_its_clock_while_desc_is_stable(monkeypatch):
+    """COLAB.md, "The pipeline contract": one bar per level and `desc` fixed
+    within a phase, because the renderer restarts a bar's clock when `desc`
+    changes. A desc that carries the item being worked on (the bug that printed
+    `11/14 79% 0.0/s elapsed 00:00 left ?`) resets it on every tick."""
+    seen: list[float] = []
+    monkeypatch.setattr(rt, "bar_text",
+                        lambda desc, n, total, elapsed: seen.append(elapsed) or "")
+    now = [0.0]
+    monkeypatch.setattr(rt.time, "monotonic", lambda: now[0])
+    p = rt._Progress(lambda text: None, None)
+    p.mode = "text"
+    p.TEXT_EVERY_S = 0.0
+
+    for n, t in ((1, 0.0), (2, 10.0), (3, 20.0)):
+        now[0] = t
+        p.event("", {"level": "model", "n": n, "total": 3, "desc": "fitting configurations"})
+    assert seen == [0.0, 10.0, 20.0]  # one clock for the whole phase
+
+    seen.clear()
+    for n, t, desc in ((1, 0.0, "XGBoost|W1|D1"), (2, 10.0, "LightGBM|W0|D0")):
+        now[0] = t
+        p.event("", {"level": "predict", "n": n, "total": 9, "desc": desc})
+    assert seen == [0.0, 0.0]  # a new desc starts the clock again

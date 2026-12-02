@@ -1,0 +1,135 @@
+{
+  "canonical": {
+    "c17_fase1_v01.py": {
+      "notebook": "C17_RutaC_Reproducibility.ipynb",
+      "cell": 11,
+      "sha256": "d1ca9c437ca49337e0d58d8e930038f137de84b0d98c1cbc3e7b4492cddaafa3",
+      "lines": 1178
+    },
+    "c17_fase2_v01.py": {
+      "notebook": "C17_RutaC_Reproducibility.ipynb",
+      "cell": 13,
+      "sha256": "9df9f2d0382ddacbbe6161a36873e6b4b63a830e68af468c3f85b04d2220fa32",
+      "lines": 991
+    },
+    "c17_fase3_v01.py": {
+      "notebook": "C17_RutaC_Reproducibility.ipynb",
+      "cell": 17,
+      "sha256": "a81699e855e0e9658e734abbd27d2d6e7e408c3630fc9be559254582cd0a7deb",
+      "lines": 905
+    },
+    "c17_fase4_v01.py": {
+      "notebook": "C17_RutaC_Reproducibility.ipynb",
+      "cell": 21,
+      "sha256": "dd6a0c650f575b23ea709bfd9df0a264c3273784e754bc729c4b1eb24500857f",
+      "lines": 791
+    },
+    "c17_graficos_f4_v01.py": {
+      "notebook": "C17_RutaC_Reproducibility.ipynb",
+      "cell": 19,
+      "sha256": "f4f5ed67c6efdb441c6a8aa1b205e8f739b124cd57e47c2345ed9233ee1ea60b",
+      "lines": 310
+    },
+    "c17_graficos_v01.py": {
+      "notebook": "C17_RutaC_Fase3_Colab_v01 (1).ipynb",
+      "cell": 6,
+      "sha256": "278b0e2919331b92342488da14330b355a023e3c57a8978f19eeca9ce039d88d",
+      "lines": 825
+    }
+  },
+  "all_variants": {
+    "c17_fase1_v01.py": [
+      [
+        "C17_RutaC_Fase1_Colab_v01.ipynb",
+        4,
+        "073e77a65ebd"
+      ],
+      [
+        "C17_RutaC_Fase2_Colab_v01.ipynb",
+        4,
+        "073e77a65ebd"
+      ],
+      [
+        "C17_RutaC_Fase3_Colab_v01 (1).ipynb",
+        4,
+        "073e77a65ebd"
+      ],
+      [
+        "C17_RutaC_Fase4_Colab_v01 (1).ipynb",
+        4,
+        "073e77a65ebd"
+      ],
+      [
+        "C17_RutaC_Reproducibility.ipynb",
+        11,
+        "d1ca9c437ca4"
+      ]
+    ],
+    "c17_fase2_v01.py": [
+      [
+        "C17_RutaC_Fase2_Colab_v01.ipynb",
+        5,
+        "0d53cd18b4c7"
+      ],
+      [
+        "C17_RutaC_Reproducibility.ipynb",
+        13,
+        "9df9f2d0382d"
+      ]
+    ],
+    "c17_graficos_v01.py": [
+      [
+        "C17_RutaC_Fase3_Colab_v01 (1).ipynb",
+        6,
+        "278b0e291933"
+      ],
+      [
+        "C17_RutaC_Fase4_Colab_v01 (1).ipynb",
+        5,
+        "b65325b997bb"
+      ],
+      [
+        "C17_RutaC_Reproducibility.ipynb",
+        15,
+        "082d7afcaf76"
+      ]
+    ],
+    "c17_fase3_v01.py": [
+      [
+        "C17_RutaC_Fase3_Colab_v01 (1).ipynb",
+        7,
+        "6abcf67629d6"
+      ],
+      [
+        "C17_RutaC_Reproducibility.ipynb",
+        17,
+        "a81699e855e0"
+      ]
+    ],
+    "c17_graficos_f4_v01.py": [
+      [
+        "C17_RutaC_Fase4_Colab_v01 (1).ipynb",
+        6,
+        "cab5820d53c9"
+      ],
+      [
+        "C17_RutaC_Reproducibility.ipynb",
+        19,
+        "f4f5ed67c6ef"
+      ]
+    ],
+    "c17_fase4_v01.py": [
+      [
+        "C17_RutaC_Fase4_Colab_v01 (1).ipynb",
+        7,
+        "0e20b9fde93e"
+      ],
+      [
+        "C17_RutaC_Reproducibility.ipynb",
+        21,
+        "dd6a0c650f57"
+      ]
+    ]
+  },
+  "note": "verbatim from the %%writefile cells; no edits"
+}

@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Jerremi Aron Chancan Labajos
+# papers/c17-2026/experiments/config.yaml
+#
+# Non-code inputs of the pipeline. This file is hashed into every stage
+# fingerprint (colab.yaml `shared_modules`), so editing it re-runs the stages
+# from `smoke_from` on.
+project: C17-2026
+drive_folder: paper-code/c17-2026 # MyDrive/<drive_folder>/{code,data,outputs}
+
+data:
+  # Hourly series of the Huayao station (Observatorio de Huancayo, IGP),
+  # 2018-01-01 00:00 → 2025-12-31 23:00, local time UTC-5.
+  csv: huayao_hourly_2018_2025.csv
+  # SHA-256 of the bytes used for the article. It is the value pinned in the
+  # legacy reproducibility notebook (EXPECTED_CSV_SHA256), so the file is the
+  # same series under a new name. `--check-data` verifies it; change it only if
+  # the upstream file really changed (the results will then differ too).
+  sha256: "16eac745a96277b467300e461a7be5fd57df07228ed9d0c798d14d4d2222f410"
+  station: Huayao (IGP), Junin, Peru
+  elevation_m: 3329
+  latitude: -12.0401
+  longitude: -75.32049
+
+protocol:
+  horizon_h: 720                  # forecast horizon of every window
+  origin_step_days: 30            # corrected calendars: validation 2024, test 2025
+  n_windows: 12
+  seed: 42
+
+# Library versions that decide the fitted models, as declared by the article
+# (legacy notebook, section 2a). NumPy/pandas/SciPy/PyTorch come from the Colab
+# image and are recorded in each stage's config_entorno.json at run time.
+versions:
+  lightgbm: "4.6.0"
+  xgboost: "3.4.1"
+  catboost: "1.2.10"
+  scikit-learn: "1.6.1"
+  numpy: "2.4.6"                  # image; never pinned in requirements.txt
+  pandas: "2.2.3"
+  scipy: "1.16.3"
+  python: "3.13"

@@ -257,6 +257,31 @@ local function rasterize(img)
   return img
 end
 
+-- The PDF sizes every figure with \includegraphics[width=<fraction>\textwidth]
+-- (cas-pre-ast.lua's includegraphics_width: a unitless width is a fraction of
+-- the text block, .9 by default). Word needs an absolute size, and a unitless
+-- fractional width is read by the docx writer as a pixel count (0.55 rounds
+-- to 0 and the picture vanishes), so convert the fraction to inches of the
+-- 9331-twip text block (cas_docx_post.py TEXT_WIDTH) and let pandoc derive
+-- the height from the image.
+local TEXT_WIDTH_IN = 9331 / 1440
+
+local function size_image(img)
+  local width = img.attributes and img.attributes['width'] or nil
+  local fraction = nil
+  if width == nil or width == '' then
+    fraction = 0.9
+  else
+    fraction = tonumber(width)
+    if fraction == nil then
+      return img -- an explicit unit (3in, 55%): pandoc knows how to size it
+    end
+  end
+  img.attributes['width'] = string.format('%.4fin', fraction * TEXT_WIDTH_IN)
+  img.attributes['height'] = nil
+  return img
+end
+
 -- ---------------------------------------------------------------------------
 -- the front matter
 -- ---------------------------------------------------------------------------
@@ -494,6 +519,12 @@ end
 local function front_matter(meta)
   local journal = type(meta.journal) == 'table' and meta.journal or {}
   local by_author = meta['by-author']
+  -- journal.formatting: singleblind/doubleblind -> no names, affiliations or
+  -- contact notes anywhere, as cas-sc.cls does in the PDF.
+  local blind = (text_of(journal.formatting) or ''):match('blind$') ~= nil
+  if blind then
+    by_author = nil
+  end
   local blocks = highlights_page(meta, journal, by_author)
   if meta.title ~= nil then
     blocks[#blocks + 1] = styled_paragraph('Title', pandoc.Inlines(meta.title))
@@ -501,7 +532,7 @@ local function front_matter(meta)
   if type(by_author) == 'table' and #by_author > 0 then
     blocks[#blocks + 1] = authors_paragraph(journal, by_author)
   end
-  local aff = affiliation_paragraph(meta, journal, by_author)
+  local aff = not blind and affiliation_paragraph(meta, journal, by_author) or nil
   if aff ~= nil then
     blocks[#blocks + 1] = aff
   end
@@ -519,10 +550,32 @@ return {
     doc.meta.title = nil
     doc.meta.author = nil
     doc.meta.abstract = nil
+    -- pandoc copies every metadata field into docProps/custom.xml: in the
+    -- blind modes drop the ones that still carry names, e-mails or ORCIDs.
+    local journal = type(doc.meta.journal) == 'table' and doc.meta.journal or {}
+    if (text_of(journal.formatting) or ''):match('blind$') then
+      for _, key in ipairs({ 'short-authors', 'authors', 'by-author',
+                             'affiliations', 'by-affiliation', 'institute',
+                             'title-page' }) do
+        doc.meta[key] = nil
+      end
+    end
     for i = #fm, 1, -1 do
       table.insert(doc.blocks, 1, fm[i])
     end
     return doc
   end,
-  Image = rasterize,
+  Image = function(img)
+    if not is_docx() then
+      return nil
+    end
+    local src = img.src or ''
+    if src:match('%.[pP][dD][fF]$') or src:match('%.[eE][pP][sS]$') then
+      img = rasterize(img)
+      if img == nil then
+        return nil
+      end
+    end
+    return size_image(img)
+  end,
 }

@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Jerremi Aron Chancan Labajos
+# papers/c17-2026/experiments/timings.yaml
+#
+# A-priori time estimates for this pipeline, in seconds, per stage. The runtime
+# writes outputs/timings.json (measured) and outputs/timings.md (the human view)
+# from these plus the run history; see `_colab_runtime.Timings`. Each stage also
+# prints its estimate before it starts so the progress bar has a denominator.
+#
+# These numbers are a YARDSTICK, not a measurement, and are never overwritten
+# from measurements. Update them by hand, with a note below, when a real run
+# contradicts them.
+#
+# by: agent 2026-11-14. UNMEASURED: taken from the approximate per-phase times
+#   recorded in the legacy reproducibility notebook's structure table (phase 1
+#   ~1 min; phase 2 15-25 min CPU; phase 3 15-30 min GPU / ~45 min CPU; phase 4
+#   1-2 min). Expect the first Colab run to correct them. In smoke mode stages
+#   02-04 are far faster than these ranges (that is the point of smoke).
+# Fields per stage: min_s / typical_s / max_s, plus optional `unit` (what one
+#   unit of work is) and `unit_typical_s`.
+
+session:
+  mount: {min_s: 5, typical_s: 15, max_s: 120}
+  deps: {min_s: 60, typical_s: 180, max_s: 600}
+  data: {min_s: 5, typical_s: 20, max_s: 120}
+
+stages:
+  01_integrity: {min_s: 30, typical_s: 60, max_s: 300,
+                 unit: origin_x_model, unit_typical_s: 0.4}
+  02_boosted_trees: {min_s: 600, typical_s: 1200, max_s: 2400,
+                     unit: configuration, unit_typical_s: 45}
+  03_deep_models: {min_s: 900, typical_s: 1800, max_s: 3600,
+                   unit: epoch, unit_typical_s: 40}
+  04_statistics: {min_s: 30, typical_s: 90, max_s: 300,
+                  unit: bootstrap_job, unit_typical_s: 1.5}
+  05_figures: {min_s: 5, typical_s: 20, max_s: 120,
+               unit: figure, unit_typical_s: 2}
