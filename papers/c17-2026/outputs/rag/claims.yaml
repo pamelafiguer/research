@@ -1,0 +1,1436 @@
+paper: c17-2026
+generated_utc: '2026-11-21T03:50:33+00:00'
+mode: full
+modes_of_inputs:
+- full
+research_question: How much forecast skill over local climatology do gradient-boosting ensembles, an LSTM
+  and a Temporal Fusion Transformer provide for hourly air temperature at Huayao (Central Andes) at lead
+  times of 1-720 h under a leakage-free operational protocol, and how do this skill and the calibration
+  of their prediction intervals vary with lead time?
+research_question_es: ¿Cuánta habilidad predictiva aportan, por encima de la climatología local, los ensamblados
+  de gradient boosting, una red LSTM y un Temporal Fusion Transformer al pronosticar la temperatura horaria
+  del aire en Huayao (Andes Centrales) entre 1 y 720 h de anticipación bajo un protocolo operativo sin
+  fuga de información, y cómo varían esa habilidad y la calibración de sus intervalos según el horizonte?
+decision_rule: supported = Holm-adjusted p < 0.05 (DM-HLN p for the single main comparison); not_detected
+  = otherwise, reported with its 95 % window CI and MDE, never as equivalence; descriptive = no test;
+  new_analysis = stage 12 (not in the original submission).
+claims:
+- id: RQ0-01
+  rq: RQ0
+  statement: Every operational model kept its 720 forecasts bitwise identical in 1485 of 1485 corrupted-future
+    cases.
+  status: supported
+  source: steps/10_leakage_audit_models/test_antifuga_modelos.csv
+  cases: 1485
+  total: 1485
+- id: RQ0-02
+  rq: RQ0
+  statement: The test detected all three deliberate leaks (off-by-one at t0, future oracle, C1 exogenous
+    oracle), so it has power to find leakage.
+  status: supported
+  source: steps/04_operational_audit/test_antifuga_referencias.csv
+- id: RQ1-01
+  rq: RQ1
+  statement: 'anomaly target (vs absolute TT), all lead times (1-720 h): effect on MAE -0.0055 °C (95
+    % CI [-0.0186, +0.0072], Holm p = 1.000) — no detectable effect (95 % CI [-0.019, +0.007] °C; minimum
+    detectable effect ≈ 0.021 °C); this is not evidence of equivalence.'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  effect: C_anomalia
+  band: global
+  estimate_C: -0.0054573180134997
+  ci95:
+  - -0.0185700688799004
+  - 0.0072312251972199
+  p_HLN: 0.4378415247465081
+  p_Holm: 1.0
+  MDE_80: 0.0210740848186449
+- id: RQ1-02
+  rq: RQ1
+  statement: 'anomaly target (vs absolute TT), 1-24 h: effect on MAE -0.0234 °C (95 % CI [-0.1104, +0.1145],
+    Holm p = 1.000) — no detectable effect (95 % CI [-0.110, +0.115] °C; minimum detectable effect ≈ 0.194
+    °C); this is not evidence of equivalence.'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  effect: C_anomalia
+  band: 001-024
+  estimate_C: -0.0234078530690911
+  ci95:
+  - -0.1104073352699096
+  - 0.1145272289732693
+  p_HLN: 0.7230605978021906
+  p_Holm: 1.0
+  MDE_80: 0.1940147575446258
+- id: RQ1-03
+  rq: RQ1
+  statement: 'anomaly target (vs absolute TT), 25-72 h: effect on MAE +0.0339 °C (95 % CI [-0.0016, +0.0772],
+    Holm p = 0.857) — no detectable effect (95 % CI [-0.002, +0.077] °C; minimum detectable effect ≈ 0.066
+    °C); this is not evidence of equivalence.'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  effect: C_anomalia
+  band: 025-072
+  estimate_C: 0.0339378027522508
+  ci95:
+  - -0.0015890107835289
+  - 0.0771587638213496
+  p_HLN: 0.1427761810390635
+  p_Holm: 0.8566570862343812
+  MDE_80: 0.0660030721878285
+- id: RQ1-04
+  rq: RQ1
+  statement: 'anomaly target (vs absolute TT), 73-168 h: effect on MAE -0.0027 °C (95 % CI [-0.0212, +0.0176],
+    Holm p = 1.000) — no detectable effect (95 % CI [-0.021, +0.018] °C; minimum detectable effect ≈ 0.032
+    °C); this is not evidence of equivalence.'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  effect: C_anomalia
+  band: 073-168
+  estimate_C: -0.0026863457564359
+  ci95:
+  - -0.021199462262613
+  - 0.017558273328712
+  p_HLN: 0.8238597338697441
+  p_Holm: 1.0
+  MDE_80: 0.0320400137181248
+- id: RQ1-05
+  rq: RQ1
+  statement: 'anomaly target (vs absolute TT), 169-336 h: effect on MAE -0.0079 °C (95 % CI [-0.0257,
+    +0.0110], Holm p = 1.000) — no detectable effect (95 % CI [-0.026, +0.011] °C; minimum detectable
+    effect ≈ 0.031 °C); this is not evidence of equivalence.'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  effect: C_anomalia
+  band: 169-336
+  estimate_C: -0.0078918910380061
+  ci95:
+  - -0.0257492979389716
+  - 0.0109528981995665
+  p_HLN: 0.4459682356324568
+  p_Holm: 1.0
+  MDE_80: 0.0306493724941397
+- id: RQ1-06
+  rq: RQ1
+  statement: 'anomaly target (vs absolute TT), 337-720 h: effect on MAE -0.0089 °C (95 % CI [-0.0233,
+    +0.0049], Holm p = 1.000) — no detectable effect (95 % CI [-0.023, +0.005] °C; minimum detectable
+    effect ≈ 0.024 °C); this is not evidence of equivalence.'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  effect: C_anomalia
+  band: 337-720
+  estimate_C: -0.0088955961136327
+  ci95:
+  - -0.0232653781481315
+  - 0.0048798297568762
+  p_HLN: 0.272289677048477
+  p_Holm: 1.0
+  MDE_80: 0.0235665334941416
+- id: RQ2-01
+  rq: RQ2
+  statement: 'T_dep history, all lead times (1-720 h): effect on MAE -0.0004 °C (95 % CI [-0.0035, +0.0029],
+    Holm p = 1.000) — no detectable effect (95 % CI [-0.004, +0.003] °C; minimum detectable effect ≈ 0.005
+    °C); this is not evidence of equivalence.'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  effect: B_Tdep
+  band: global
+  estimate_C: -0.0003693415498313
+  ci95:
+  - -0.003504375986197
+  - 0.0028716310013839
+  p_HLN: 0.829732463273069
+  p_Holm: 1.0
+  MDE_80: 0.005210262818176
+- id: RQ2-02
+  rq: RQ2
+  statement: 'T_dep history, 1-24 h: effect on MAE -0.0105 °C (95 % CI [-0.0278, +0.0047], Holm p = 1.000)
+    — no detectable effect (95 % CI [-0.028, +0.005] °C; minimum detectable effect ≈ 0.026 °C); this is
+    not evidence of equivalence.'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  effect: B_Tdep
+  band: 001-024
+  estimate_C: -0.0104927911279837
+  ci95:
+  - -0.0278345829303134
+  - 0.0047369066039597
+  p_HLN: 0.2361992284789504
+  p_Holm: 1.0
+  MDE_80: 0.0259486258247958
+- id: RQ2-03
+  rq: RQ2
+  statement: 'T_dep history, 25-72 h: effect on MAE +0.0062 °C (95 % CI [-0.0032, +0.0157], Holm p = 1.000)
+    — no detectable effect (95 % CI [-0.003, +0.016] °C; minimum detectable effect ≈ 0.015 °C); this is
+    not evidence of equivalence.'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  effect: B_Tdep
+  band: 025-072
+  estimate_C: 0.0061745720646458
+  ci95:
+  - -0.0031673303468817
+  - 0.0157444103903882
+  p_HLN: 0.2400788116789151
+  p_Holm: 1.0
+  MDE_80: 0.0154244553537725
+- id: RQ2-04
+  rq: RQ2
+  statement: 'T_dep history, 73-168 h: effect on MAE +0.0012 °C (95 % CI [-0.0067, +0.0085], Holm p =
+    1.000) — no detectable effect (95 % CI [-0.007, +0.009] °C; minimum detectable effect ≈ 0.012 °C);
+    this is not evidence of equivalence.'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  effect: B_Tdep
+  band: 073-168
+  estimate_C: 0.0012215871736855
+  ci95:
+  - -0.0067296639737612
+  - 0.0085104432776818
+  p_HLN: 0.7626123992750666
+  p_Holm: 1.0
+  MDE_80: 0.0122715286677592
+- id: RQ2-05
+  rq: RQ2
+  statement: 'T_dep history, 169-336 h: effect on MAE -0.0025 °C (95 % CI [-0.0130, +0.0068], Holm p =
+    1.000) — no detectable effect (95 % CI [-0.013, +0.007] °C; minimum detectable effect ≈ 0.016 °C);
+    this is not evidence of equivalence.'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  effect: B_Tdep
+  band: 169-336
+  estimate_C: -0.0025009841534231
+  ci95:
+  - -0.0130410750783682
+  - 0.0067673387733331
+  p_HLN: 0.6494903667830039
+  p_Holm: 1.0
+  MDE_80: 0.0164058081773321
+- id: RQ2-06
+  rq: RQ2
+  statement: 'T_dep history, 337-720 h: effect on MAE -0.0000 °C (95 % CI [-0.0029, +0.0028], Holm p =
+    1.000) — no detectable effect (95 % CI [-0.003, +0.003] °C; minimum detectable effect ≈ 0.005 °C);
+    this is not evidence of equivalence.'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  effect: B_Tdep
+  band: 337-720
+  estimate_C: -1.335407665170596e-05
+  ci95:
+  - -0.0028863463101129
+  - 0.0027793964669554
+  p_HLN: 0.9780674232136404
+  p_Holm: 1.0
+  MDE_80: 0.0048142606587461
+- id: RQ2-07
+  rq: RQ2
+  statement: 'wind-vector history, all lead times (1-720 h): effect on MAE -0.0001 °C (95 % CI [-0.0027,
+    +0.0025], Holm p = 1.000) — no detectable effect (95 % CI [-0.003, +0.003] °C; minimum detectable
+    effect ≈ 0.004 °C); this is not evidence of equivalence.'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  effect: A_viento
+  band: global
+  estimate_C: -8.892332175280959e-05
+  ci95:
+  - -0.0026936125012283
+  - 0.0025148547395366
+  p_HLN: 0.9593043579622402
+  p_Holm: 1.0
+  MDE_80: 0.0043849196190003
+- id: RQ2-08
+  rq: RQ2
+  statement: 'wind-vector history, 1-24 h: effect on MAE +0.0085 °C (95 % CI [-0.0073, +0.0272], Holm
+    p = 1.000) — no detectable effect (95 % CI [-0.007, +0.027] °C; minimum detectable effect ≈ 0.028
+    °C); this is not evidence of equivalence.'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  effect: A_viento
+  band: 001-024
+  estimate_C: 0.0085053216803256
+  ci95:
+  - -0.0072716645470703
+  - 0.0271853532810093
+  p_HLN: 0.3720578012517294
+  p_Holm: 1.0
+  MDE_80: 0.0278727676292927
+- id: RQ2-09
+  rq: RQ2
+  statement: 'wind-vector history, 25-72 h: effect on MAE -0.0035 °C (95 % CI [-0.0171, +0.0111], Holm
+    p = 1.000) — no detectable effect (95 % CI [-0.017, +0.011] °C; minimum detectable effect ≈ 0.023
+    °C); this is not evidence of equivalence.'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  effect: A_viento
+  band: 025-072
+  estimate_C: -0.0034859384846554
+  ci95:
+  - -0.017059292027572
+  - 0.0110754379638488
+  p_HLN: 0.6514654459818687
+  p_Holm: 1.0
+  MDE_80: 0.0234342230225091
+- id: RQ2-10
+  rq: RQ2
+  statement: 'wind-vector history, 73-168 h: effect on MAE -0.0060 °C (95 % CI [-0.0148, +0.0029], Holm
+    p = 1.000) — no detectable effect (95 % CI [-0.015, +0.003] °C; minimum detectable effect ≈ 0.014
+    °C); this is not evidence of equivalence.'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  effect: A_viento
+  band: 073-168
+  estimate_C: -0.0060032028975328
+  ci95:
+  - -0.0147921531834433
+  - 0.0029316573322238
+  p_HLN: 0.2138930875174922
+  p_Holm: 1.0
+  MDE_80: 0.0144771442482599
+- id: RQ2-11
+  rq: RQ2
+  statement: 'wind-vector history, 169-336 h: effect on MAE -0.0011 °C (95 % CI [-0.0124, +0.0105], Holm
+    p = 1.000) — no detectable effect (95 % CI [-0.012, +0.010] °C; minimum detectable effect ≈ 0.019
+    °C); this is not evidence of equivalence.'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  effect: A_viento
+  band: 169-336
+  estimate_C: -0.0011106666525608
+  ci95:
+  - -0.0124375245591885
+  - 0.0104704678700154
+  p_HLN: 0.8591384872081551
+  p_Holm: 1.0
+  MDE_80: 0.0188216894580699
+- id: RQ2-12
+  rq: RQ2
+  statement: 'wind-vector history, 337-720 h: effect on MAE +0.0017 °C (95 % CI [-0.0038, +0.0078], Holm
+    p = 1.000) — no detectable effect (95 % CI [-0.004, +0.008] °C; minimum detectable effect ≈ 0.009
+    °C); this is not evidence of equivalence.'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  effect: A_viento
+  band: 337-720
+  estimate_C: 0.0017100018541119
+  ci95:
+  - -0.0037864858180626
+  - 0.0078097131959914
+  p_HLN: 0.5900321409071945
+  p_Holm: 1.0
+  MDE_80: 0.0094612310088702
+- id: RQ3-01
+  rq: RQ3
+  statement: 'Lowest test MAE in 1-24 h: LSTM (1.424 °C, skill vs climatology +0.203); climatology ranks
+    6 of 9.'
+  status: descriptive
+  source: steps/11_evaluation/jerarquia_por_tramo.csv
+  band: 001-024
+  model: LSTM
+  mae_C: 1.423937543956251
+  skill: 0.2030442429998443
+  ranking:
+  - LSTM
+  - XGBoost
+  - LightGBM
+  - CatBoost
+  - TFT (lr 1e-3)
+  - Climatology
+  - Daily persistence
+  - Random Forest
+  - TFT
+- id: RQ3-02
+  rq: RQ3
+  statement: 'Lowest test MAE in 25-72 h: LSTM (1.613 °C, skill vs climatology +0.030); climatology ranks
+    5 of 9.'
+  status: descriptive
+  source: steps/11_evaluation/jerarquia_por_tramo.csv
+  band: 025-072
+  model: LSTM
+  mae_C: 1.6131298345920606
+  skill: 0.0303457090422279
+  ranking:
+  - LSTM
+  - LightGBM
+  - CatBoost
+  - XGBoost
+  - Climatology
+  - Random Forest
+  - TFT (lr 1e-3)
+  - TFT
+  - Daily persistence
+- id: RQ3-03
+  rq: RQ3
+  statement: 'Lowest test MAE in 73-168 h: LightGBM (1.650 °C, skill vs climatology +0.039); climatology
+    ranks 6 of 9.'
+  status: descriptive
+  source: steps/11_evaluation/jerarquia_por_tramo.csv
+  band: 073-168
+  model: LightGBM|W1|D1|anom|P2|C0
+  mae_C: 1.6496364710403049
+  skill: 0.0385062482921699
+  ranking:
+  - LightGBM
+  - CatBoost
+  - TFT (lr 1e-3)
+  - XGBoost
+  - Random Forest
+  - Climatology
+  - LSTM
+  - TFT
+  - Daily persistence
+- id: RQ3-04
+  rq: RQ3
+  statement: 'Lowest test MAE in 169-336 h: LightGBM (1.589 °C, skill vs climatology +0.031); climatology
+    ranks 6 of 9.'
+  status: descriptive
+  source: steps/11_evaluation/jerarquia_por_tramo.csv
+  band: 169-336
+  model: LightGBM|W1|D1|anom|P2|C0
+  mae_C: 1.5891797067997009
+  skill: 0.0306701879906924
+  ranking:
+  - LightGBM
+  - XGBoost
+  - CatBoost
+  - TFT (lr 1e-3)
+  - Random Forest
+  - Climatology
+  - LSTM
+  - TFT
+  - Daily persistence
+- id: RQ3-05
+  rq: RQ3
+  statement: 'Lowest test MAE in 337-720 h: LightGBM (1.624 °C, skill vs climatology +0.003); climatology
+    ranks 3 of 9.'
+  status: descriptive
+  source: steps/11_evaluation/jerarquia_por_tramo.csv
+  band: 337-720
+  model: LightGBM|W1|D1|anom|P2|C0
+  mae_C: 1.6240215118017465
+  skill: 0.0034566906671288
+  ranking:
+  - LightGBM
+  - XGBoost
+  - Climatology
+  - CatBoost
+  - Random Forest
+  - TFT
+  - TFT (lr 1e-3)
+  - LSTM
+  - Daily persistence
+- id: RQ3-06
+  rq: RQ3
+  statement: 'Lowest test MAE in all lead times (1-720 h): LightGBM (1.621 °C, skill vs climatology +0.018);
+    climatology ranks 7 of 9.'
+  status: descriptive
+  source: steps/11_evaluation/jerarquia_por_tramo.csv
+  band: global
+  model: LightGBM|W1|D1|anom|P2|C0
+  mae_C: 1.620576545498588
+  skill: 0.0183021595702881
+  ranking:
+  - LightGBM
+  - XGBoost
+  - CatBoost
+  - TFT (lr 1e-3)
+  - Random Forest
+  - LSTM
+  - Climatology
+  - TFT
+  - Daily persistence
+- id: RQ3-07
+  rq: RQ3
+  statement: LightGBM - TFT global test MAE difference -0.0660 °C (DM-HLN p = 0.099, Wilcoxon p = 0.042,
+    95 % window CI [-0.1334, +0.0005]).
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T3_main_comparison.csv
+  dMAE_C: -0.0660148538204656
+  p_DM_HLN: 0.0990160909608467
+  p_Wilcoxon: 0.04248046875
+  ci95:
+  - -0.1334052415678132
+  - 0.0005266072372401
+  MDE_80: 0.1127774117808954
+- id: RQ3-08
+  rq: RQ3
+  statement: 'LightGBM - TFT, 1-24 h: -0.3371 °C (DM-HLN p = 0.037, descriptive).'
+  status: descriptive
+  source: steps/15_statistical_inference/tables/T3_main_comparison.csv
+  band: 001-024
+  dMAE_C: -0.3371027049967863
+  p_DM_HLN: 0.036744516119254
+  ci95:
+  - -0.6157576178426304
+  - -0.0725161522401912
+- id: RQ3-09
+  rq: RQ3
+  statement: 'LightGBM - TFT, 25-72 h: -0.2067 °C (DM-HLN p = 0.062, descriptive).'
+  status: descriptive
+  source: steps/15_statistical_inference/tables/T3_main_comparison.csv
+  band: 025-072
+  dMAE_C: -0.2066551696446121
+  p_DM_HLN: 0.0623023297030074
+  ci95:
+  - -0.3817849488136564
+  - -0.0175316128441207
+- id: RQ3-10
+  rq: RQ3
+  statement: 'LightGBM - TFT, 73-168 h: -0.1015 °C (DM-HLN p = 0.318, descriptive).'
+  status: descriptive
+  source: steps/15_statistical_inference/tables/T3_main_comparison.csv
+  band: 073-168
+  dMAE_C: -0.1014926516852272
+  p_DM_HLN: 0.3175022834416053
+  ci95:
+  - -0.2638238645743537
+  - 0.0767091036064157
+- id: RQ3-11
+  rq: RQ3
+  statement: 'LightGBM - TFT, 169-336 h: -0.0827 °C (DM-HLN p = 0.081, descriptive).'
+  status: descriptive
+  source: steps/15_statistical_inference/tables/T3_main_comparison.csv
+  band: 169-336
+  dMAE_C: -0.0826844248701905
+  p_DM_HLN: 0.0811542472239628
+  ci95:
+  - -0.1641128258007217
+  - -0.0034953908253499
+- id: RQ3-12
+  rq: RQ3
+  statement: 'LightGBM - TFT, 337-720 h: -0.0153 °C (DM-HLN p = 0.658, descriptive).'
+  status: descriptive
+  source: steps/15_statistical_inference/tables/T3_main_comparison.csv
+  band: 337-720
+  dMAE_C: -0.0153316469439237
+  p_DM_HLN: 0.6584387225233439
+  ci95:
+  - -0.0846470757041067
+  - 0.045296883893642
+- id: RQ3-13
+  rq: RQ3
+  statement: 'LightGBM - TFT (lr 1e-3), global test MAE: -0.0219 °C (95 % window CI [-0.0713, +0.0251],
+    Holm p = 1.000).'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  dMAE_C: -0.0218728537402872
+  p_Holm: 1.0
+  ci95:
+  - -0.0713285692306144
+  - 0.0251005643346236
+- id: RQ3-14
+  rq: RQ3
+  statement: 'LightGBM - LSTM, global test MAE: -0.0299 °C (95 % window CI [-0.0759, +0.0041], Holm p
+    = 1.000).'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  dMAE_C: -0.0298687508765167
+  p_Holm: 1.0
+  ci95:
+  - -0.0758792933125537
+  - 0.0040747380553945
+- id: RQ3-15
+  rq: RQ3
+  statement: 'LightGBM - XGBoost, global test MAE: -0.0056 °C (95 % window CI [-0.0137, +0.0017], Holm
+    p = 1.000).'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  dMAE_C: -0.0056178694255399
+  p_Holm: 1.0
+  ci95:
+  - -0.0136603315349365
+  - 0.001660074412816
+- id: RQ3-16
+  rq: RQ3
+  statement: 'LightGBM - CatBoost, global test MAE: -0.0097 °C (95 % window CI [-0.0215, +0.0004], Holm
+    p = 1.000).'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  dMAE_C: -0.0097440373596271
+  p_Holm: 1.0
+  ci95:
+  - -0.0214891536232712
+  - 0.0003889681693299
+- id: RQ3-17
+  rq: RQ3
+  statement: 'LightGBM - Random Forest, global test MAE: -0.0261 °C (95 % window CI [-0.0558, -0.0038],
+    Holm p = 1.000).'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  dMAE_C: -0.026144092029094
+  p_Holm: 1.0
+  ci95:
+  - -0.0557862363975101
+  - -0.003821359100491
+- id: RQ3-18
+  rq: RQ3
+  statement: 'LightGBM - Climatology, global test MAE: -0.0302 °C (95 % window CI [-0.0676, -0.0010],
+    Holm p = 1.000).'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  dMAE_C: -0.0302130139336949
+  p_Holm: 1.0
+  ci95:
+  - -0.0675556226441975
+  - -0.0010130245208311
+- id: RQ3-19
+  rq: RQ3
+  statement: 'XGBoost - Climatology, global test MAE: -0.0246 °C (95 % window CI [-0.0588, +0.0014], Holm
+    p = 1.000).'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  dMAE_C: -0.0245951445081549
+  p_Holm: 1.0
+  ci95:
+  - -0.0587551430708743
+  - 0.0013521973531153
+- id: RQ3-20
+  rq: RQ3
+  statement: 'CatBoost - Climatology, global test MAE: -0.0205 °C (95 % window CI [-0.0568, +0.0061],
+    Holm p = 1.000).'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  dMAE_C: -0.0204689765740677
+  p_Holm: 1.0
+  ci95:
+  - -0.0567978406203269
+  - 0.0060980628558529
+- id: RQ3-21
+  rq: RQ3
+  statement: 'Random Forest - Climatology, global test MAE: -0.0041 °C (95 % window CI [-0.0433, +0.0379],
+    Holm p = 1.000).'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  dMAE_C: -0.0040689219046008
+  p_Holm: 1.0
+  ci95:
+  - -0.0432947640143321
+  - 0.037882485872088
+- id: RQ3-22
+  rq: RQ3
+  statement: 'LSTM - Climatology, global test MAE: -0.0003 °C (95 % window CI [-0.0195, +0.0156], Holm
+    p = 1.000).'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  dMAE_C: -0.0003442630571781
+  p_Holm: 1.0
+  ci95:
+  - -0.0194754959551407
+  - 0.0155808804790849
+- id: RQ3-23
+  rq: RQ3
+  statement: 'TFT - Climatology, global test MAE: +0.0358 °C (95 % window CI [-0.0141, +0.0849], Holm
+    p = 1.000).'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  dMAE_C: 0.0358018398867707
+  p_Holm: 1.0
+  ci95:
+  - -0.0141302940522431
+  - 0.0849191256999318
+- id: RQ3-24
+  rq: RQ3
+  statement: 'TFT (lr 1e-3) - Climatology, global test MAE: -0.0083 °C (95 % window CI [-0.0549, +0.0348],
+    Holm p = 1.000).'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  dMAE_C: -0.0083401601934076
+  p_Holm: 1.0
+  ci95:
+  - -0.0548958368586945
+  - 0.03475428021012
+- id: RQ4-01
+  rq: RQ4
+  statement: 'TFT native P10-P90 coverage 0.461 (95 % CI [0.399, 0.524]) vs nominal 0.80: 0.80 outside
+    the interval (miscalibrated).'
+  status: descriptive
+  source: steps/15_statistical_inference/tables/T2_TFT_probabilistic_CI.csv
+  model: TFT
+  picp: 0.4611531741409435
+  ci95:
+  - 0.3988059166769887
+  - 0.5237931091810041
+  mpiw_C: 2.5136211956328576
+  nominal_inside_ci: false
+- id: RQ4-02
+  rq: RQ4
+  statement: 'TFT (lr 1e-3) native P10-P90 coverage 0.777 (95 % CI [0.744, 0.807]) vs nominal 0.80: 0.80
+    inside the interval.'
+  status: descriptive
+  source: steps/15_statistical_inference/tables/T2_TFT_probabilistic_CI.csv
+  model: TFT_sens_lr
+  picp: 0.7768200349446709
+  ci95:
+  - 0.7435798363136943
+  - 0.8072318144046939
+  mpiw_C: 4.963220270662267
+  nominal_inside_ci: true
+- id: RQ4-03
+  rq: RQ4
+  statement: 'Lowest mean quantile loss in 1-24 h: LSTM + residual quantiles (QL 0.457 °C, PICP 0.804).'
+  status: new_analysis
+  source: steps/12_calibration/jerarquia_calibracion.csv
+  band: 001-024
+  model: LSTM#cal
+  ql_C: 0.4572298062518102
+  picp: 0.8041958041958042
+- id: RQ4-04
+  rq: RQ4
+  statement: 'Lowest mean quantile loss in 25-72 h: TFT (lr 1e-3) (native quantiles) (QL 0.544 °C, PICP
+    0.788).'
+  status: new_analysis
+  source: steps/12_calibration/jerarquia_calibracion.csv
+  band: 025-072
+  model: TFT_sens_lr
+  ql_C: 0.5439988845350877
+  picp: 0.7878260869565218
+- id: RQ4-05
+  rq: RQ4
+  statement: 'Lowest mean quantile loss in 73-168 h: TFT (lr 1e-3) (native quantiles) (QL 0.523 °C, PICP
+    0.782).'
+  status: new_analysis
+  source: steps/12_calibration/jerarquia_calibracion.csv
+  band: 073-168
+  model: TFT_sens_lr
+  ql_C: 0.5227783875531186
+  picp: 0.7823008849557522
+- id: RQ4-06
+  rq: RQ4
+  statement: 'Lowest mean quantile loss in 169-336 h: TFT (lr 1e-3) (native quantiles) (QL 0.505 °C, PICP
+    0.781).'
+  status: new_analysis
+  source: steps/12_calibration/jerarquia_calibracion.csv
+  band: 169-336
+  model: TFT_sens_lr
+  ql_C: 0.5053459627078977
+  picp: 0.7811414392059554
+- id: RQ4-07
+  rq: RQ4
+  statement: 'Lowest mean quantile loss in 337-720 h: TFT (lr 1e-3) (native quantiles) (QL 0.505 °C, PICP
+    0.774).'
+  status: new_analysis
+  source: steps/12_calibration/jerarquia_calibracion.csv
+  band: 337-720
+  model: TFT_sens_lr
+  ql_C: 0.5049516208897097
+  picp: 0.7739681153090194
+- id: RQ4-08
+  rq: RQ4
+  statement: 'Lowest mean quantile loss in all lead times (1-720 h): TFT (lr 1e-3) (native quantiles)
+    (QL 0.510 °C, PICP 0.777).'
+  status: new_analysis
+  source: steps/12_calibration/jerarquia_calibracion.csv
+  band: global
+  model: TFT_sens_lr
+  ql_C: 0.5102988139684956
+  picp: 0.7768200349446709
+- id: RQ4-09
+  rq: RQ4
+  statement: 'Models whose 95 % coverage interval contains 0.80 in 2025 (global): TFT (lr 1e-3) (native
+    quantiles), LightGBM + residual quantiles, XGBoost + residual quantiles, LSTM + residual quantiles,
+    CatBoost + residual quantiles, TFT (lr 1e-3) + residual quantiles, Random Forest + residual quantiles,
+    Climatology + residual quantiles, TFT + residual quantiles.'
+  status: new_analysis
+  source: steps/12_calibration/jerarquia_calibracion.csv
+  models:
+  - TFT (lr 1e-3) (native quantiles)
+  - LightGBM + residual quantiles
+  - XGBoost + residual quantiles
+  - LSTM + residual quantiles
+  - CatBoost + residual quantiles
+  - TFT (lr 1e-3) + residual quantiles
+  - Random Forest + residual quantiles
+  - Climatology + residual quantiles
+  - TFT + residual quantiles
+- id: RQ5-01
+  rq: RQ5
+  statement: 'Rainfall policy P0 minus P2, global test MAE: -0.0008 °C — no detectable effect (95 % CI
+    [-0.006, +0.005] °C; minimum detectable effect ≈ 0.009 °C); this is not evidence of equivalence.'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T6_precipitation_CI.csv
+  policy: P0
+  dMAE_C: -0.000815443541497
+  p_Holm: 0.7837162470431238
+  ci95:
+  - -0.0057094398297897
+  - 0.0051153769473343
+- id: RQ5-02
+  rq: RQ5
+  statement: 'Rainfall policy P1 minus P2, global test MAE: +0.0018 °C — no detectable effect (95 % CI
+    [-0.001, +0.005] °C; minimum detectable effect ≈ 0.006 °C); this is not evidence of equivalence.'
+  status: not_detected
+  source: steps/15_statistical_inference/tables/T6_precipitation_CI.csv
+  policy: P1
+  dMAE_C: 0.0017861093767588
+  p_Holm: 0.696822372939855
+  ci95:
+  - -0.0014313771385502
+  - 0.0054001189969746
+- id: RQ5-03
+  rq: RQ5
+  statement: 'With humidity, wind and T_dep observed at the valid time (C1, NOT operational) the same
+    LightGBM reaches 1.030 °C vs 1.621 °C under C0 (-0.591 °C): an upper bound on what an exogenous forecast
+    could add.'
+  status: descriptive
+  source: steps/15_statistical_inference/tables/T1_point_metrics_CI.csv
+  mae_C1: 1.0296339585281178
+  mae_C0: 1.6205765454985883
+  diff_C: -0.5909425869704705
+- id: RQ5-04
+  rq: RQ5
+  statement: 'C1 minus C0 MAE by band: 1-24 h -0.594 °C; 25-72 h -0.661 °C; 73-168 h -0.547 °C; 169-336
+    h -0.522 °C; 337-720 h -0.623 °C.'
+  status: descriptive
+  source: steps/15_statistical_inference/tables/T1_point_metrics_CI.csv
+  by_band:
+    001-024: -0.5935547653443465
+    025-072: -0.6609094148440335
+    073-168: -0.5467458815452209
+    169-336: -0.5223071442457101
+    337-720: -0.6231034703901466
+- id: RQ6-01
+  rq: RQ6
+  statement: 'LightGBM, all lead times (1-720 h): the largest SHAP share comes from Calendar (34%); next
+    Pressure (18%).'
+  status: descriptive
+  source: steps/13_explainability/shap_grupos_arboles.csv
+  band: global
+  shares:
+    Calendar: 0.3393653683937503
+    Pressure: 0.1812295232878262
+    Temperature history: 0.1712285517015696
+    T_dep: 0.0775230913677423
+    Climatology: 0.077492801278597
+    Humidity: 0.0560394706570421
+    Wind: 0.04751546405637
+    Rainfall: 0.0266883340335388
+    Lead time: 0.0229173952235633
+- id: RQ6-02
+  rq: RQ6
+  statement: 'LightGBM, 1-24 h: the largest SHAP share comes from Calendar (33%); next Temperature history
+    (22%).'
+  status: descriptive
+  source: steps/13_explainability/shap_grupos_arboles.csv
+  band: 001-024
+  shares:
+    Calendar: 0.329087570753479
+    Temperature history: 0.2163550003308596
+    Lead time: 0.1449654713605662
+    Pressure: 0.1081858187419803
+    Climatology: 0.0763562259888916
+    T_dep: 0.0453122716775914
+    Humidity: 0.0331191169562051
+    Wind: 0.0245582267972806
+    Rainfall: 0.0220602973931458
+- id: RQ6-03
+  rq: RQ6
+  statement: 'LightGBM, 25-72 h: the largest SHAP share comes from Calendar (40%); next Temperature history
+    (16%).'
+  status: descriptive
+  source: steps/13_explainability/shap_grupos_arboles.csv
+  band: 025-072
+  shares:
+    Calendar: 0.4003791921404263
+    Temperature history: 0.161855719109444
+    Pressure: 0.1393265719139063
+    Climatology: 0.1057796557759526
+    T_dep: 0.0576381819471021
+    Lead time: 0.0476212023250128
+    Humidity: 0.0379439541231517
+    Wind: 0.0253194930514366
+    Rainfall: 0.0241360296135674
+- id: RQ6-04
+  rq: RQ6
+  statement: 'LightGBM, 73-168 h: the largest SHAP share comes from Calendar (43%); next Pressure (16%).'
+  status: descriptive
+  source: steps/13_explainability/shap_grupos_arboles.csv
+  band: 073-168
+  shares:
+    Calendar: 0.42893383310072
+    Pressure: 0.1550483035319249
+    Temperature history: 0.14205896961374
+    Climatology: 0.0865989013059677
+    T_dep: 0.0673858172002819
+    Humidity: 0.044896311389602
+    Wind: 0.0393836667836552
+    Rainfall: 0.0249662609200454
+    Lead time: 0.0107279361540627
+- id: RQ6-05
+  rq: RQ6
+  statement: 'LightGBM, 169-336 h: the largest SHAP share comes from Calendar (36%); next Pressure (19%).'
+  status: descriptive
+  source: steps/13_explainability/shap_grupos_arboles.csv
+  band: 169-336
+  shares:
+    Calendar: 0.3568198358814076
+    Pressure: 0.1861004309679508
+    Temperature history: 0.1632862294305611
+    T_dep: 0.0798780024314008
+    Climatology: 0.0635438135081649
+    Humidity: 0.0609393258017233
+    Wind: 0.0514745361760738
+    Rainfall: 0.0254230858687807
+    Lead time: 0.0125347399339366
+- id: RQ6-06
+  rq: RQ6
+  statement: 'LightGBM, 337-720 h: the largest SHAP share comes from Calendar (29%); next Pressure (20%).'
+  status: descriptive
+  source: steps/13_explainability/shap_grupos_arboles.csv
+  band: 337-720
+  shares:
+    Calendar: 0.2911956957598497
+    Pressure: 0.2034474142055753
+    Temperature history: 0.1814047525705991
+    T_dep: 0.087013844742878
+    Climatology: 0.0760662549595435
+    Humidity: 0.0632793203278215
+    Wind: 0.0549670810966977
+    Rainfall: 0.0288519582619264
+    Lead time: 0.0137736780751086
+- id: RQ6-07
+  rq: RQ6
+  statement: 'LightGBM, all lead times: SHAP share of the exogenous histories T_dep 8%, Wind 5%, Humidity
+    6%, Pressure 18%, Rainfall 3%.'
+  status: descriptive
+  source: steps/13_explainability/shap_grupos_arboles.csv
+  shares:
+    T_dep: 0.0775230913677423
+    Wind: 0.04751546405637
+    Humidity: 0.0560394706570421
+    Pressure: 0.1812295232878262
+    Rainfall: 0.0266883340335388
+- id: RQ6-08
+  rq: RQ6
+  statement: 'LSTM: largest attribution share from Pressure (29%); 53% of the history attribution lies
+    in the last 24 h before the origin.'
+  status: descriptive
+  source: steps/13_explainability/atribucion_redes_grupos.csv
+  top_group: Pressure
+  share: 0.287830405208806
+  share_last_24h: 0.5261355489492405
+- id: RQ6-09
+  rq: RQ6
+  statement: 'TFT: largest attribution share from Climatology (59%); 8% of the history attribution lies
+    in the last 24 h before the origin.'
+  status: descriptive
+  source: steps/13_explainability/atribucion_redes_grupos.csv
+  top_group: Climatology
+  share: 0.5887433039112958
+  share_last_24h: 0.0825772777316148
+- id: RQ6-10
+  rq: RQ6
+  statement: 'TFT (lr 1e-3): largest attribution share from Calendar (38%); 8% of the history attribution
+    lies in the last 24 h before the origin.'
+  status: descriptive
+  source: steps/13_explainability/atribucion_redes_grupos.csv
+  top_group: Calendar
+  share: 0.3804694557998865
+  share_last_24h: 0.084391724085434
+- id: RQ3-25
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins of 2025: LightGBM skill vs climatology in all lead times (1-720
+    h) = +0.016 (95 % block-bootstrap CI [+0.001, +0.036], Holm p = 0.228).'
+  status: not_detected
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  band: global
+  skill: 0.015847253953679
+  ci95:
+  - 0.0006079116600636
+  - 0.0356643311291697
+  p_Holm: 0.2278860569715142
+  n_origins: 336
+- id: RQ3-26
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins of 2025: LSTM skill vs climatology in all lead times (1-720
+    h) = +0.010 (95 % block-bootstrap CI [-0.000, +0.020], Holm p = 0.230).'
+  status: not_detected
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  band: global
+  skill: 0.0096477070742984
+  ci95:
+  - -0.0001999472111229
+  - 0.0203433142432559
+  p_Holm: 0.2298850574712643
+  n_origins: 336
+- id: RQ3-27
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins of 2025: TFT skill vs climatology in all lead times (1-720
+    h) = -0.028 (95 % block-bootstrap CI [-0.052, -0.013], Holm p = 0.014).'
+  status: supported
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  band: global
+  skill: -0.0275079408523137
+  ci95:
+  - -0.0517887820596737
+  - -0.0133255559793262
+  p_Holm: 0.0139930034982508
+  n_origins: 336
+- id: RQ3-28
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins of 2025: LightGBM skill vs climatology in 1-24 h = +0.096
+    (95 % block-bootstrap CI [+0.063, +0.147], Holm p = 0.008).'
+  status: supported
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  band: 001-024
+  skill: 0.0964307372054843
+  ci95:
+  - 0.0625893878171388
+  - 0.1469930104236056
+  p_Holm: 0.0079960019990005
+  n_origins: 336
+- id: RQ3-29
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins of 2025: LSTM skill vs climatology in 1-24 h = +0.196 (95
+    % block-bootstrap CI [+0.131, +0.281], Holm p = 0.008).'
+  status: supported
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  band: 001-024
+  skill: 0.1961596860044012
+  ci95:
+  - 0.1314277677883163
+  - 0.2811285841729427
+  p_Holm: 0.0079960019990005
+  n_origins: 336
+- id: RQ3-30
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins of 2025: TFT skill vs climatology in 1-24 h = -0.040 (95 %
+    block-bootstrap CI [-0.070, -0.021], Holm p = 0.008).'
+  status: supported
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  band: 001-024
+  skill: -0.0404035631720689
+  ci95:
+  - -0.0698800031395204
+  - -0.0206376047043223
+  p_Holm: 0.0079960019990005
+  n_origins: 336
+- id: RQ3-31
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins of 2025: LightGBM skill vs climatology in 25-72 h = +0.026
+    (95 % block-bootstrap CI [+0.004, +0.053], Holm p = 0.092).'
+  status: not_detected
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  band: 025-072
+  skill: 0.0256531130861957
+  ci95:
+  - 0.0039287289417166
+  - 0.0527029417482547
+  p_Holm: 0.0919540229885057
+  n_origins: 336
+- id: RQ3-32
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins of 2025: LSTM skill vs climatology in 25-72 h = +0.062 (95
+    % block-bootstrap CI [+0.027, +0.114], Holm p = 0.008).'
+  status: supported
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  band: 025-072
+  skill: 0.0624472276532312
+  ci95:
+  - 0.0265033696539584
+  - 0.1140132405810861
+  p_Holm: 0.0079960019990005
+  n_origins: 336
+- id: RQ3-33
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins of 2025: TFT skill vs climatology in 25-72 h = -0.039 (95
+    % block-bootstrap CI [-0.068, -0.021], Holm p = 0.008).'
+  status: supported
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  band: 025-072
+  skill: -0.0388086139812848
+  ci95:
+  - -0.0680388476333454
+  - -0.0205201071088462
+  p_Holm: 0.0079960019990005
+  n_origins: 336
+- id: RQ3-34
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins of 2025: LightGBM skill vs climatology in 73-168 h = +0.010
+    (95 % block-bootstrap CI [-0.005, +0.031], Holm p = 1.000).'
+  status: not_detected
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  band: 073-168
+  skill: 0.0103938506289827
+  ci95:
+  - -0.0048691835553209
+  - 0.0311907430505356
+  p_Holm: 1.0
+  n_origins: 336
+- id: RQ3-35
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins of 2025: LSTM skill vs climatology in 73-168 h = +0.005 (95
+    % block-bootstrap CI [-0.007, +0.017], Holm p = 1.000).'
+  status: not_detected
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  band: 073-168
+  skill: 0.0046936827490563
+  ci95:
+  - -0.0070411281650999
+  - 0.0170828802926809
+  p_Holm: 1.0
+  n_origins: 336
+- id: RQ3-36
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins of 2025: TFT skill vs climatology in 73-168 h = -0.035 (95
+    % block-bootstrap CI [-0.065, -0.019], Holm p = 0.008).'
+  status: supported
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  band: 073-168
+  skill: -0.0351302822241261
+  ci95:
+  - -0.0648355935962481
+  - -0.0191516833850567
+  p_Holm: 0.0079960019990005
+  n_origins: 336
+- id: RQ3-37
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins of 2025: LightGBM skill vs climatology in 169-336 h = +0.009
+    (95 % block-bootstrap CI [-0.007, +0.028], Holm p = 1.000).'
+  status: not_detected
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  band: 169-336
+  skill: 0.0086762684614609
+  ci95:
+  - -0.0069180484040682
+  - 0.0284451346676394
+  p_Holm: 1.0
+  n_origins: 336
+- id: RQ3-38
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins of 2025: LSTM skill vs climatology in 169-336 h = -0.010 (95
+    % block-bootstrap CI [-0.019, -0.003], Holm p = 0.042).'
+  status: supported
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  band: 169-336
+  skill: -0.0095007989549038
+  ci95:
+  - -0.0192219819115535
+  - -0.0031125731286352
+  p_Holm: 0.0419790104947526
+  n_origins: 336
+- id: RQ3-39
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins of 2025: TFT skill vs climatology in 169-336 h = -0.031 (95
+    % block-bootstrap CI [-0.059, -0.014], Holm p = 0.014).'
+  status: supported
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  band: 169-336
+  skill: -0.0314709179799135
+  ci95:
+  - -0.0589165838302375
+  - -0.0142443599081655
+  p_Holm: 0.0139930034982508
+  n_origins: 336
+- id: RQ3-40
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins of 2025: LightGBM skill vs climatology in 337-720 h = +0.014
+    (95 % block-bootstrap CI [-0.003, +0.035], Holm p = 0.654).'
+  status: not_detected
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  band: 337-720
+  skill: 0.0141456712818042
+  ci95:
+  - -0.0027502301320902
+  - 0.034713407984249
+  p_Holm: 0.6536731634182908
+  n_origins: 336
+- id: RQ3-41
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins of 2025: LSTM skill vs climatology in 337-720 h = +0.001 (95
+    % block-bootstrap CI [-0.013, +0.014], Holm p = 1.000).'
+  status: not_detected
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  band: 337-720
+  skill: 0.0012196480909218
+  ci95:
+  - -0.0125761754169221
+  - 0.0137511994981782
+  p_Holm: 1.0
+  n_origins: 336
+- id: RQ3-42
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins of 2025: TFT skill vs climatology in 337-720 h = -0.022 (95
+    % block-bootstrap CI [-0.049, -0.005], Holm p = 0.126).'
+  status: not_detected
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  band: 337-720
+  skill: -0.0217270135946259
+  ci95:
+  - -0.0494775709897689
+  - -0.0052424509074401
+  p_Holm: 0.1259370314842578
+  n_origins: 336
+- id: RQ3-43
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins: LightGBM - Climatology global MAE -0.0259 °C (95 % CI [-0.0607,
+    -0.0031], Holm p = 0.135).'
+  status: not_detected
+  source: steps/14_robustness/diferencias_origenes_diarios.csv
+  dMAE_C: -0.0258642726014799
+  ci95:
+  - -0.0607456483731133
+  - -0.0031087036957508
+  p_Holm: 0.1349325337331334
+- id: RQ3-44
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins: LightGBM - Daily persistence global MAE -0.6101 °C (95 %
+    CI [-0.7303, -0.5235], Holm p = 0.008).'
+  status: supported
+  source: steps/14_robustness/diferencias_origenes_diarios.csv
+  dMAE_C: -0.6101312934395686
+  ci95:
+  - -0.7302785001551684
+  - -0.5235410489423953
+  p_Holm: 0.0079960019990005
+- id: RQ3-45
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins: LightGBM - XGBoost global MAE -0.0052 °C (95 % CI [-0.0119,
+    -0.0003], Holm p = 0.156).'
+  status: not_detected
+  source: steps/14_robustness/diferencias_origenes_diarios.csv
+  dMAE_C: -0.0052094984937671
+  ci95:
+  - -0.0119290569870548
+  - -0.00029954401487
+  p_Holm: 0.1559220389805097
+- id: RQ3-46
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins: LightGBM - CatBoost global MAE -0.0068 °C (95 % CI [-0.0215,
+    +0.0011], Holm p = 0.345).'
+  status: not_detected
+  source: steps/14_robustness/diferencias_origenes_diarios.csv
+  dMAE_C: -0.0068002870998251
+  ci95:
+  - -0.0214743874707999
+  - 0.0010951176852647
+  p_Holm: 0.3448275862068966
+- id: RQ3-47
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins: LightGBM - Random Forest global MAE -0.0109 °C (95 % CI [-0.0251,
+    +0.0023], Holm p = 0.345).'
+  status: not_detected
+  source: steps/14_robustness/diferencias_origenes_diarios.csv
+  dMAE_C: -0.010865195705348
+  ci95:
+  - -0.0251373575792957
+  - 0.0022993589074467
+  p_Holm: 0.3448275862068966
+- id: RQ3-48
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins: LightGBM - LSTM global MAE -0.0101 °C (95 % CI [-0.0411,
+    +0.0125], Holm p = 0.345).'
+  status: not_detected
+  source: steps/14_robustness/diferencias_origenes_diarios.csv
+  dMAE_C: -0.0101182685001857
+  ci95:
+  - -0.0411496235857375
+  - 0.0124888218344912
+  p_Holm: 0.3448275862068966
+- id: RQ3-49
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins: LightGBM - TFT global MAE -0.0708 °C (95 % CI [-0.1250, -0.0369],
+    Holm p = 0.008).'
+  status: supported
+  source: steps/14_robustness/diferencias_origenes_diarios.csv
+  dMAE_C: -0.0707599297916303
+  ci95:
+  - -0.1250076987797685
+  - -0.0369212317003544
+  p_Holm: 0.0079960019990005
+- id: RQ3-50
+  rq: RQ3
+  statement: 'Robustness, 336 daily origins: LightGBM - TFT (lr 1e-3) global MAE -0.0258 °C (95 % CI [-0.0700,
+    -0.0056], Holm p = 0.102).'
+  status: not_detected
+  source: steps/14_robustness/diferencias_origenes_diarios.csv
+  dMAE_C: -0.0257831862632156
+  ci95:
+  - -0.0700387909433732
+  - -0.0055884844906959
+  p_Holm: 0.1019490254872563
+- id: RQ3-51
+  rq: RQ3
+  statement: 'Block-length sensitivity: LightGBM - TFT global MAE, Holm p = 0.008 (block 15), 0.008 (block
+    30), 0.008 (block 60): same conclusion for every block length.'
+  status: supported
+  source: steps/14_robustness/sensibilidad_bloque.csv
+  p_holm_by_block:
+    '15': 0.0079960019990005
+    '30': 0.0079960019990005
+    '60': 0.0079960019990005
+- id: RQ3-52
+  rq: RQ3
+  statement: 'Block-length sensitivity: LightGBM - Climatology global MAE, Holm p = 0.054 (block 15),
+    0.135 (block 30), 0.100 (block 60): same conclusion for every block length.'
+  status: not_detected
+  source: steps/14_robustness/sensibilidad_bloque.csv
+  p_holm_by_block:
+    '15': 0.0539730134932533
+    '30': 0.1349325337331334
+    '60': 0.0999500249875062
+- id: RQ3-53
+  rq: RQ3
+  statement: 'Seed sensitivity: global test MAE of CatBoost ranges 1.626-1.630 °C over 3 seeds; LightGBM
+    (1.621 °C; no row or feature subsampling, so one run) is better than every seed.'
+  status: descriptive
+  source: steps/14_robustness/semillas_resumen.csv
+  mae_min: 1.626225391037562
+  mae_max: 1.6303205828582157
+  mae_lightgbm: 1.6205765454985883
+- id: RQ3-54
+  rq: RQ3
+  statement: 'Seed sensitivity: global test MAE of Random Forest ranges 1.644-1.649 °C over 3 seeds; LightGBM
+    (1.621 °C; no row or feature subsampling, so one run) is better than every seed.'
+  status: descriptive
+  source: steps/14_robustness/semillas_resumen.csv
+  mae_min: 1.6442092723830974
+  mae_max: 1.649069184614155
+  mae_lightgbm: 1.6205765454985883
+- id: RQ3-55
+  rq: RQ3
+  statement: 'Seed sensitivity: global test MAE of LSTM ranges 1.650-1.659 °C over 3 seeds; LightGBM (1.621
+    °C; no row or feature subsampling, so one run) is better than every seed.'
+  status: descriptive
+  source: steps/14_robustness/semillas_resumen.csv
+  mae_min: 1.650445296375105
+  mae_max: 1.6593338029809694
+  mae_lightgbm: 1.6205765454985883
+- id: RQ3-56
+  rq: RQ3
+  statement: 'Seed sensitivity: global test MAE of TFT ranges 1.667-1.695 °C over 3 seeds; LightGBM (1.621
+    °C; no row or feature subsampling, so one run) is better than every seed.'
+  status: descriptive
+  source: steps/14_robustness/semillas_resumen.csv
+  mae_min: 1.6668837469155553
+  mae_max: 1.6948510852112708
+  mae_lightgbm: 1.6205765454985883
+- id: RQ4-10
+  rq: RQ4
+  statement: 'Robustness, 336 daily origins: TFT (native quantiles) P10-P90 coverage 0.473 (95 % CI [0.440,
+    0.537]); 0.80 outside the interval.'
+  status: descriptive
+  source: steps/14_robustness/cobertura_origenes_diarios.csv
+  model: TFT
+  picp: 0.4726844610110826
+  ci95:
+  - 0.4398028274756304
+  - 0.5372816996584506
+  nominal_inside_ci: false
+- id: RQ4-11
+  rq: RQ4
+  statement: 'Robustness, 336 daily origins: TFT (lr 1e-3) (native quantiles) P10-P90 coverage 0.781 (95
+    % CI [0.754, 0.808]); 0.80 inside the interval.'
+  status: descriptive
+  source: steps/14_robustness/cobertura_origenes_diarios.csv
+  model: TFT_sens_lr
+  picp: 0.7814299264485639
+  ci95:
+  - 0.7540481901929948
+  - 0.8078344283624858
+  nominal_inside_ci: true
+- id: RQ4-12
+  rq: RQ4
+  statement: 'Robustness, 336 daily origins: Climatology + residual quantiles P10-P90 coverage 0.783 (95
+    % CI [0.735, 0.825]); 0.80 inside the interval.'
+  status: new_analysis
+  source: steps/14_robustness/cobertura_origenes_diarios.csv
+  model: REF|Climatologia#cal
+  picp: 0.782677971178487
+  ci95:
+  - 0.7349228135347086
+  - 0.8249260232380152
+  nominal_inside_ci: true
+- id: RQ4-13
+  rq: RQ4
+  statement: 'Robustness, 336 daily origins: Daily persistence + residual quantiles P10-P90 coverage 0.751
+    (95 % CI [0.715, 0.786]); 0.80 outside the interval.'
+  status: new_analysis
+  source: steps/14_robustness/cobertura_origenes_diarios.csv
+  model: REF|Persistencia_diaria#cal
+  picp: 0.7507613072852531
+  ci95:
+  - 0.7151111954640786
+  - 0.7861973908003091
+  nominal_inside_ci: false
+- id: RQ4-14
+  rq: RQ4
+  statement: 'Robustness, 336 daily origins: LightGBM + residual quantiles P10-P90 coverage 0.786 (95
+    % CI [0.745, 0.827]); 0.80 inside the interval.'
+  status: new_analysis
+  source: steps/14_robustness/cobertura_origenes_diarios.csv
+  model: LightGBM|W1|D1|anom|P2|C0#cal
+  picp: 0.7861267347821745
+  ci95:
+  - 0.744922968555696
+  - 0.8273734188360162
+  nominal_inside_ci: true
+- id: RQ4-15
+  rq: RQ4
+  statement: 'Robustness, 336 daily origins: XGBoost + residual quantiles P10-P90 coverage 0.781 (95 %
+    CI [0.740, 0.823]); 0.80 inside the interval.'
+  status: new_analysis
+  source: steps/14_robustness/cobertura_origenes_diarios.csv
+  model: XGBoost|W1|D1|anom|P2|C0#cal
+  picp: 0.7814798482377608
+  ci95:
+  - 0.7404920679604053
+  - 0.8231121765629584
+  nominal_inside_ci: true
+- id: RQ4-16
+  rq: RQ4
+  statement: 'Robustness, 336 daily origins: CatBoost + residual quantiles P10-P90 coverage 0.782 (95
+    % CI [0.741, 0.825]); 0.80 inside the interval.'
+  status: new_analysis
+  source: steps/14_robustness/cobertura_origenes_diarios.csv
+  model: CatBoost|W1|D1|anom|P2|C0#cal
+  picp: 0.7823493193996073
+  ci95:
+  - 0.7406242742341114
+  - 0.8248495472901638
+  nominal_inside_ci: true
+- id: RQ4-17
+  rq: RQ4
+  statement: 'Robustness, 336 daily origins: Random Forest + residual quantiles P10-P90 coverage 0.782
+    (95 % CI [0.742, 0.824]); 0.80 inside the interval.'
+  status: new_analysis
+  source: steps/14_robustness/cobertura_origenes_diarios.csv
+  model: RandomForest|W1|D1|anom|P2|C0#cal
+  picp: 0.7824491629780012
+  ci95:
+  - 0.7422280591887773
+  - 0.8237772607529052
+  nominal_inside_ci: true
+- id: RQ4-18
+  rq: RQ4
+  statement: 'Robustness, 336 daily origins: LSTM + residual quantiles P10-P90 coverage 0.787 (95 % CI
+    [0.749, 0.825]); 0.80 inside the interval.'
+  status: new_analysis
+  source: steps/14_robustness/cobertura_origenes_diarios.csv
+  model: LSTM#cal
+  picp: 0.7867590774453357
+  ci95:
+  - 0.7487011727945018
+  - 0.8251485230164882
+  nominal_inside_ci: true
+- id: RQ4-19
+  rq: RQ4
+  statement: 'Robustness, 336 daily origins: TFT + residual quantiles P10-P90 coverage 0.781 (95 % CI
+    [0.735, 0.818]); 0.80 inside the interval.'
+  status: new_analysis
+  source: steps/14_robustness/cobertura_origenes_diarios.csv
+  model: TFT#cal
+  picp: 0.7813259227210704
+  ci95:
+  - 0.7352205075333861
+  - 0.8175960385640341
+  nominal_inside_ci: true
+- id: RQ4-20
+  rq: RQ4
+  statement: 'Robustness, 336 daily origins: TFT (lr 1e-3) + residual quantiles P10-P90 coverage 0.785
+    (95 % CI [0.744, 0.824]); 0.80 inside the interval.'
+  status: new_analysis
+  source: steps/14_robustness/cobertura_origenes_diarios.csv
+  model: TFT_sens_lr#cal
+  picp: 0.7850367757180418
+  ci95:
+  - 0.7444218019087527
+  - 0.8237934925305718
+  nominal_inside_ci: true

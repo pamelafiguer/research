@@ -1,0 +1,10 @@
+{
+  "stage": "06_ablation_anomaly_tdep",
+  "scheme": 3,
+  "key": "a5c95a4c06774c811d80b73a409348410302643625da52d52ead505e09c5255a",
+  "mode": "full",
+  "results_version": 1,
+  "code_sha": "e0d2214d7d66ec3898c555d5e831886aad469477123b1419a6918dd5f7dfc9a8",
+  "elapsed_s": 513.52,
+  "finished": "2026-11-21T03:07:45+00:00"
+}

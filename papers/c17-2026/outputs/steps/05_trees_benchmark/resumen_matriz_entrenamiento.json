@@ -1,0 +1,13 @@
+{
+  "n_origenes": 2132,
+  "paso_origen_h": 24,
+  "primer_origen": "2018-01-31 00:00:00",
+  "ultimo_origen": "2023-12-02 00:00:00",
+  "filas_totales": 1535040,
+  "filas_objetivo_valido": 1518262,
+  "filas_descartadas_objetivo_faltante": 16778,
+  "max_fecha_valida": "2023-12-31 23:00:00",
+  "max_historia_menos_origen_h": -1.0,
+  "n_columnas_superset": 95,
+  "memoria_X_MB": 550.2
+}

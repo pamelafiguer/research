@@ -1,0 +1,209 @@
+stage: 09_tft
+title: Temporal Fusion Transformer (P10/P50/P90) and its learning-rate sensitivity run
+rq:
+- RQ3
+- RQ4
+status: ok
+mode: full
+results_version: 1
+started: '2026-11-21T03:13:05+00:00'
+finished: '2026-11-21T03:16:07+00:00'
+elapsed_s: 182.1
+depends_on:
+- stage: 08_lstm
+  status: ok
+  mode: full
+  finished: '2026-11-21T03:13:03+00:00'
+  results_version: 1
+inputs:
+- path: steps/08_lstm/escalado_entrenamiento.json
+  bytes: 1071
+  sha256: 60464435c492423038e7f9d113443ab4726b05d1d2b6bede05464360109d2be5
+declared_outputs:
+- steps/09_tft/predicciones_tft.parquet
+- steps/09_tft/tft_pesos_seleccion_variables.csv
+- steps/09_tft/metricas_probabilisticas_TFT.csv
+- steps/09_tft/redes_entrenadas.csv
+- steps/09_tft/summary.json
+steps:
+- step: scaler (verified against 08_lstm) and tensors
+  seconds: 16.647
+  status: ok
+- step: determinism test (CPU, subset)
+  seconds: 11.296
+  status: ok
+- step: train TFT models (epoch selected on validation 2024)
+  seconds: 149.597
+  status: ok
+- step: predict every window (quantiles)
+  seconds: 1.635
+  status: ok
+- step: TFT interpretability (variable selection and attention, test windows)
+  seconds: 0.543
+  status: ok
+- step: write
+  seconds: 0.212
+  status: ok
+checks:
+  passed: 2
+  failed: 0
+  skipped: 0
+  items:
+  - codigo: F3-T04
+    test: Two trainings with seed 42 give bitwise-identical weights (TFT, CPU)
+    estado: PASA
+    detalle: ''
+  - codigo: F3-T09
+    test: TFT quantiles monotone after rearrangement (P10 <= P50 <= P90)
+    estado: PASA
+    detalle: 'crossing before rearrangement: TFT 5.23 %, TFT_sens_lr 0.00 %'
+key_results:
+- key: selected_epoch.TFT
+  value: 15
+  unit: epoch
+  description: epoch with the lowest validation loss, TFT
+  source: steps/09_tft/redes_entrenadas.csv
+  max_epochs: 15
+- key: selected_epoch.TFT_sens_lr
+  value: 13
+  unit: epoch
+  description: epoch with the lowest validation loss, TFT_sens_lr
+  source: steps/09_tft/redes_entrenadas.csv
+  max_epochs: 15
+- key: mae_test.TFT
+  value: 1.686591399319054
+  unit: °C
+  description: global MAE of TFT (P50), test 2025 corrected
+  source: steps/09_tft/metricas_tft.csv
+- key: picp_test.TFT
+  value: 0.46115317414094353
+  unit: fraction
+  description: coverage of the P10-P90 interval of TFT (nominal 0.80), test 2025
+  source: steps/09_tft/metricas_probabilisticas_TFT.csv
+  rq: RQ4
+- key: quantile_crossing.TFT
+  value: 0.05227623456790123
+  unit: fraction
+  description: share of hours whose raw quantiles crossed before rearrangement
+  source: steps/09_tft/predicciones_tft.parquet
+- key: mae_test.TFT_sens_lr
+  value: 1.6424493992388756
+  unit: °C
+  description: global MAE of TFT_sens_lr (P50), test 2025 corrected
+  source: steps/09_tft/metricas_tft.csv
+- key: picp_test.TFT_sens_lr
+  value: 0.7768200349446709
+  unit: fraction
+  description: coverage of the P10-P90 interval of TFT_sens_lr (nominal 0.80), test 2025
+  source: steps/09_tft/metricas_probabilisticas_TFT.csv
+  rq: RQ4
+- key: quantile_crossing.TFT_sens_lr
+  value: 0.0
+  unit: fraction
+  description: share of hours whose raw quantiles crossed before rearrangement
+  source: steps/09_tft/predicciones_tft.parquet
+notes: []
+artifacts:
+- path: steps/09_tft/predicciones_tft.parquet
+  description: 'TFT forecasts: yhat = P50, plus q10, q50, q90'
+  bytes: 2356548
+  sha256: e95f1b3d8c380e53b2922bb2c2d841ca1a349277b90a2899be94a3f5d36ca9c0
+  rows: 51840
+  columns:
+  - modelo
+  - conjunto
+  - calendario
+  - split
+  - ventana_k
+  - origen_t0
+  - h
+  - tramo
+  - fecha_valida
+  - y
+  - yhat
+  - q10
+  - q50
+  - q90
+- path: steps/09_tft/metricas_tft.csv
+  description: TFT point metrics (P50) by set and lead-time band
+  bytes: 4166
+  sha256: 9666d5ece15f5443f88f1500adca5ec6146631e36f5734d20c60eaaf562ec397
+  rows: 36
+  columns:
+  - modelo
+  - conjunto
+  - tramo
+  - n
+  - MAE
+  - RMSE
+  - MBE
+  - MASE
+- path: steps/09_tft/metricas_probabilisticas_TFT.csv
+  description: PICP (nominal 0.80), MPIW, shares below P10 / above P90, quantile loss, by set and band
+  bytes: 7139
+  sha256: 797aa87a7df86752c5cb6711d97ed27bf27c5b7440ca247990ad7c6043302099
+  rows: 36
+  columns:
+  - modelo
+  - conjunto
+  - tramo
+  - n
+  - nominal_P10_P90
+  - PICP
+  - MPIW
+  - frac_bajo_P10
+  - frac_sobre_P90
+  - QL_q10
+  - QL_q50
+  - QL_q90
+  - QL_media
+- path: steps/09_tft/historial_entrenamiento.csv
+  description: Training loss, validation loss and validation MAE per epoch
+  bytes: 2250
+  sha256: 651c04d1aefb4cf24715c89a36506411a226bdc2d0fdbab6af5610325f485533
+  rows: 30
+  columns:
+  - epoca
+  - perdida_ent
+  - perdida_val
+  - MAE_val_C
+  - segundos
+  - modelo
+- path: steps/09_tft/redes_entrenadas.csv
+  description: 'Trained networks: selected epoch, parameters, seconds, device, cache key'
+  bytes: 423
+  sha256: 07c588a8aa11a8763a1ba8ffb4ac7db41ad2649babed9034f355ced76cc6b737
+  rows: 2
+  columns:
+  - modelo
+  - rol
+  - origen
+  - mejor_epoca
+  - mejor_perdida_val
+  - n_parametros
+  - segundos_entrenamiento
+  - lr
+  - epocas
+  - lote
+  - dispositivo
+  - clave_cache
+- path: steps/09_tft/tft_pesos_seleccion_variables.csv
+  description: Mean variable-selection weights of the TFT encoder and decoder (descriptive)
+  bytes: 1598
+  sha256: b84e79441ca94daa4ec9c4f45d3f3f90e819728667386aa1a2bf259042108f46
+  rows: 40
+  columns:
+  - variable
+  - peso_medio
+  - bloque
+  - modelo
+- path: steps/09_tft/tft_atencion_por_rezago.csv
+  description: Mean TFT attention by lag before the origin (descriptive)
+  bytes: 17683
+  sha256: cc9734af5f9503c087e2a8df923b1bbfc2a4b2ad95dfb2bda53e447c6547203c
+  rows: 720
+  columns:
+  - rezago_h
+  - atencion_media
+  - modelo
+error: null

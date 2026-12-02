@@ -1,0 +1,168 @@
+stage: 06_ablation_anomaly_tdep
+title: 2x2x2 factorial ablation (wind, T_dep, anomaly target) with LightGBM
+rq:
+- RQ1
+- RQ2
+status: ok
+mode: full
+results_version: 1
+started: '2026-11-21T02:59:12+00:00'
+finished: '2026-11-21T03:07:44+00:00'
+elapsed_s: 512.1
+depends_on:
+- stage: 05_trees_benchmark
+  status: ok
+  mode: full
+  finished: '2026-11-21T02:59:09+00:00'
+  results_version: 1
+inputs:
+- path: steps/05_trees_benchmark/resumen_matriz_entrenamiento.json
+  bytes: 382
+  sha256: fe6aef1559bf0e8f0d9c003dcc0dd850a17319f3ab86cd9a84c9d533ec98de30
+declared_outputs:
+- steps/06_ablation_anomaly_tdep/predicciones_ablacion.parquet
+- steps/06_ablation_anomaly_tdep/ablacion_efectos_factoriales.csv
+- steps/06_ablation_anomaly_tdep/summary.json
+steps:
+- step: training matrix (same rows as 05)
+  seconds: 22.546
+  status: ok
+- step: train or load the eight configurations
+  seconds: 482.705
+  status: ok
+- step: predict every window and estimate factorial effects
+  seconds: 5.87
+  status: ok
+- step: write
+  seconds: 0.289
+  status: ok
+checks:
+  passed: 1
+  failed: 0
+  skipped: 0
+  items:
+  - codigo: F2-T04
+    test: 'Persistence: reloaded ablation models predict exactly as in memory'
+    estado: PASA
+    detalle: 8/8 models
+key_results:
+- key: effect_test_global.C_anomalia
+  value: -0.00545731801349969
+  unit: °C
+  description: Yates effect of factor C_anomalia on global MAE, test 2025 (point estimate; negative =
+    helps)
+  source: steps/06_ablation_anomaly_tdep/ablacion_efectos_factoriales.csv
+  rq: RQ1
+- key: effect_test_global.B_Tdep
+  value: -0.0003693415498313146
+  unit: °C
+  description: Yates effect of factor B_Tdep on global MAE, test 2025 (point estimate; negative = helps)
+  source: steps/06_ablation_anomaly_tdep/ablacion_efectos_factoriales.csv
+  rq: RQ2
+- key: effect_test_global.A_viento
+  value: -8.89233217528651e-05
+  unit: °C
+  description: Yates effect of factor A_viento on global MAE, test 2025 (point estimate; negative = helps)
+  source: steps/06_ablation_anomaly_tdep/ablacion_efectos_factoriales.csv
+  rq: RQ2
+- key: mae_test_range
+  value:
+  - 1.620576545498588
+  - 1.628043163673199
+  unit: °C
+  description: range of global test MAE across the eight configurations
+  source: steps/06_ablation_anomaly_tdep/metricas_ablacion.csv
+notes: []
+artifacts:
+- path: steps/06_ablation_anomaly_tdep/predicciones_ablacion.parquet
+  description: Forecasts of the eight ablation configurations
+  bytes: 2149688
+  sha256: fb7e553fe9e8346369a4d008567383a9a22e3c1b55cfe8862b7e88ed5e2c5b28
+  rows: 207360
+  columns:
+  - modelo
+  - conjunto
+  - calendario
+  - split
+  - ventana_k
+  - origen_t0
+  - h
+  - tramo
+  - fecha_valida
+  - y
+  - yhat
+- path: steps/06_ablation_anomaly_tdep/metricas_ablacion.csv
+  description: Ablation metrics by set and lead-time band
+  bytes: 19084
+  sha256: dd058d8b98daa12a4159a87685e232fdd6265c20ceddd24769d3881bcf669ef0
+  rows: 144
+  columns:
+  - modelo
+  - conjunto
+  - tramo
+  - n
+  - MAE
+  - RMSE
+  - MBE
+  - MASE
+- path: steps/06_ablation_anomaly_tdep/ablacion_2x2x2_mae.csv
+  description: 'MAE of each configuration (rows: wind, T_dep, target) by set|band (columns)'
+  bytes: 3551
+  sha256: 11afe4f8da15459274bf24b3e89be3874e4e7e3d3f61a12aa745c3dc226e6730
+  rows: 8
+  columns:
+  - viento
+  - Tdep
+  - objetivo
+  - modelo
+  - validacion_corregido|global
+  - validacion_corregido|001-024
+  - validacion_corregido|025-072
+  - validacion_corregido|073-168
+  - validacion_corregido|169-336
+  - validacion_corregido|337-720
+  - prueba_corregido|global
+  - prueba_corregido|001-024
+  - prueba_corregido|025-072
+  - prueba_corregido|073-168
+  - prueba_corregido|169-336
+  - prueba_corregido|337-720
+  - prueba_original|global
+  - prueba_original|001-024
+  - prueba_original|025-072
+  - prueba_original|073-168
+  - prueba_original|169-336
+  - prueba_original|337-720
+- path: steps/06_ablation_anomaly_tdep/ablacion_efectos_factoriales.csv
+  description: Yates effects A (wind), B (T_dep), C (anomaly) and interactions, by set and band; effect
+    = mean MAE at '+' minus mean MAE at '-'
+  bytes: 3638
+  sha256: 97a7c7dfa102c2bae4efa948d8a93e26e2b3b12fcdc488cd14128770e8a69547
+  rows: 18
+  columns:
+  - conjunto
+  - tramo
+  - MAE_medio
+  - A_viento
+  - B_Tdep
+  - C_anomalia
+  - AB
+  - AC
+  - BC
+  - ABC
+- path: steps/06_ablation_anomaly_tdep/modelos_entrenados.csv
+  description: Trained or cached ablation models and their checks
+  bytes: 2367
+  sha256: aa0b52a02d700d882dd92c0b89d63122f231604d5df8d77a90e9f9cdd62426e2
+  rows: 8
+  columns:
+  - modelo
+  - familia
+  - clave_cache
+  - n_columnas
+  - n_filas
+  - origen
+  - segundos_entrenamiento
+  - roundtrip_identico
+  - hiperparametros
+error: null

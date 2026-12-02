@@ -1,0 +1,211 @@
+{
+  "stage": "01_data_qc",
+  "title": "Ingestion, quality control and derived variables",
+  "rq": [
+    "RQ0"
+  ],
+  "status": "ok",
+  "mode": "full",
+  "results_version": 1,
+  "started": "2026-11-21T02:46:26+00:00",
+  "finished": "2026-11-21T02:46:29+00:00",
+  "elapsed_s": 2.4,
+  "depends_on": [],
+  "inputs": [],
+  "declared_outputs": [
+    "steps/01_data_qc/serie_procesada.parquet",
+    "steps/01_data_qc/qc_resumen.json",
+    "steps/01_data_qc/qc_huecos_TT.csv",
+    "steps/01_data_qc/summary.json"
+  ],
+  "steps": [
+    {
+      "step": "read raw CSV and audit the hourly grid",
+      "seconds": 0.251,
+      "status": "ok"
+    },
+    {
+      "step": "quality control and derived variables",
+      "seconds": 0.14,
+      "status": "ok"
+    },
+    {
+      "step": "write the processed series and the QC record",
+      "seconds": 1.938,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "items": [
+      {
+        "codigo": "T01",
+        "test": "Malla horaria completa, única y monótona",
+        "estado": "PASA",
+        "detalle": "70128 h"
+      },
+      {
+        "codigo": "T13",
+        "test": "Ciclo diurno coherente con hora local UTC-5",
+        "estado": "PASA",
+        "detalle": "máx TT 14 h, mín 5 h, mediodía solar ≈ 12.021 h"
+      },
+      {
+        "codigo": "T12",
+        "test": "Derivadas consistentes (|u,v| = FF; Td <= TT; Tdep >= 0)",
+        "estado": "PASA",
+        "detalle": "max| |(u,v)| - FF | = 1.78e-15"
+      }
+    ]
+  },
+  "key_results": [
+    {
+      "key": "csv_sha256",
+      "value": "16eac745a96277b467300e461a7be5fd57df07228ed9d0c798d14d4d2222f410",
+      "unit": "",
+      "description": "SHA-256 of the input CSV",
+      "source": "huayao_hourly_2018_2025.csv"
+    },
+    {
+      "key": "raw_rows",
+      "value": 70128,
+      "unit": "rows",
+      "description": "rows in the raw CSV",
+      "source": "qc_resumen.json"
+    },
+    {
+      "key": "hours_total",
+      "value": 70128,
+      "unit": "h",
+      "description": "hourly time stamps 2018-01-01 00:00 → 2025-12-31 23:00",
+      "source": "steps/01_data_qc/serie_procesada.parquet"
+    },
+    {
+      "key": "logger_outage_hours",
+      "value": 700,
+      "unit": "h",
+      "description": "hours with all six variables missing",
+      "source": "steps/01_data_qc/qc_resumen.json"
+    },
+    {
+      "key": "tt_missing_hours",
+      "value": 700,
+      "unit": "h",
+      "description": "hours with missing TT (never imputed)",
+      "source": "steps/01_data_qc/qc_huecos_TT.csv"
+    },
+    {
+      "key": "diurnal_max_hour",
+      "value": 14,
+      "unit": "h local",
+      "description": "hour of the mean TT maximum",
+      "source": "steps/01_data_qc/qc_resumen.json"
+    },
+    {
+      "key": "diurnal_min_hour",
+      "value": 5,
+      "unit": "h local",
+      "description": "hour of the mean TT minimum",
+      "source": "steps/01_data_qc/qc_resumen.json"
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/01_data_qc/serie_procesada.parquet",
+      "description": "Processed hourly series (QC applied, u, v, Td, Tdep, missing masks) with split label; the only source of the series for every later stage",
+      "bytes": 5675489,
+      "sha256": "46902c042cd619cef9f7518b3606d9db021473b9c45b0e64309455b279accc27",
+      "rows": 70128,
+      "columns": [
+        "ts",
+        "split",
+        "TT",
+        "HR",
+        "RR",
+        "PP",
+        "FF",
+        "DD",
+        "u",
+        "v",
+        "Td",
+        "Tdep",
+        "falta_TT",
+        "falta_HR",
+        "falta_RR",
+        "falta_PP",
+        "falta_FF",
+        "falta_DD"
+      ]
+    },
+    {
+      "path": "steps/01_data_qc/serie_meta.json",
+      "description": "Content hash of the processed series, verified by every stage that reads it",
+      "bytes": 372,
+      "sha256": "626cd6c2146805012caf70ab9241f8b16f07325df9208ea5642bfa6b653e52f3"
+    },
+    {
+      "path": "steps/01_data_qc/qc_banderas_horarias.csv.gz",
+      "description": "Hourly QC flags (informative except out-of-range values, which become NaN)",
+      "bytes": 197541,
+      "sha256": "5f852929c4332968c08e99cdee5d592d7ebe52a1d8a511c80d43cc76e013184a",
+      "rows": 70128,
+      "columns": [
+        "ts",
+        "ts_insertada",
+        "apagon_registrador",
+        "fuera_limite_TT",
+        "fuera_limite_HR",
+        "fuera_limite_RR",
+        "fuera_limite_PP",
+        "fuera_limite_FF",
+        "fuera_limite_DD",
+        "paso_TT",
+        "paso_TT_con_lluvia",
+        "pico_TT_bilateral",
+        "plano_TT",
+        "HR_muy_baja",
+        "RR_extrema",
+        "RR_resolucion_atipica",
+        "calma"
+      ]
+    },
+    {
+      "path": "steps/01_data_qc/qc_huecos_TT.csv",
+      "description": "Runs of missing TT: start, end, hours",
+      "bytes": 4360,
+      "sha256": "c02d8c64b348a37a8911016431e1985fe673168e307302c10da7b4646416dde2",
+      "rows": 103,
+      "columns": [
+        "inicio",
+        "fin",
+        "horas"
+      ]
+    },
+    {
+      "path": "steps/01_data_qc/qc_resumen.json",
+      "description": "Raw-grid audit, flag counts by year, time-zone check",
+      "bytes": 5353,
+      "sha256": "89045fce6183b1d566a503c7ca95ffac6c8b5ddaf736893e899050b89a8f5717"
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "colab": true,
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10",
+    "torch": "2.14.1+cu130",
+    "matplotlib": "3.10.0",
+    "pyarrow": "23.0.1"
+  },
+  "error": null
+}

@@ -1,0 +1,18 @@
+{
+  "modelo": "RandomForest|W1|D1|anom|P2|C0",
+  "familia": "RandomForest",
+  "clave_cache": "94d736f492453384f78de724f5e5939d83b0974eb7df7883797252e0400b82ce",
+  "n_columnas": 75,
+  "n_filas": 1518262,
+  "params": {
+    "n_estimators": 100,
+    "max_depth": 16,
+    "min_samples_leaf": 20,
+    "max_features": 0.33,
+    "max_samples": 0.2
+  },
+  "segundos_entrenamiento": 425.65,
+  "roundtrip_identico": true,
+  "sha_pred_control": "149cb75124b3e7874712809337c9d3b8baa931158ca1da1c62f0e8468e786d52",
+  "bytes_modelo": 18590530
+}

@@ -1,0 +1,509 @@
+{
+  "stage": "13_explainability",
+  "title": "SHAP explanations - TreeSHAP for trees, expected gradients for LSTM and TFT",
+  "rq": [
+    "RQ1",
+    "RQ2",
+    "RQ6"
+  ],
+  "status": "ok",
+  "mode": "full",
+  "results_version": 1,
+  "started": "2026-11-21T03:18:39+00:00",
+  "finished": "2026-11-21T03:26:43+00:00",
+  "elapsed_s": 484.0,
+  "depends_on": [
+    {
+      "stage": "05_trees_benchmark",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-21T02:59:09+00:00",
+      "results_version": 1
+    },
+    {
+      "stage": "08_lstm",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-21T03:13:03+00:00",
+      "results_version": 1
+    },
+    {
+      "stage": "09_tft",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-21T03:16:07+00:00",
+      "results_version": 1
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/05_trees_benchmark/resumen_matriz_entrenamiento.json",
+      "bytes": 382,
+      "sha256": "fe6aef1559bf0e8f0d9c003dcc0dd850a17319f3ab86cd9a84c9d533ec98de30"
+    },
+    {
+      "path": "steps/08_lstm/redes_entrenadas.csv",
+      "bytes": 269,
+      "sha256": "aad55945755f8d1c08f2e746e3b900d0565cbedfb7f23455a13bd345806108c9"
+    },
+    {
+      "path": "steps/09_tft/redes_entrenadas.csv",
+      "bytes": 423,
+      "sha256": "07c588a8aa11a8763a1ba8ffb4ac7db41ad2649babed9034f355ced76cc6b737"
+    }
+  ],
+  "declared_outputs": [
+    "steps/13_explainability/shap_grupos_arboles.csv",
+    "steps/13_explainability/shap_importancia_arboles.csv",
+    "steps/13_explainability/shap_rezagos_arboles.csv",
+    "steps/13_explainability/shap_valores_LightGBM.parquet",
+    "steps/13_explainability/atribucion_redes_grupos.csv",
+    "steps/13_explainability/atribucion_redes_rezagos.csv",
+    "steps/13_explainability/summary.json"
+  ],
+  "steps": [
+    {
+      "step": "TreeSHAP for the four tree families (test windows 2025)",
+      "seconds": 255.546,
+      "status": "ok"
+    },
+    {
+      "step": "expected-gradient SHAP for the networks",
+      "seconds": 78.198,
+      "status": "ok"
+    },
+    {
+      "step": "stability of the network attributions (other baselines, more samples)",
+      "seconds": 148.942,
+      "status": "ok"
+    },
+    {
+      "step": "write",
+      "seconds": 0.285,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "items": [
+      {
+        "codigo": "XAI-T02",
+        "test": "Explained rows are forecast hours of the 2025 test windows only",
+        "estado": "PASA",
+        "detalle": "8640 rows, 12 windows"
+      },
+      {
+        "codigo": "XAI-T01",
+        "test": "TreeSHAP additivity: base value + sum of SHAP values = model output for every row",
+        "estado": "PASA",
+        "detalle": "LightGBM 6.4e-15; XGBoost 8.2e-07; CatBoost 2.9e-15; RandomForest 2.9e-14"
+      },
+      {
+        "codigo": "XAI-T04",
+        "test": "Expected-gradient baseline drawn from training origins only (targets <= end of 2023)",
+        "estado": "PASA",
+        "detalle": "64 origins 2018-05-04 → 2023-09-24"
+      },
+      {
+        "codigo": "XAI-T03",
+        "test": "Expected-gradient completeness: sum of attributions tracks f(x) - E[f(baseline)] (correlation >= 0.9 over windows x bands x models)",
+        "estado": "PASA",
+        "detalle": "r = 0.964; median |gap| 0.040 °C vs median |f(x) - E f| 0.153 °C"
+      },
+      {
+        "codigo": "XAI-T05",
+        "test": "Network attributions stable: with another draw of training baselines and 2x the samples, no input group's share moves by more than 0.10 (all lead times, every network)",
+        "estado": "PASA",
+        "detalle": "LSTM: max Δ 0.019, Spearman 1.00, same top group True; TFT: max Δ 0.055, Spearman 1.00, same top group True; TFT_sens_lr: max Δ 0.030, Spearman 1.00, same top group True"
+      }
+    ]
+  },
+  "key_results": [
+    {
+      "key": "lightgbm_top_group.global",
+      "value": "Calendar",
+      "unit": "",
+      "description": "input group with the largest mean |SHAP| in LightGBM, band global",
+      "source": "steps/13_explainability/shap_grupos_arboles.csv",
+      "rq": "RQ6",
+      "share": 0.3393653683937503,
+      "mean_abs_shap_C": 0.19939932586070733
+    },
+    {
+      "key": "lightgbm_top_group.001-024",
+      "value": "Calendar",
+      "unit": "",
+      "description": "input group with the largest mean |SHAP| in LightGBM, band 001-024",
+      "source": "steps/13_explainability/shap_grupos_arboles.csv",
+      "rq": "RQ6",
+      "share": 0.32908757075347905,
+      "mean_abs_shap_C": 0.3069970937448012
+    },
+    {
+      "key": "lightgbm_top_group.025-072",
+      "value": "Calendar",
+      "unit": "",
+      "description": "input group with the largest mean |SHAP| in LightGBM, band 025-072",
+      "source": "steps/13_explainability/shap_grupos_arboles.csv",
+      "rq": "RQ6",
+      "share": 0.4003791921404263,
+      "mean_abs_shap_C": 0.308792647582919
+    },
+    {
+      "key": "lightgbm_top_group.073-168",
+      "value": "Calendar",
+      "unit": "",
+      "description": "input group with the largest mean |SHAP| in LightGBM, band 073-168",
+      "source": "steps/13_explainability/shap_grupos_arboles.csv",
+      "rq": "RQ6",
+      "share": 0.42893383310072003,
+      "mean_abs_shap_C": 0.29762696056130405
+    },
+    {
+      "key": "lightgbm_top_group.169-336",
+      "value": "Calendar",
+      "unit": "",
+      "description": "input group with the largest mean |SHAP| in LightGBM, band 169-336",
+      "source": "steps/13_explainability/shap_grupos_arboles.csv",
+      "rq": "RQ6",
+      "share": 0.35681983588140764,
+      "mean_abs_shap_C": 0.20430990955742323
+    },
+    {
+      "key": "lightgbm_top_group.337-720",
+      "value": "Calendar",
+      "unit": "",
+      "description": "input group with the largest mean |SHAP| in LightGBM, band 337-720",
+      "source": "steps/13_explainability/shap_grupos_arboles.csv",
+      "rq": "RQ6",
+      "share": 0.2911956957598497,
+      "mean_abs_shap_C": 0.15229501111021262
+    },
+    {
+      "key": "lightgbm_share_global.T_dep",
+      "value": 0.07752309136774233,
+      "unit": "fraction",
+      "description": "share of LightGBM's mean |SHAP| carried by T_dep (all lead times)",
+      "source": "steps/13_explainability/shap_grupos_arboles.csv",
+      "rq": "RQ2"
+    },
+    {
+      "key": "lightgbm_share_global.Wind",
+      "value": 0.047515464056370055,
+      "unit": "fraction",
+      "description": "share of LightGBM's mean |SHAP| carried by Wind (all lead times)",
+      "source": "steps/13_explainability/shap_grupos_arboles.csv",
+      "rq": "RQ2"
+    },
+    {
+      "key": "lightgbm_share_global.Temperature history",
+      "value": 0.1712285517015696,
+      "unit": "fraction",
+      "description": "share of LightGBM's mean |SHAP| carried by Temperature history (all lead times)",
+      "source": "steps/13_explainability/shap_grupos_arboles.csv",
+      "rq": "RQ1"
+    },
+    {
+      "key": "lightgbm_share_global.Lead time",
+      "value": 0.022917395223563317,
+      "unit": "fraction",
+      "description": "share of LightGBM's mean |SHAP| carried by Lead time (all lead times)",
+      "source": "steps/13_explainability/shap_grupos_arboles.csv",
+      "rq": "RQ6"
+    },
+    {
+      "key": "LSTM.attribution_share_last_24h",
+      "value": 0.5261355489492416,
+      "unit": "fraction",
+      "description": "share of LSTM's history attribution in the last 24 h before the origin",
+      "source": "steps/13_explainability/atribucion_redes_rezagos.csv",
+      "rq": "RQ6"
+    },
+    {
+      "key": "TFT.attribution_share_last_24h",
+      "value": 0.08257727773161605,
+      "unit": "fraction",
+      "description": "share of TFT's history attribution in the last 24 h before the origin",
+      "source": "steps/13_explainability/atribucion_redes_rezagos.csv",
+      "rq": "RQ6"
+    },
+    {
+      "key": "TFT_sens_lr.attribution_share_last_24h",
+      "value": 0.08439172408543527,
+      "unit": "fraction",
+      "description": "share of TFT_sens_lr's history attribution in the last 24 h before the origin",
+      "source": "steps/13_explainability/atribucion_redes_rezagos.csv",
+      "rq": "RQ6"
+    },
+    {
+      "key": "LSTM.top_group.global",
+      "value": "Pressure",
+      "unit": "",
+      "description": "input group with the largest attribution in LSTM (all lead times)",
+      "source": "steps/13_explainability/atribucion_redes_grupos.csv",
+      "rq": "RQ6",
+      "share": 0.28783040520880604
+    },
+    {
+      "key": "TFT.top_group.global",
+      "value": "Climatology",
+      "unit": "",
+      "description": "input group with the largest attribution in TFT (all lead times)",
+      "source": "steps/13_explainability/atribucion_redes_grupos.csv",
+      "rq": "RQ6",
+      "share": 0.5887433039112958
+    },
+    {
+      "key": "TFT_sens_lr.top_group.global",
+      "value": "Calendar",
+      "unit": "",
+      "description": "input group with the largest attribution in TFT_sens_lr (all lead times)",
+      "source": "steps/13_explainability/atribucion_redes_grupos.csv",
+      "rq": "RQ6",
+      "share": 0.38046945579988656
+    },
+    {
+      "key": "LSTM.attribution_stability",
+      "value": 0.019005934231962812,
+      "unit": "share",
+      "description": "largest change of an input-group share of LSTM between two attribution runs",
+      "source": "steps/13_explainability/atribucion_redes_estabilidad.csv",
+      "rq": "RQ6",
+      "spearman": 0.9999999999999999,
+      "same_top_group": true
+    },
+    {
+      "key": "TFT.attribution_stability",
+      "value": 0.05479991373714882,
+      "unit": "share",
+      "description": "largest change of an input-group share of TFT between two attribution runs",
+      "source": "steps/13_explainability/atribucion_redes_estabilidad.csv",
+      "rq": "RQ6",
+      "spearman": 0.9999999999999999,
+      "same_top_group": true
+    },
+    {
+      "key": "TFT_sens_lr.attribution_stability",
+      "value": 0.03029021491072617,
+      "unit": "share",
+      "description": "largest change of an input-group share of TFT_sens_lr between two attribution runs",
+      "source": "steps/13_explainability/atribucion_redes_estabilidad.csv",
+      "rq": "RQ6",
+      "spearman": 0.9999999999999999,
+      "same_top_group": true
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/13_explainability/atribucion_redes_estabilidad.csv",
+      "description": "Network attributions recomputed with other training baselines and more samples: change of each group's share, Spearman correlation of the shares, same top group, share of the last 24 h",
+      "bytes": 2102,
+      "sha256": "9890b4300e66408b9f959b96358f3986854c2cba2a5dfb70f41ec4ca90fc8675",
+      "rows": 18,
+      "columns": [
+        "modelo",
+        "tramo",
+        "max_abs_dif_proporcion",
+        "spearman",
+        "mismo_grupo_principal",
+        "grupo_principal",
+        "proporcion_ult24h_run1",
+        "proporcion_ult24h_run2"
+      ]
+    },
+    {
+      "path": "steps/13_explainability/shap_importancia_arboles.csv",
+      "description": "Mean |SHAP| and mean SHAP (°C of anomaly) per tree model, feature and lead-time band",
+      "bytes": 197879,
+      "sha256": "f83bab4f661856fa7a455901af0b8358b3bf7c63c54b5a819f71ad2d3af75019",
+      "rows": 1800,
+      "columns": [
+        "modelo",
+        "tramo",
+        "columna",
+        "variable",
+        "grupo",
+        "rezago",
+        "media_abs_shap",
+        "media_shap",
+        "n_filas"
+      ]
+    },
+    {
+      "path": "steps/13_explainability/shap_grupos_arboles.csv",
+      "description": "Mean |sum of SHAP within an input group| and its share, per tree model and band",
+      "bytes": 19316,
+      "sha256": "6b86471a224d525c9370234a6519a6dca5861f2eefdfb19708e6d696c39444d8",
+      "rows": 216,
+      "columns": [
+        "modelo",
+        "tramo",
+        "grupo",
+        "media_abs_shap",
+        "n_filas",
+        "proporcion"
+      ]
+    },
+    {
+      "path": "steps/13_explainability/shap_rezagos_arboles.csv",
+      "description": "Same by look-back of the history features (1 h ... 169-360 h; known future)",
+      "bytes": 12412,
+      "sha256": "e3db7867d54e9c3f712b03209a3d76db84d23d897dd0c9565ebdfa4c1ce6ecb8",
+      "rows": 144,
+      "columns": [
+        "modelo",
+        "tramo",
+        "rezago",
+        "media_abs_shap",
+        "proporcion"
+      ]
+    },
+    {
+      "path": "steps/13_explainability/shap_aditividad_arboles.csv",
+      "description": "TreeSHAP base value and additivity error per model",
+      "bytes": 486,
+      "sha256": "3cc0366d987d27edc42a9dab21431a520c7529de66cefffe1094b0bdd5defded",
+      "rows": 4,
+      "columns": [
+        "modelo",
+        "max_abs_error_aditividad",
+        "filas",
+        "escala_salida_sd",
+        "valor_base_anomalia",
+        "filas_explicadas"
+      ]
+    },
+    {
+      "path": "steps/13_explainability/shap_valores_LightGBM.parquet",
+      "description": "Per-row SHAP values and feature values of the top features of the main LightGBM (test 2025)",
+      "bytes": 766193,
+      "sha256": "233b0cf7e399ba621e6bdaedd64bddd2cd4aaceba8ef7a424f2b442e5ed57d13",
+      "rows": 8640,
+      "columns": [
+        "ventana_k",
+        "origen_t0",
+        "h",
+        "shap|doy_cos",
+        "valor|doy_cos",
+        "shap|PP_med360",
+        "valor|PP_med360",
+        "shap|TT_anom_med360",
+        "valor|TT_anom_med360",
+        "shap|doy_sin",
+        "valor|doy_sin",
+        "shap|clim_TT",
+        "valor|clim_TT",
+        "shap|TT_anom_perfil_med7",
+        "valor|TT_anom_perfil_med7",
+        "shap|Tdep_med360",
+        "valor|Tdep_med360",
+        "shap|TT_anom_perfil_ult",
+        "valor|TT_anom_perfil_ult",
+        "shap|HR_med360",
+        "valor|HR_med360",
+        "shap|mes",
+        "valor|mes",
+        "shap|PP_med168",
+        "valor|PP_med168",
+        "shap|RR_P2_sum360",
+        "valor|RR_P2_sum360",
+        "shap|v_med360",
+        "valor|v_med360",
+        "shap|u_med360",
+        "valor|u_med360",
+        "shap|Tdep_med168",
+        "valor|Tdep_med168",
+        "shap|h",
+        "valor|h",
+        "shap|v_med168",
+        "valor|v_med168",
+        "shap|falta_RR_frac360",
+        "valor|falta_RR_frac360",
+        "shap|HR_med168",
+        "valor|HR_med168",
+        "shap|TT_anom_lag1",
+        "valor|TT_anom_lag1"
+      ]
+    },
+    {
+      "path": "steps/13_explainability/atribucion_redes_variables.csv",
+      "description": "Networks: mean |attribution| (°C) per input variable (summed over time) and band",
+      "bytes": 32468,
+      "sha256": "4be8d2aad6c5d03b9e483c393b7dfa403237218c1ca7c1a01d801516dfe63207",
+      "rows": 396,
+      "columns": [
+        "modelo",
+        "tramo",
+        "entrada",
+        "variable",
+        "grupo",
+        "media_abs_atribucion",
+        "media_atribucion"
+      ]
+    },
+    {
+      "path": "steps/13_explainability/atribucion_redes_grupos.csv",
+      "description": "Networks: attribution by input group and band, with share",
+      "bytes": 11434,
+      "sha256": "058b7823b03e2c05554f41d2bab6c34b6d0a1ea39f8fe3c20b813e74aad22301",
+      "rows": 180,
+      "columns": [
+        "modelo",
+        "tramo",
+        "grupo",
+        "media_abs_atribucion",
+        "proporcion"
+      ]
+    },
+    {
+      "path": "steps/13_explainability/atribucion_redes_rezagos.csv",
+      "description": "Networks: mean |attribution| of the history at each lag 1..360 h before the origin, per band",
+      "bytes": 463373,
+      "sha256": "3540959d79478026432ba3a40ce9220fb5960d9f20f840e8ba12d00c0d92b31a",
+      "rows": 6480,
+      "columns": [
+        "modelo",
+        "tramo",
+        "rezago_h",
+        "media_abs_atribucion",
+        "proporcion",
+        "bloque_rezago"
+      ]
+    },
+    {
+      "path": "steps/13_explainability/completitud_redes.csv",
+      "description": "Expected-gradient completeness: sum of attributions vs f(x) - E[f(baseline)] per window and band",
+      "bytes": 12478,
+      "sha256": "9e84f3b92ade3e89a3a207ff7cd4d990bcba9a67b2c6d5146def3def4fb7e9b2",
+      "rows": 216,
+      "columns": [
+        "modelo",
+        "ventana_k",
+        "tramo",
+        "suma_atribuciones",
+        "f_x_menos_E_f_base"
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "colab": true,
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10",
+    "torch": "2.14.1+cu130",
+    "matplotlib": "3.10.0",
+    "pyarrow": "23.0.1",
+    "cuda": "Tesla T4"
+  },
+  "error": null
+}

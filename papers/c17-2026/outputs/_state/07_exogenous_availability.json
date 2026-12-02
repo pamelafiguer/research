@@ -1,0 +1,10 @@
+{
+  "stage": "07_exogenous_availability",
+  "scheme": 3,
+  "key": "06df275452c2c676fbd1a1da4acbdd244fae1d4d7b86080774300d695d49113f",
+  "mode": "full",
+  "results_version": 1,
+  "code_sha": "60af5bf8a515c0cd514ad70fedbd11811ef3340cbbd6e84d12c12af6ca416c0e",
+  "elapsed_s": 275.73,
+  "finished": "2026-11-21T03:12:21+00:00"
+}

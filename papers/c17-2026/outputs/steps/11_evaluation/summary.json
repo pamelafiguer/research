@@ -1,0 +1,398 @@
+{
+  "stage": "11_evaluation",
+  "title": "Combined forecasts, point metrics by lead-time band, skill vs climatology, hierarchy",
+  "rq": [
+    "RQ1",
+    "RQ2",
+    "RQ3",
+    "RQ4",
+    "RQ5"
+  ],
+  "status": "ok",
+  "mode": "full",
+  "results_version": 1,
+  "started": "2026-11-21T03:18:30+00:00",
+  "finished": "2026-11-21T03:18:33+00:00",
+  "elapsed_s": 2.9,
+  "depends_on": [
+    {
+      "stage": "04_operational_audit",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-21T02:47:33+00:00",
+      "results_version": 1
+    },
+    {
+      "stage": "05_trees_benchmark",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-21T02:59:09+00:00",
+      "results_version": 1
+    },
+    {
+      "stage": "06_ablation_anomaly_tdep",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-21T03:07:44+00:00",
+      "results_version": 1
+    },
+    {
+      "stage": "07_exogenous_availability",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-21T03:12:20+00:00",
+      "results_version": 1
+    },
+    {
+      "stage": "08_lstm",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-21T03:13:03+00:00",
+      "results_version": 1
+    },
+    {
+      "stage": "09_tft",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-21T03:16:07+00:00",
+      "results_version": 1
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/04_operational_audit/predicciones_referencias.parquet",
+      "bytes": 442487,
+      "sha256": "e38d404e2757954f38d143fd73cf0468e74e4db0bee0f6ed06c8f0fae50a88fc"
+    },
+    {
+      "path": "steps/05_trees_benchmark/predicciones_arboles.parquet",
+      "bytes": 1311576,
+      "sha256": "799cd2863ce093d7c988f5399d7dfc5e897f4a90c62942ba2e935554837bb74b"
+    },
+    {
+      "path": "steps/06_ablation_anomaly_tdep/predicciones_ablacion.parquet",
+      "bytes": 2149688,
+      "sha256": "fb7e553fe9e8346369a4d008567383a9a22e3c1b55cfe8862b7e88ed5e2c5b28"
+    },
+    {
+      "path": "steps/07_exogenous_availability/predicciones_exogenas.parquet",
+      "bytes": 1056772,
+      "sha256": "ce1a338481423e384e9faf75bd9faff39678f494da19aef9046b860e24b29ff8"
+    },
+    {
+      "path": "steps/08_lstm/predicciones_lstm.parquet",
+      "bytes": 574316,
+      "sha256": "8544c3e6643cd70319843eb09e1ae3b32610e708f31f748e436b7fc45eaabe33"
+    },
+    {
+      "path": "steps/09_tft/predicciones_tft.parquet",
+      "bytes": 2356548,
+      "sha256": "e95f1b3d8c380e53b2922bb2c2d841ca1a349277b90a2899be94a3f5d36ca9c0"
+    }
+  ],
+  "declared_outputs": [
+    "steps/11_evaluation/predicciones_combinadas.parquet",
+    "steps/11_evaluation/metricas_puntuales_todas.csv",
+    "steps/11_evaluation/jerarquia_por_tramo.csv",
+    "steps/11_evaluation/summary.json"
+  ],
+  "steps": [
+    {
+      "step": "merge forecasts of stages 04-09",
+      "seconds": 1.33,
+      "status": "ok"
+    },
+    {
+      "step": "point metrics, per-window MAE and hierarchy by lead-time band",
+      "seconds": 0.86,
+      "status": "ok"
+    },
+    {
+      "step": "reconciliation with the earlier figures (original calendar)",
+      "seconds": 0.008,
+      "status": "ok"
+    },
+    {
+      "step": "write",
+      "seconds": 0.61,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "items": [
+      {
+        "codigo": "EV-T01",
+        "test": "Main LightGBM forecasts bitwise identical in 05_trees_benchmark and 06_ablation (one model, reused through the cache)",
+        "estado": "PASA",
+        "detalle": "25920 rows"
+      },
+      {
+        "codigo": "EV-T02",
+        "test": "Every model covers 12 windows x 720 h per set with the same observations",
+        "estado": "PASA",
+        "detalle": "19 models x 3 sets"
+      }
+    ]
+  },
+  "key_results": [
+    {
+      "key": "best_model_test.001-024",
+      "value": "LSTM",
+      "unit": "",
+      "description": "lowest MAE among operational models, band 001-024, test 2025 (descriptive)",
+      "source": "steps/11_evaluation/jerarquia_por_tramo.csv",
+      "rq": "RQ3",
+      "mae": 1.423937543956251,
+      "skill_vs_climatology": 0.20304424299984436
+    },
+    {
+      "key": "best_model_test.025-072",
+      "value": "LSTM",
+      "unit": "",
+      "description": "lowest MAE among operational models, band 025-072, test 2025 (descriptive)",
+      "source": "steps/11_evaluation/jerarquia_por_tramo.csv",
+      "rq": "RQ3",
+      "mae": 1.6131298345920606,
+      "skill_vs_climatology": 0.030345709042227997
+    },
+    {
+      "key": "best_model_test.073-168",
+      "value": "LightGBM|W1|D1|anom|P2|C0",
+      "unit": "",
+      "description": "lowest MAE among operational models, band 073-168, test 2025 (descriptive)",
+      "source": "steps/11_evaluation/jerarquia_por_tramo.csv",
+      "rq": "RQ3",
+      "mae": 1.6496364710403049,
+      "skill_vs_climatology": 0.038506248292169976
+    },
+    {
+      "key": "best_model_test.169-336",
+      "value": "LightGBM|W1|D1|anom|P2|C0",
+      "unit": "",
+      "description": "lowest MAE among operational models, band 169-336, test 2025 (descriptive)",
+      "source": "steps/11_evaluation/jerarquia_por_tramo.csv",
+      "rq": "RQ3",
+      "mae": 1.5891797067997007,
+      "skill_vs_climatology": 0.030670187990692432
+    },
+    {
+      "key": "best_model_test.337-720",
+      "value": "LightGBM|W1|D1|anom|P2|C0",
+      "unit": "",
+      "description": "lowest MAE among operational models, band 337-720, test 2025 (descriptive)",
+      "source": "steps/11_evaluation/jerarquia_por_tramo.csv",
+      "rq": "RQ3",
+      "mae": 1.6240215118017463,
+      "skill_vs_climatology": 0.0034566906671288367
+    },
+    {
+      "key": "best_model_test.global",
+      "value": "LightGBM|W1|D1|anom|P2|C0",
+      "unit": "",
+      "description": "lowest MAE among operational models, band global, test 2025 (descriptive)",
+      "source": "steps/11_evaluation/jerarquia_por_tramo.csv",
+      "rq": "RQ3",
+      "mae": 1.620576545498588,
+      "skill_vs_climatology": 0.018302159570288135
+    },
+    {
+      "key": "mae_test_global.REF|Climatologia",
+      "value": 1.6507895594322834,
+      "unit": "°C",
+      "description": "global MAE of REF|Climatologia, test 2025 corrected",
+      "source": "steps/11_evaluation/metricas_puntuales_todas.csv"
+    },
+    {
+      "key": "mae_test_global.REF|Persistencia_diaria",
+      "value": 2.2883031158998253,
+      "unit": "°C",
+      "description": "global MAE of REF|Persistencia_diaria, test 2025 corrected",
+      "source": "steps/11_evaluation/metricas_puntuales_todas.csv"
+    },
+    {
+      "key": "mae_test_global.LightGBM|W1|D1|anom|P2|C0",
+      "value": 1.620576545498588,
+      "unit": "°C",
+      "description": "global MAE of LightGBM|W1|D1|anom|P2|C0, test 2025 corrected",
+      "source": "steps/11_evaluation/metricas_puntuales_todas.csv"
+    },
+    {
+      "key": "mae_test_global.XGBoost|W1|D1|anom|P2|C0",
+      "value": 1.6261944149241283,
+      "unit": "°C",
+      "description": "global MAE of XGBoost|W1|D1|anom|P2|C0, test 2025 corrected",
+      "source": "steps/11_evaluation/metricas_puntuales_todas.csv"
+    },
+    {
+      "key": "mae_test_global.CatBoost|W1|D1|anom|P2|C0",
+      "value": 1.6303205828582152,
+      "unit": "°C",
+      "description": "global MAE of CatBoost|W1|D1|anom|P2|C0, test 2025 corrected",
+      "source": "steps/11_evaluation/metricas_puntuales_todas.csv"
+    },
+    {
+      "key": "mae_test_global.RandomForest|W1|D1|anom|P2|C0",
+      "value": 1.6467206375276826,
+      "unit": "°C",
+      "description": "global MAE of RandomForest|W1|D1|anom|P2|C0, test 2025 corrected",
+      "source": "steps/11_evaluation/metricas_puntuales_todas.csv"
+    },
+    {
+      "key": "mae_test_global.LSTM",
+      "value": 1.650445296375105,
+      "unit": "°C",
+      "description": "global MAE of LSTM, test 2025 corrected",
+      "source": "steps/11_evaluation/metricas_puntuales_todas.csv"
+    },
+    {
+      "key": "mae_test_global.TFT",
+      "value": 1.686591399319054,
+      "unit": "°C",
+      "description": "global MAE of TFT, test 2025 corrected",
+      "source": "steps/11_evaluation/metricas_puntuales_todas.csv"
+    },
+    {
+      "key": "mae_test_global.TFT_sens_lr",
+      "value": 1.6424493992388756,
+      "unit": "°C",
+      "description": "global MAE of TFT_sens_lr, test 2025 corrected",
+      "source": "steps/11_evaluation/metricas_puntuales_todas.csv"
+    },
+    {
+      "key": "mae_test_global.LightGBM|W1|D1|anom|P2|C1",
+      "value": 1.029633958528118,
+      "unit": "°C",
+      "description": "global MAE of LightGBM|W1|D1|anom|P2|C1, test 2025 corrected",
+      "source": "steps/11_evaluation/metricas_puntuales_todas.csv"
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/11_evaluation/predicciones_combinadas.parquet",
+      "description": "Every forecast: model, set, window, lead time, valid time, y, yhat, q10/q50/q90 (TFT only)",
+      "bytes": 6353197,
+      "sha256": "945982e4c0b2c8042f799125ceb0aa8b9822eb94e0e2e2aa8ffececd63645f92",
+      "rows": 492480,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "calendario",
+        "split",
+        "ventana_k",
+        "origen_t0",
+        "h",
+        "tramo",
+        "fecha_valida",
+        "y",
+        "yhat",
+        "q10",
+        "q50",
+        "q90"
+      ]
+    },
+    {
+      "path": "steps/11_evaluation/metricas_puntuales_todas.csv",
+      "description": "MAE, RMSE, MBE, MASE by model, set and band",
+      "bytes": 44178,
+      "sha256": "bc703848aa766d950c251210f06dbce6e86509c0d914059c00fe7d5d06b33582",
+      "rows": 342,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "tramo",
+        "n",
+        "MAE",
+        "RMSE",
+        "MBE",
+        "MASE"
+      ]
+    },
+    {
+      "path": "steps/11_evaluation/mae_por_ventana_todas.csv",
+      "description": "MAE per model and forecast window",
+      "bytes": 49456,
+      "sha256": "a5f17e9044e303905a03082e9a4ba4bf41d41c50594c8ca07f71420aca260522",
+      "rows": 684,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "ventana_k",
+        "origen_t0",
+        "MAE"
+      ]
+    },
+    {
+      "path": "steps/11_evaluation/tabla_comparativa_modelos.csv",
+      "description": "Main comparison: references, tree families, networks; C1 flagged as NOT operational",
+      "bytes": 25785,
+      "sha256": "db596c6cf1d10a7606f52be759dd57b2e9225b0773803262ddd2ee6b4a0d70ed",
+      "rows": 180,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "tramo",
+        "n",
+        "MAE",
+        "RMSE",
+        "MBE",
+        "MASE",
+        "escenario"
+      ]
+    },
+    {
+      "path": "steps/11_evaluation/jerarquia_por_tramo.csv",
+      "description": "Operational models ranked by MAE in each lead-time band, with skill vs climatology",
+      "bytes": 17732,
+      "sha256": "7dc13fd16875c66d217144a03f6eda0087cba3d7ce10f89368363a6ee2f98ea7",
+      "rows": 162,
+      "columns": [
+        "conjunto",
+        "tramo",
+        "modelo",
+        "rango_MAE",
+        "MAE",
+        "habilidad_vs_climatologia",
+        "MBE",
+        "n"
+      ]
+    },
+    {
+      "path": "steps/11_evaluation/reconciliacion_cifras_previas.csv",
+      "description": "Global MAE per set and difference with the previously reported figures",
+      "bytes": 2481,
+      "sha256": "6edd2d877fff5b707aeb6c4ecdb45e144646088b53421e621c9e8a82535edab5",
+      "rows": 14,
+      "columns": [
+        "modelo",
+        "descripcion",
+        "prueba_corregido",
+        "prueba_original",
+        "validacion_corregido",
+        "Δ_vs_1.1680_prueba_original",
+        "Δ_vs_1.4255_prueba_original",
+        "Δ_vs_1.2935_prueba_original"
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "colab": true,
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10",
+    "torch": "2.14.1+cu130",
+    "matplotlib": "3.10.0",
+    "pyarrow": "23.0.1"
+  },
+  "error": null
+}

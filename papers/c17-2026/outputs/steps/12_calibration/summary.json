@@ -1,0 +1,400 @@
+{
+  "stage": "12_calibration",
+  "title": "Residual-quantile recalibration of point forecasts (fit 2024, score 2025)",
+  "rq": [
+    "RQ4"
+  ],
+  "status": "ok",
+  "mode": "full",
+  "results_version": 1,
+  "started": "2026-11-21T03:18:34+00:00",
+  "finished": "2026-11-21T03:18:37+00:00",
+  "elapsed_s": 3.6,
+  "depends_on": [
+    {
+      "stage": "11_evaluation",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-21T03:18:33+00:00",
+      "results_version": 1
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/11_evaluation/predicciones_combinadas.parquet",
+      "bytes": 6353197,
+      "sha256": "945982e4c0b2c8042f799125ceb0aa8b9822eb94e0e2e2aa8ffececd63645f92"
+    }
+  ],
+  "declared_outputs": [
+    "steps/12_calibration/calibracion_metricas.csv",
+    "steps/12_calibration/jerarquia_calibracion.csv",
+    "steps/12_calibration/cuantiles_residuales_validacion.csv",
+    "steps/12_calibration/summary.json"
+  ],
+  "steps": [
+    {
+      "step": "load forecasts",
+      "seconds": 0.64,
+      "status": "ok"
+    },
+    {
+      "step": "fit residual quantiles on validacion_corregido",
+      "seconds": 0.129,
+      "status": "ok"
+    },
+    {
+      "step": "build recalibrated quantile forecasts",
+      "seconds": 0.261,
+      "status": "ok"
+    },
+    {
+      "step": "score calibration with window-bootstrap 95 % intervals (B = 5000)",
+      "seconds": 1.762,
+      "status": "ok"
+    },
+    {
+      "step": "calibration hierarchy",
+      "seconds": 0.047,
+      "status": "ok"
+    },
+    {
+      "step": "write",
+      "seconds": 0.101,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "items": [
+      {
+        "codigo": "CAL-T01",
+        "test": "Residual quantiles fitted on validation hours only (all valid times < 2025-01-01)",
+        "estado": "PASA",
+        "detalle": "last valid time used 2024-12-25 23:00:00"
+      },
+      {
+        "codigo": "CAL-T02",
+        "test": "Recalibrated quantiles monotone (P10 <= P50 <= P90)",
+        "estado": "PASA",
+        "detalle": "233280 rows"
+      },
+      {
+        "codigo": "CAL-T03",
+        "test": "In-sample validation coverage of the recalibrated intervals within 0.05 of 0.80 (sanity check of the construction, not evidence of calibration)",
+        "estado": "PASA",
+        "detalle": "max |PICP - 0.80| = 0.0021"
+      }
+    ]
+  },
+  "key_results": [
+    {
+      "key": "best_quantile_loss_test.001-024",
+      "value": "LSTM#cal",
+      "unit": "",
+      "description": "lowest mean quantile loss, band 001-024, test 2025 (descriptive)",
+      "source": "steps/12_calibration/jerarquia_calibracion.csv",
+      "rq": "RQ4",
+      "ql": 0.45722980625181026,
+      "picp": 0.8041958041958042
+    },
+    {
+      "key": "best_quantile_loss_test.025-072",
+      "value": "TFT_sens_lr",
+      "unit": "",
+      "description": "lowest mean quantile loss, band 025-072, test 2025 (descriptive)",
+      "source": "steps/12_calibration/jerarquia_calibracion.csv",
+      "rq": "RQ4",
+      "ql": 0.5439988845350877,
+      "picp": 0.7878260869565218
+    },
+    {
+      "key": "best_quantile_loss_test.073-168",
+      "value": "TFT_sens_lr",
+      "unit": "",
+      "description": "lowest mean quantile loss, band 073-168, test 2025 (descriptive)",
+      "source": "steps/12_calibration/jerarquia_calibracion.csv",
+      "rq": "RQ4",
+      "ql": 0.5227783875531186,
+      "picp": 0.7823008849557522
+    },
+    {
+      "key": "best_quantile_loss_test.169-336",
+      "value": "TFT_sens_lr",
+      "unit": "",
+      "description": "lowest mean quantile loss, band 169-336, test 2025 (descriptive)",
+      "source": "steps/12_calibration/jerarquia_calibracion.csv",
+      "rq": "RQ4",
+      "ql": 0.5053459627078977,
+      "picp": 0.7811414392059554
+    },
+    {
+      "key": "best_quantile_loss_test.337-720",
+      "value": "TFT_sens_lr",
+      "unit": "",
+      "description": "lowest mean quantile loss, band 337-720, test 2025 (descriptive)",
+      "source": "steps/12_calibration/jerarquia_calibracion.csv",
+      "rq": "RQ4",
+      "ql": 0.5049516208897097,
+      "picp": 0.7739681153090194
+    },
+    {
+      "key": "best_quantile_loss_test.global",
+      "value": "TFT_sens_lr",
+      "unit": "",
+      "description": "lowest mean quantile loss, band global, test 2025 (descriptive)",
+      "source": "steps/12_calibration/jerarquia_calibracion.csv",
+      "rq": "RQ4",
+      "ql": 0.5102988139684956,
+      "picp": 0.7768200349446709
+    },
+    {
+      "key": "picp_test_global.TFT_sens_lr",
+      "value": 0.7768200349446709,
+      "unit": "fraction",
+      "description": "P10-P90 coverage of TFT (lr 1e-3) (native quantiles), test 2025 (nominal 0.80)",
+      "source": "steps/12_calibration/calibracion_metricas.csv",
+      "rq": "RQ4",
+      "ci95": [
+        0.7435798363136943,
+        0.8072318144046939
+      ],
+      "nominal_inside_ci": true
+    },
+    {
+      "key": "picp_test_global.LightGBM|W1|D1|anom|P2|C0#cal",
+      "value": 0.7801980198019802,
+      "unit": "fraction",
+      "description": "P10-P90 coverage of LightGBM + residual quantiles, test 2025 (nominal 0.80)",
+      "source": "steps/12_calibration/calibracion_metricas.csv",
+      "rq": "RQ4",
+      "ci95": [
+        0.7265392163649256,
+        0.823421699300422
+      ],
+      "nominal_inside_ci": true
+    },
+    {
+      "key": "picp_test_global.XGBoost|W1|D1|anom|P2|C0#cal",
+      "value": 0.7753057658707048,
+      "unit": "fraction",
+      "description": "P10-P90 coverage of XGBoost + residual quantiles, test 2025 (nominal 0.80)",
+      "source": "steps/12_calibration/calibracion_metricas.csv",
+      "rq": "RQ4",
+      "ci95": [
+        0.7226952358629029,
+        0.8207153730582649
+      ],
+      "nominal_inside_ci": true
+    },
+    {
+      "key": "picp_test_global.LSTM#cal",
+      "value": 0.7810133954571927,
+      "unit": "fraction",
+      "description": "P10-P90 coverage of LSTM + residual quantiles, test 2025 (nominal 0.80)",
+      "source": "steps/12_calibration/calibracion_metricas.csv",
+      "rq": "RQ4",
+      "ci95": [
+        0.7328244644948831,
+        0.8223059777630845
+      ],
+      "nominal_inside_ci": true
+    },
+    {
+      "key": "picp_test_global.CatBoost|W1|D1|anom|P2|C0#cal",
+      "value": 0.776587070471753,
+      "unit": "fraction",
+      "description": "P10-P90 coverage of CatBoost + residual quantiles, test 2025 (nominal 0.80)",
+      "source": "steps/12_calibration/calibracion_metricas.csv",
+      "rq": "RQ4",
+      "ci95": [
+        0.726402335647987,
+        0.8221016980523745
+      ],
+      "nominal_inside_ci": true
+    },
+    {
+      "key": "picp_test_global.TFT_sens_lr#cal",
+      "value": 0.7818287711124053,
+      "unit": "fraction",
+      "description": "P10-P90 coverage of TFT (lr 1e-3) + residual quantiles, test 2025 (nominal 0.80)",
+      "source": "steps/12_calibration/calibracion_metricas.csv",
+      "rq": "RQ4",
+      "ci95": [
+        0.7405309980946202,
+        0.821386378910519
+      ],
+      "nominal_inside_ci": true
+    },
+    {
+      "key": "picp_test_global.RandomForest|W1|D1|anom|P2|C0#cal",
+      "value": 0.7685497961560862,
+      "unit": "fraction",
+      "description": "P10-P90 coverage of Random Forest + residual quantiles, test 2025 (nominal 0.80)",
+      "source": "steps/12_calibration/calibracion_metricas.csv",
+      "rq": "RQ4",
+      "ci95": [
+        0.7177016266837788,
+        0.814799096118196
+      ],
+      "nominal_inside_ci": true
+    },
+    {
+      "key": "picp_test_global.REF|Climatologia#cal",
+      "value": 0.7784507862550961,
+      "unit": "fraction",
+      "description": "P10-P90 coverage of Climatology + residual quantiles, test 2025 (nominal 0.80)",
+      "source": "steps/12_calibration/calibracion_metricas.csv",
+      "rq": "RQ4",
+      "ci95": [
+        0.7255839913648767,
+        0.8234687534326137
+      ],
+      "nominal_inside_ci": true
+    },
+    {
+      "key": "picp_test_global.TFT#cal",
+      "value": 0.780547466511357,
+      "unit": "fraction",
+      "description": "P10-P90 coverage of TFT + residual quantiles, test 2025 (nominal 0.80)",
+      "source": "steps/12_calibration/calibracion_metricas.csv",
+      "rq": "RQ4",
+      "ci95": [
+        0.7319196132010116,
+        0.823442123818874
+      ],
+      "nominal_inside_ci": true
+    },
+    {
+      "key": "picp_test_global.TFT",
+      "value": 0.46115317414094353,
+      "unit": "fraction",
+      "description": "P10-P90 coverage of TFT (native quantiles), test 2025 (nominal 0.80)",
+      "source": "steps/12_calibration/calibracion_metricas.csv",
+      "rq": "RQ4",
+      "ci95": [
+        0.3988059166769887,
+        0.5237931091810041
+      ],
+      "nominal_inside_ci": false
+    },
+    {
+      "key": "picp_test_global.REF|Persistencia_diaria#cal",
+      "value": 0.74175888177053,
+      "unit": "fraction",
+      "description": "P10-P90 coverage of Daily persistence + residual quantiles, test 2025 (nominal 0.80)",
+      "source": "steps/12_calibration/calibracion_metricas.csv",
+      "rq": "RQ4",
+      "ci95": [
+        0.6937009351739932,
+        0.790760385309421
+      ],
+      "nominal_inside_ci": false
+    }
+  ],
+  "notes": [
+    "Stage 12 is a NEW analysis (not in the original submission): residual-quantile recalibration fitted on 2024 validation windows. Review before citing."
+  ],
+  "artifacts": [
+    {
+      "path": "steps/12_calibration/cuantiles_residuales_validacion.csv",
+      "description": "Empirical residual quantiles r_q = quantile(y - yhat) per model and band, 2024 validation",
+      "bytes": 4009,
+      "sha256": "25f62496330de30d4397c3f51b4a2321bbb7b6817018d9f253ae593f9a81489f",
+      "rows": 45,
+      "columns": [
+        "modelo",
+        "tramo",
+        "r_q10",
+        "r_q50",
+        "r_q90",
+        "n_horas_validacion"
+      ]
+    },
+    {
+      "path": "steps/12_calibration/calibracion_metricas.csv",
+      "description": "PICP, MPIW, shares below P10 / above P90, quantile loss, with window-bootstrap 95 % CI",
+      "bytes": 113040,
+      "sha256": "7fd7f33093574fe7e04a795d0b3b7f8b9a38f157b28717e4facd25e8177d9d59",
+      "rows": 198,
+      "columns": [
+        "conjunto",
+        "modelo",
+        "modelo_nombre",
+        "tramo",
+        "n",
+        "nominal_PICP",
+        "PICP",
+        "PICP_IC_inf",
+        "PICP_IC_sup",
+        "MPIW",
+        "MPIW_IC_inf",
+        "MPIW_IC_sup",
+        "frac_bajo_P10",
+        "frac_bajo_P10_IC_inf",
+        "frac_bajo_P10_IC_sup",
+        "frac_sobre_P90",
+        "frac_sobre_P90_IC_inf",
+        "frac_sobre_P90_IC_sup",
+        "QL_q10",
+        "QL_q10_IC_inf",
+        "QL_q10_IC_sup",
+        "QL_q50",
+        "QL_q50_IC_inf",
+        "QL_q50_IC_sup",
+        "QL_q90",
+        "QL_q90_IC_inf",
+        "QL_q90_IC_sup",
+        "QL_media",
+        "QL_media_IC_inf",
+        "QL_media_IC_sup",
+        "nominal_dentro_IC",
+        "tipo"
+      ]
+    },
+    {
+      "path": "steps/12_calibration/jerarquia_calibracion.csv",
+      "description": "Calibration hierarchy: rank by mean quantile loss and by |PICP - 0.80|, per set and band",
+      "bytes": 34166,
+      "sha256": "5f568e8725b661a2960303291ae474fea82b808d21af636b2a1c758432f36aab",
+      "rows": 132,
+      "columns": [
+        "conjunto",
+        "tramo",
+        "modelo",
+        "modelo_nombre",
+        "tipo",
+        "rango_QL",
+        "QL_media",
+        "QL_media_IC_inf",
+        "QL_media_IC_sup",
+        "rango_desvio_PICP",
+        "PICP",
+        "PICP_IC_inf",
+        "PICP_IC_sup",
+        "desvio_PICP",
+        "nominal_dentro_IC",
+        "MPIW"
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "colab": true,
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10",
+    "torch": "2.14.1+cu130",
+    "matplotlib": "3.10.0",
+    "pyarrow": "23.0.1"
+  },
+  "error": null
+}

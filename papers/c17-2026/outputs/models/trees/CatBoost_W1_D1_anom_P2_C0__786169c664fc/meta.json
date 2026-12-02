@@ -1,0 +1,17 @@
+{
+  "modelo": "CatBoost|W1|D1|anom|P2|C0",
+  "familia": "CatBoost",
+  "clave_cache": "786169c664fc973d6b0e6c27daf0f872daa1e593041d1f6af8e943833106fac8",
+  "n_columnas": 75,
+  "n_filas": 1518262,
+  "params": {
+    "iterations": 201,
+    "learning_rate": 0.07,
+    "depth": 4,
+    "l2_leaf_reg": 2.4771
+  },
+  "segundos_entrenamiento": 83.8,
+  "roundtrip_identico": true,
+  "sha_pred_control": "5345e7cfe732dcd192baf6aba76d72e7ef83b94347a37069d9e8b0ed2b6673c9",
+  "bytes_modelo": 75264
+}

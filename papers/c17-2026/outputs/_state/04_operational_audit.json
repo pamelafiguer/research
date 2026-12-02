@@ -1,0 +1,10 @@
+{
+  "stage": "04_operational_audit",
+  "scheme": 3,
+  "key": "12cb91c147f3f248fee12f06513a7d7fa5d900d39d401be580e742ee93fd46e5",
+  "mode": "full",
+  "results_version": 1,
+  "code_sha": "5d017f8ae92da4d66cdcc250c56782af990fe2f38c7d582684b8ee732187c51b",
+  "elapsed_s": 59.41,
+  "finished": "2026-11-21T02:47:33+00:00"
+}

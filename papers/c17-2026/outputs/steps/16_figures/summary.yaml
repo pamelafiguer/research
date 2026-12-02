@@ -1,0 +1,450 @@
+stage: 16_figures
+title: Publication figures (Fig01-Fig28, PNG + PDF + plotted data)
+rq:
+- RQ0
+- RQ1
+- RQ2
+- RQ3
+- RQ4
+- RQ5
+- RQ6
+status: ok
+mode: full
+results_version: 1
+started: '2026-11-21T03:49:42+00:00'
+finished: '2026-11-21T03:50:31+00:00'
+elapsed_s: 49.6
+depends_on:
+- stage: 10_leakage_audit_models
+  status: ok
+  mode: full
+  finished: '2026-11-21T03:18:28+00:00'
+  results_version: 1
+- stage: 12_calibration
+  status: ok
+  mode: full
+  finished: '2026-11-21T03:18:37+00:00'
+  results_version: 1
+- stage: 13_explainability
+  status: ok
+  mode: full
+  finished: '2026-11-21T03:26:43+00:00'
+  results_version: 1
+- stage: 14_robustness
+  status: ok
+  mode: full
+  finished: '2026-11-21T03:48:46+00:00'
+  results_version: 1
+- stage: 15_statistical_inference
+  status: ok
+  mode: full
+  finished: '2026-11-21T03:49:40+00:00'
+  results_version: 1
+inputs:
+- path: steps/15_statistical_inference/tables/T00_index.csv
+  bytes: 952
+  sha256: 7cbf3d4d8596e7eb2514c6d1e62bfeed29d3202488e29004b101a646233eabd8
+- path: steps/12_calibration/calibracion_metricas.csv
+  bytes: 113040
+  sha256: 7fd7f33093574fe7e04a795d0b3b7f8b9a38f157b28717e4facd25e8177d9d59
+- path: steps/13_explainability/shap_grupos_arboles.csv
+  bytes: 19316
+  sha256: 6b86471a224d525c9370234a6519a6dca5861f2eefdfb19708e6d696c39444d8
+- path: steps/14_robustness/habilidad_origenes_diarios.csv
+  bytes: 9870
+  sha256: a6a4098d364dcfe606682b148aaa590d4080d1249cee9b7c5f12697ee40a8231
+declared_outputs:
+- steps/16_figures/figures/Fig15_LightGBM_vs_TFT.png
+- steps/16_figures/figures/Fig22_calibration_hierarchy.png
+- steps/16_figures/figures/Fig23_shap_trees.png
+- steps/16_figures/figures/Fig28_seed_variability.png
+- steps/16_figures/summary.json
+steps:
+- step: load tables
+  seconds: 0.646
+  status: ok
+- step: Fig01-Fig14 (data, audit, accuracy, interpretability)
+  seconds: 20.242
+  status: ok
+- step: Fig15-Fig21 (statistical inference)
+  seconds: 8.584
+  status: ok
+- step: Fig22 (calibration hierarchy, new)
+  seconds: 1.486
+  status: ok
+- step: Fig23-Fig28 (SHAP explanations and robustness)
+  seconds: 15.954
+  status: ok
+- step: check and register
+  seconds: 0.38
+  status: ok
+checks:
+  passed: 1
+  failed: 0
+  skipped: 0
+  items:
+  - codigo: FIG-T01
+    test: Every figure Fig01-Fig28 written as PNG + PDF with its data CSV, and the four booklets
+    estado: PASA
+    detalle: 28 PNG · missing none · without CSV none · missing booklets none
+key_results:
+- key: figures
+  value: 28
+  unit: figures
+  description: figures written (PNG + PDF + data CSV each)
+  source: steps/16_figures/figures/
+notes: []
+artifacts:
+- path: steps/16_figures/figures/Fig01_series_and_split.pdf
+  description: 'Fig01_series_and_split: figure (vector PDF) or booklet'
+  bytes: 102048
+  sha256: 221030f35b64fd2c216b11b46afca8fde27de560a4502a1194e51987ab69065d
+- path: steps/16_figures/figures/Fig01_series_and_split.png
+  description: 'Fig01_series_and_split: figure (PNG 300 dpi)'
+  bytes: 310591
+  sha256: 4989fc401d398858b35cf9c2d6231a5cb8728c415a9981f60655346cd03a4514
+- path: steps/16_figures/figures/Fig01_series_and_split_data.csv
+  description: 'Fig01_series_and_split_data: numbers drawn in the figure'
+  bytes: 132379
+  sha256: efba5314fcd00a0bc37f61b5f00036c0bc81ef6e14493cd17fea5d01d6625657
+- path: steps/16_figures/figures/Fig02_month_hour_climatology.pdf
+  description: 'Fig02_month_hour_climatology: figure (vector PDF) or booklet'
+  bytes: 26959
+  sha256: 5cf4d9a07935a7fe8f5de79c35613c9a81445b511376dbae876eadd869e90e52
+- path: steps/16_figures/figures/Fig02_month_hour_climatology.png
+  description: 'Fig02_month_hour_climatology: figure (PNG 300 dpi)'
+  bytes: 68541
+  sha256: db5b44b26a0d1c95862789b799d226414902810a3df90ce2e708000731ecc0e8
+- path: steps/16_figures/figures/Fig02_month_hour_climatology_data.csv
+  description: 'Fig02_month_hour_climatology_data: numbers drawn in the figure'
+  bytes: 5365
+  sha256: 545ddd1984f35e74ce63e7eedb76a35dfe3fe065df7f552d7f04ba10b3742cc8
+- path: steps/16_figures/figures/Fig03_window_design.pdf
+  description: 'Fig03_window_design: figure (vector PDF) or booklet'
+  bytes: 25546
+  sha256: 5cbafbc013d2063d2be389408b040ac749823c8810c2ea4d146ee850186734e2
+- path: steps/16_figures/figures/Fig03_window_design.png
+  description: 'Fig03_window_design: figure (PNG 300 dpi)'
+  bytes: 144567
+  sha256: fa6420c1e901e032347eec4b22fee83e2f6061c46955aa412a9e6b2c9384ca59
+- path: steps/16_figures/figures/Fig03_window_design_data.csv
+  description: 'Fig03_window_design_data: numbers drawn in the figure'
+  bytes: 1831
+  sha256: cdcdcd8cedb488667fa173bf035e1842fcdbd3ed56064af2b67b42e305eeafc0
+- path: steps/16_figures/figures/Fig04_anti_leakage_test.pdf
+  description: 'Fig04_anti_leakage_test: figure (vector PDF) or booklet'
+  bytes: 30245
+  sha256: 3bb511095531f9d730c51f331a52051b133d3354d17bcd7264bd61dbebc78305
+- path: steps/16_figures/figures/Fig04_anti_leakage_test.png
+  description: 'Fig04_anti_leakage_test: figure (PNG 300 dpi)'
+  bytes: 263266
+  sha256: 595a08488ab0f187a1dc5ea2ff458fb84cf5ba0b562fa9caf98539db6dae261d
+- path: steps/16_figures/figures/Fig04_anti_leakage_test_data.csv
+  description: 'Fig04_anti_leakage_test_data: numbers drawn in the figure'
+  bytes: 2851
+  sha256: 433e1a3bc1320b9128e5427c21196ace34534bd59301647238ce94a93fcf2be3
+- path: steps/16_figures/figures/Fig05_MAE_by_lead_day.pdf
+  description: 'Fig05_MAE_by_lead_day: figure (vector PDF) or booklet'
+  bytes: 33051
+  sha256: 189804b1f25b231eef4e39d4bf0038cc1986d7a0445a5b0f7d4db5a4400c6575
+- path: steps/16_figures/figures/Fig05_MAE_by_lead_day.png
+  description: 'Fig05_MAE_by_lead_day: figure (PNG 300 dpi)'
+  bytes: 325460
+  sha256: 31d6bd363ad9f63b766d232fb2efeadb860cc293e391c622c11a03b0fd716ed6
+- path: steps/16_figures/figures/Fig05_MAE_by_lead_day_data.csv
+  description: 'Fig05_MAE_by_lead_day_data: numbers drawn in the figure'
+  bytes: 14497
+  sha256: 696acb1b914b73ebbe436abfdcb7763cacba3cf82dca5df4f1afd67cd01012e6
+- path: steps/16_figures/figures/Fig06_skill_vs_climatology.pdf
+  description: 'Fig06_skill_vs_climatology: figure (vector PDF) or booklet'
+  bytes: 31342
+  sha256: 08418d24eeba8308d61443e542afcf52525e4cf220e0f42466ba26566ef8e99e
+- path: steps/16_figures/figures/Fig06_skill_vs_climatology.png
+  description: 'Fig06_skill_vs_climatology: figure (PNG 300 dpi)'
+  bytes: 200628
+  sha256: ee2c9b7a4832f41d228de69e2fbb696d24ad075319e7637d55ae98675024a005
+- path: steps/16_figures/figures/Fig06_skill_vs_climatology_data.csv
+  description: 'Fig06_skill_vs_climatology_data: numbers drawn in the figure'
+  bytes: 9824
+  sha256: a9c553865d86ad8812b6c31e58e9cf026e54b0d16b7fc963cf7ecece6ed1875e
+- path: steps/16_figures/figures/Fig07_factorial_ablation.pdf
+  description: 'Fig07_factorial_ablation: figure (vector PDF) or booklet'
+  bytes: 31444
+  sha256: 266fb7ccd3d657798aa491905df60230071480321eb706e4525a1ddcb4d6c908
+- path: steps/16_figures/figures/Fig07_factorial_ablation.png
+  description: 'Fig07_factorial_ablation: figure (PNG 300 dpi)'
+  bytes: 279336
+  sha256: ba69e19196c9d45b17b6f6cf92674d259eb880bb4d2bfe0385f88bae2653c48b
+- path: steps/16_figures/figures/Fig07_factorial_ablation_data.csv
+  description: 'Fig07_factorial_ablation_data: numbers drawn in the figure'
+  bytes: 3809
+  sha256: 2153ab90a2ddcba6dc11b013f2c5a13a0b238b1ecfdbcf3082c07c183d5e15cb
+- path: steps/16_figures/figures/Fig08_reconciliation_previous_figures.pdf
+  description: 'Fig08_reconciliation_previous_figures: figure (vector PDF) or booklet'
+  bytes: 26944
+  sha256: c9377a2d5e15cf8c4bdf360e0c6416d862aa5c1c06df5efda929d7d20e5cce1d
+- path: steps/16_figures/figures/Fig08_reconciliation_previous_figures.png
+  description: 'Fig08_reconciliation_previous_figures: figure (PNG 300 dpi)'
+  bytes: 140511
+  sha256: 033345ff2b8e35a68ee2fd0207cf5895946b29904c4ed9339d0c7c89b9d58149
+- path: steps/16_figures/figures/Fig08_reconciliation_previous_figures_data.csv
+  description: 'Fig08_reconciliation_previous_figures_data: numbers drawn in the figure'
+  bytes: 580
+  sha256: 1e91c3f33a23812e48ed544a4689d407b982df58c4c8620cd40ea19559dd4101
+- path: steps/16_figures/figures/Fig09_precipitation_sensitivity.pdf
+  description: 'Fig09_precipitation_sensitivity: figure (vector PDF) or booklet'
+  bytes: 24074
+  sha256: d81e0137155c70e55b5a49152ca1f1d928d51a124136c0ef2faff3c41dc6bd6e
+- path: steps/16_figures/figures/Fig09_precipitation_sensitivity.png
+  description: 'Fig09_precipitation_sensitivity: figure (PNG 300 dpi)'
+  bytes: 133556
+  sha256: 82b05c6a2b3bcb78a081e049f6878d50f0cabad9bbfe8b8c8a6e421123cac647
+- path: steps/16_figures/figures/Fig09_precipitation_sensitivity_data.csv
+  description: 'Fig09_precipitation_sensitivity_data: numbers drawn in the figure'
+  bytes: 8114
+  sha256: fc96ff8ba47a7f1d3e5e5da8e5b3b2ef3a612a2c081c6dbe95fc567975342108
+- path: steps/16_figures/figures/Fig10_forecast_examples.pdf
+  description: 'Fig10_forecast_examples: figure (vector PDF) or booklet'
+  bytes: 42501
+  sha256: e3995d206202bc6e1e20d95ddc9dfa38823c3d35041574f56e097b9985bcb0f0
+- path: steps/16_figures/figures/Fig10_forecast_examples.png
+  description: 'Fig10_forecast_examples: figure (PNG 300 dpi)'
+  bytes: 398841
+  sha256: fe35440350db8d8cb62e63eb66eb81659a63f83c0befdce84ad898179911cb31
+- path: steps/16_figures/figures/Fig10_forecast_examples_data.csv
+  description: 'Fig10_forecast_examples_data: numbers drawn in the figure'
+  bytes: 502103
+  sha256: f49d55f69c15621500c26bea815773d41a273ae730afca5cbba910b7ad1b7a8b
+- path: steps/16_figures/figures/Fig11_TFT_calibration.pdf
+  description: 'Fig11_TFT_calibration: figure (vector PDF) or booklet'
+  bytes: 25977
+  sha256: 856b857a5001b029503fc4754a74091df0bfc9c003fd80226c871cabc26ef79a
+- path: steps/16_figures/figures/Fig11_TFT_calibration.png
+  description: 'Fig11_TFT_calibration: figure (PNG 300 dpi)'
+  bytes: 160932
+  sha256: 2d16a5b106c33953d2fbee1bea47a3e2d3a8845c970fe62d952b86ee188d319a
+- path: steps/16_figures/figures/Fig11_TFT_calibration_data.csv
+  description: 'Fig11_TFT_calibration_data: numbers drawn in the figure'
+  bytes: 2412
+  sha256: 74c27dee754002156cb7db0c245cfa986428bfdcee1fcd4b73195eb30f9ea8a8
+- path: steps/16_figures/figures/Fig12_training_curves.pdf
+  description: 'Fig12_training_curves: figure (vector PDF) or booklet'
+  bytes: 23738
+  sha256: b07bcd2cec8b1d78e05e8f6516dca7af799af965e2cca9b70eea20891f58bff9
+- path: steps/16_figures/figures/Fig12_training_curves.png
+  description: 'Fig12_training_curves: figure (PNG 300 dpi)'
+  bytes: 192495
+  sha256: b70d72e9c2e41326eb2c553fb7ef89d08cd78c4088dd393134086274f25b0cd3
+- path: steps/16_figures/figures/Fig12_training_curves_data.csv
+  description: 'Fig12_training_curves_data: numbers drawn in the figure'
+  bytes: 4597
+  sha256: a4cafd024cd9e05c24a690b41102810d351342b110d89f1cbb87b5e763887966
+- path: steps/16_figures/figures/Fig13_interpretability.pdf
+  description: 'Fig13_interpretability: figure (vector PDF) or booklet'
+  bytes: 28759
+  sha256: 0458ed96f6b50ef2a667e2df3e4c8e64519633f08ee345e34aeb8fd4c63f32a9
+- path: steps/16_figures/figures/Fig13_interpretability.png
+  description: 'Fig13_interpretability: figure (PNG 300 dpi)'
+  bytes: 240980
+  sha256: c7262095e20dfa2d1aa869bbf2f11b0c284f9f8aa73203c76e205fb310199b8d
+- path: steps/16_figures/figures/Fig13_interpretability_data.csv
+  description: 'Fig13_interpretability_data: numbers drawn in the figure'
+  bytes: 29049
+  sha256: 8b21564ae3e0e71f90ccda6b72ca142bde77fbd6dad35490afd55fb92b273159
+- path: steps/16_figures/figures/Fig14_MAE_per_window.pdf
+  description: 'Fig14_MAE_per_window: figure (vector PDF) or booklet'
+  bytes: 25179
+  sha256: f9c876842042c5d7b3110d1349b22f2a58c22eec6ec1d304800ee56a74d92471
+- path: steps/16_figures/figures/Fig14_MAE_per_window.png
+  description: 'Fig14_MAE_per_window: figure (PNG 300 dpi)'
+  bytes: 109050
+  sha256: fab8b92a3e09e3ea2bc01837b580aed46e0ef68d6bd068f9327c1e5653b2ee90
+- path: steps/16_figures/figures/Fig14_MAE_per_window_data.csv
+  description: 'Fig14_MAE_per_window_data: numbers drawn in the figure'
+  bytes: 3003
+  sha256: 39219ffddb70468b508b4e5c0a33aa8e8b82a7d50539cc5e6fe2c14a59e5225a
+- path: steps/16_figures/figures/Fig15_LightGBM_vs_TFT.pdf
+  description: 'Fig15_LightGBM_vs_TFT: figure (vector PDF) or booklet'
+  bytes: 28127
+  sha256: ec471e2c3acf1ce76ec69c0cff2158120e87ff863967bec071e1dac6de21cda8
+- path: steps/16_figures/figures/Fig15_LightGBM_vs_TFT.png
+  description: 'Fig15_LightGBM_vs_TFT: figure (PNG 300 dpi)'
+  bytes: 172446
+  sha256: d55eab6ef3d6aa212f2238d31387815caee5656be00eb95b8b66fffc91429616
+- path: steps/16_figures/figures/Fig15_LightGBM_vs_TFT_data.csv
+  description: 'Fig15_LightGBM_vs_TFT_data: numbers drawn in the figure'
+  bytes: 9012
+  sha256: 809722503aaf12064b76126d72528f8db2c984c20cbc307048ba04c6cdb826a6
+- path: steps/16_figures/figures/Fig16_secondary_comparisons.pdf
+  description: 'Fig16_secondary_comparisons: figure (vector PDF) or booklet'
+  bytes: 24191
+  sha256: 494874bc12c32beeee91f9cc68c41f7b0da84046c7755a106bd74ab9e17e05c9
+- path: steps/16_figures/figures/Fig16_secondary_comparisons.png
+  description: 'Fig16_secondary_comparisons: figure (PNG 300 dpi)'
+  bytes: 208420
+  sha256: 07d12c699b1a33b769d3858691aa246ca93fdefc5eaab69f68b5a4d52dfb2d1f
+- path: steps/16_figures/figures/Fig16_secondary_comparisons_data.csv
+  description: 'Fig16_secondary_comparisons_data: numbers drawn in the figure'
+  bytes: 8802
+  sha256: 001957a153b3f92812762661510237815e40dbc1210709b8744d4571a7ed6c4b
+- path: steps/16_figures/figures/Fig17_window_differences.pdf
+  description: 'Fig17_window_differences: figure (vector PDF) or booklet'
+  bytes: 24464
+  sha256: ccdc0dcb8237750de89eff69a6571731df25319e51502ea725db17a55b945f16
+- path: steps/16_figures/figures/Fig17_window_differences.png
+  description: 'Fig17_window_differences: figure (PNG 300 dpi)'
+  bytes: 103541
+  sha256: 99ed2a36e9c0bb1bc48cf1454a2ee22a6cf93d88e059b32de10fbaf2b5dbf66b
+- path: steps/16_figures/figures/Fig17_window_differences_data.csv
+  description: 'Fig17_window_differences_data: numbers drawn in the figure'
+  bytes: 1054
+  sha256: 62731d8f555ab0da67b6b0cc7e9a431c50ba87ac4b8c6b9b2b5c7292038bcd24
+- path: steps/16_figures/figures/Fig18_MAE_bands_CI.pdf
+  description: 'Fig18_MAE_bands_CI: figure (vector PDF) or booklet'
+  bytes: 24749
+  sha256: 6e926f63c3f133ffbcb187fdc1f0e3951f840357785c11850eb800cafc6a55bf
+- path: steps/16_figures/figures/Fig18_MAE_bands_CI.png
+  description: 'Fig18_MAE_bands_CI: figure (PNG 300 dpi)'
+  bytes: 101244
+  sha256: f564b825ba05c8a9565e18b4ad25f920527119460d395b1a213da8741d8a45d9
+- path: steps/16_figures/figures/Fig18_MAE_bands_CI_data.csv
+  description: 'Fig18_MAE_bands_CI_data: numbers drawn in the figure'
+  bytes: 8459
+  sha256: ceae86c58c4e84063fe0510762dbe726e2c1e3cef0f9cb23c136b8bd57320f22
+- path: steps/16_figures/figures/Fig19_TFT_probabilistic_CI.pdf
+  description: 'Fig19_TFT_probabilistic_CI: figure (vector PDF) or booklet'
+  bytes: 22653
+  sha256: 4fd36975424f027e17568e9070c8c865e5354a3118fc190a09e2199d41ad9672
+- path: steps/16_figures/figures/Fig19_TFT_probabilistic_CI.png
+  description: 'Fig19_TFT_probabilistic_CI: figure (PNG 300 dpi)'
+  bytes: 117744
+  sha256: 562f65348a904de4a350bc125bc98059181a77b560820981e69b132f0ee17653
+- path: steps/16_figures/figures/Fig19_TFT_probabilistic_CI_data.csv
+  description: 'Fig19_TFT_probabilistic_CI_data: numbers drawn in the figure'
+  bytes: 6452
+  sha256: 8c3e523ae4ea7ca4ac66040c5e0976b2bb71724d52185e49d4ab1d7b67730d82
+- path: steps/16_figures/figures/Fig20_DM_bandwidth.pdf
+  description: 'Fig20_DM_bandwidth: figure (vector PDF) or booklet'
+  bytes: 24620
+  sha256: 304f981602839c84cf642d0a3ce48bb8181d81e1d693f8f03269d361f84d5194
+- path: steps/16_figures/figures/Fig20_DM_bandwidth.png
+  description: 'Fig20_DM_bandwidth: figure (PNG 300 dpi)'
+  bytes: 114610
+  sha256: fca87c765827c5514e7f030fcf965a5f4b60b3949ef31f9e210af668cb79a6c5
+- path: steps/16_figures/figures/Fig20_DM_bandwidth_data.csv
+  description: 'Fig20_DM_bandwidth_data: numbers drawn in the figure'
+  bytes: 72447
+  sha256: 9e5f5394fdd7ddcbf752e782f64eae390a3c0005ad2d501a88f1fc52a2e800b2
+- path: steps/16_figures/figures/Fig21_ablation_precipitation_CI.pdf
+  description: 'Fig21_ablation_precipitation_CI: figure (vector PDF) or booklet'
+  bytes: 26442
+  sha256: 5e94c49b1e6d720c86dd5a1c6dc89c1ab27cbc1adde74bb6f2777aec75e58926
+- path: steps/16_figures/figures/Fig21_ablation_precipitation_CI.png
+  description: 'Fig21_ablation_precipitation_CI: figure (PNG 300 dpi)'
+  bytes: 138377
+  sha256: fc352763e495760420ee05349c3bac528b7a1d7c640b8fb63aad9874991e5291
+- path: steps/16_figures/figures/Fig21_ablation_precipitation_CI_data.csv
+  description: 'Fig21_ablation_precipitation_CI_data: numbers drawn in the figure'
+  bytes: 10255
+  sha256: 6dda7edf3ead4258262e24eecdcda9d6b5e3770bf12ab89cee47d878d3e02656
+- path: steps/16_figures/figures/Fig22_calibration_hierarchy.pdf
+  description: 'Fig22_calibration_hierarchy: figure (vector PDF) or booklet'
+  bytes: 25980
+  sha256: 6fa7c004368ab484b198f1934a5b47d263c9690df1419eb88285013ea920f6d6
+- path: steps/16_figures/figures/Fig22_calibration_hierarchy.png
+  description: 'Fig22_calibration_hierarchy: figure (PNG 300 dpi)'
+  bytes: 311712
+  sha256: 473a3ed9346c70de24cba7c08efb1cd214263bee027d91c9747cece85bd6c68d
+- path: steps/16_figures/figures/Fig22_calibration_hierarchy_data.csv
+  description: 'Fig22_calibration_hierarchy_data: numbers drawn in the figure'
+  bytes: 17068
+  sha256: a98067032448d380f3a66620b2b53f9d40b5284ab0e4b8256f84816051aea07c
+- path: steps/16_figures/figures/Fig23_shap_trees.pdf
+  description: 'Fig23_shap_trees: figure (vector PDF) or booklet'
+  bytes: 34058
+  sha256: fd38d60bb2cc29f3a1239b396faaaf56c8d31588be6cdf0a67b18d835d03750d
+- path: steps/16_figures/figures/Fig23_shap_trees.png
+  description: 'Fig23_shap_trees: figure (PNG 300 dpi)'
+  bytes: 214288
+  sha256: dd4578fa0dd73b7385621eb666b2ba784178384068e995f0367d6d43a8ef9a56
+- path: steps/16_figures/figures/Fig23_shap_trees_data.csv
+  description: 'Fig23_shap_trees_data: numbers drawn in the figure'
+  bytes: 18790
+  sha256: 6cb4551e05aab4565d42e3a5fac19ddfc330caf9bdd76ce778671f08d9e0e6b6
+- path: steps/16_figures/figures/Fig24_shap_lightgbm_summary.pdf
+  description: 'Fig24_shap_lightgbm_summary: figure (vector PDF) or booklet'
+  bytes: 282535
+  sha256: fbb26c1b28268e594dbf3a4b529bed30225e6e1ebe1a3f6894a11081147b6b96
+- path: steps/16_figures/figures/Fig24_shap_lightgbm_summary.png
+  description: 'Fig24_shap_lightgbm_summary: figure (PNG 300 dpi)'
+  bytes: 394946
+  sha256: 8b56f783b209478133a4b0c24af8bb22f53b2033137f858d8999b1076497923c
+- path: steps/16_figures/figures/Fig24_shap_lightgbm_summary_data.csv
+  description: 'Fig24_shap_lightgbm_summary_data: numbers drawn in the figure'
+  bytes: 1133
+  sha256: 4c62d1c4e5de65dfdf81db8e69dc3410942cb8fd6625ab76f0cda48dbe2119bf
+- path: steps/16_figures/figures/Fig25_network_attribution.pdf
+  description: 'Fig25_network_attribution: figure (vector PDF) or booklet'
+  bytes: 36770
+  sha256: 2cb714d58b7fcef64691b6fd4f38685133891824f50b3a361d10a109c4d33346
+- path: steps/16_figures/figures/Fig25_network_attribution.png
+  description: 'Fig25_network_attribution: figure (PNG 300 dpi)'
+  bytes: 388738
+  sha256: 9d03061b6b0338c5c8637d0dd6f8700c0fe63b79d2217204537a0bc1effa804b
+- path: steps/16_figures/figures/Fig25_network_attribution_data.csv
+  description: 'Fig25_network_attribution_data: numbers drawn in the figure'
+  bytes: 504721
+  sha256: 22e56ef93951e3b6a703ec767be3bec5918f5f37d16fbf7ce717e123a09c6db4
+- path: steps/16_figures/figures/Fig26_dense_origins.pdf
+  description: 'Fig26_dense_origins: figure (vector PDF) or booklet'
+  bytes: 31062
+  sha256: 4b3098e1b07ff35d2a5d691316427d261a688928a7f952f4c9b03cc601210eb1
+- path: steps/16_figures/figures/Fig26_dense_origins.png
+  description: 'Fig26_dense_origins: figure (PNG 300 dpi)'
+  bytes: 257674
+  sha256: 10fcb403cb1d69c03d299a813cceb8a82a8938ff881031991ca3e5331b56b525
+- path: steps/16_figures/figures/Fig26_dense_origins_data.csv
+  description: 'Fig26_dense_origins_data: numbers drawn in the figure'
+  bytes: 35045
+  sha256: 9ef8017a347206317be092dc1661be640993c11cc7fe155ed8987ea03664dcfe
+- path: steps/16_figures/figures/Fig27_seasonal_skill.pdf
+  description: 'Fig27_seasonal_skill: figure (vector PDF) or booklet'
+  bytes: 32614
+  sha256: b46f289d6494d7d8946f8eee8e2e7a952224215c62e0d9459f2713dadc893cab
+- path: steps/16_figures/figures/Fig27_seasonal_skill.png
+  description: 'Fig27_seasonal_skill: figure (PNG 300 dpi)'
+  bytes: 214098
+  sha256: 717c7a7fa31c6792454ee2391af56af8b5b8e2eaa39b2749c0745c8e9e8262ad
+- path: steps/16_figures/figures/Fig27_seasonal_skill_data.csv
+  description: 'Fig27_seasonal_skill_data: numbers drawn in the figure'
+  bytes: 28435
+  sha256: 79091fb2b2f818b4e503dfcc33173b7def8cb10690a1c92eb0291c8b7ee4a11b
+- path: steps/16_figures/figures/Fig28_seed_variability.pdf
+  description: 'Fig28_seed_variability: figure (vector PDF) or booklet'
+  bytes: 26224
+  sha256: 42b70c29aa8e9c19235eedb4e2b9e58dcea33af1320c5094fb007aed1501fe35
+- path: steps/16_figures/figures/Fig28_seed_variability.png
+  description: 'Fig28_seed_variability: figure (PNG 300 dpi)'
+  bytes: 254250
+  sha256: b68f6a0f2cdd4c8d10a38f7a8580838c4d99077dd3a588dae5c22f1efbe671be
+- path: steps/16_figures/figures/Fig28_seed_variability_data.csv
+  description: 'Fig28_seed_variability_data: numbers drawn in the figure'
+  bytes: 5781
+  sha256: f2abc62c876a72c2002adeca4eac5ad5404278b74f1e8f19313609d84daf635e
+- path: steps/16_figures/figures/figures_C17_calibration_EN.pdf
+  description: 'figures_C17_calibration_EN: figure (vector PDF) or booklet'
+  bytes: 28231
+  sha256: 601227f703698340baddbba02b5fdd6248270c4d1554b657306900f323e018f7
+- path: steps/16_figures/figures/figures_C17_explain_robust_EN.pdf
+  description: 'figures_C17_explain_robust_EN: figure (vector PDF) or booklet'
+  bytes: 344664
+  sha256: 20f3d0cacbd7161e20f0465945e5e2bf835f6efc7e6eda9289c01afa2e96888e
+- path: steps/16_figures/figures/figures_C17_phase4_EN.pdf
+  description: 'figures_C17_phase4_EN: figure (vector PDF) or booklet'
+  bytes: 58987
+  sha256: 694402a8b97b08a8ad9587a8db0b984e3752d39d10d57a3c2861cd8b11c5542f
+- path: steps/16_figures/figures/figures_C17_steps1_3.pdf
+  description: 'figures_C17_steps1_3: figure (vector PDF) or booklet'
+  bytes: 225737
+  sha256: b2afad0ead44b7349c40ab9c51ac2397a91616bfabac3a55f4fe934aefc3cebf
+error: null

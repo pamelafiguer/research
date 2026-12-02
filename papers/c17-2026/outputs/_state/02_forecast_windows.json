@@ -1,0 +1,10 @@
+{
+  "stage": "02_forecast_windows",
+  "scheme": 3,
+  "key": "2c09c33f10895b63f8378b4b53714e9d8744358207a7dd35a8078b57c9dbaf75",
+  "mode": "full",
+  "results_version": 1,
+  "code_sha": "57cf64d0685c15e3b919b10fdc16e4bdc1558435037e82a2fd05cd429ca6422e",
+  "elapsed_s": 1.66,
+  "finished": "2026-11-21T02:46:31+00:00"
+}

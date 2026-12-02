@@ -1,0 +1,14 @@
+{
+  "validacion_corregido": {
+    "ventanas": "25c9dfbfa5a20ecd68c383483f3be1c4e94bc3ce90940875a09f3d1e8114e54a",
+    "horizontes": "41588a625c1b4f6628cd6263e9e1e32092c90019194473dcc725a657fd2d1746"
+  },
+  "prueba_corregido": {
+    "ventanas": "e920d2e873685c2ffe90120d30c43ad5e5bf5d9681341183f2a18281f6afed2d",
+    "horizontes": "1b5824bd18d89796826b50c07ee7b4d0b691a485992817b9110c44757341233b"
+  },
+  "prueba_original": {
+    "ventanas": "7678286e133c8078f0715d8c17e90a3d77283e8708f9ab251044f12d0a6a2ef3",
+    "horizontes": "78f1e3fc5b701aa7c1c31fc123023994ea4c9e85b51ea666eca275ba0122a88a"
+  }
+}

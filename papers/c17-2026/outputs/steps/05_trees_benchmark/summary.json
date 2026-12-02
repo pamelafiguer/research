@@ -1,0 +1,278 @@
+{
+  "stage": "05_trees_benchmark",
+  "title": "Direct multi-horizon tree ensembles (LightGBM, XGBoost, CatBoost, Random Forest), main configuration",
+  "rq": [
+    "RQ3"
+  ],
+  "status": "ok",
+  "mode": "full",
+  "results_version": 1,
+  "started": "2026-11-21T02:47:34+00:00",
+  "finished": "2026-11-21T02:59:09+00:00",
+  "elapsed_s": 695.7,
+  "depends_on": [
+    {
+      "stage": "04_operational_audit",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-21T02:47:33+00:00",
+      "results_version": 1
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/03_training_artifacts/artefactos_entrenamiento.json",
+      "bytes": 67254,
+      "sha256": "bbf398f3accac2b70e5bee4bda978e929e6318f056db1e1b9a3b01a1ae0baae1"
+    }
+  ],
+  "declared_outputs": [
+    "steps/05_trees_benchmark/predicciones_arboles.parquet",
+    "steps/05_trees_benchmark/resumen_matriz_entrenamiento.json",
+    "steps/05_trees_benchmark/modelos_entrenados.csv",
+    "steps/05_trees_benchmark/importancia_LightGBM_principal.csv",
+    "steps/05_trees_benchmark/summary.json"
+  ],
+  "steps": [
+    {
+      "step": "feature specification",
+      "seconds": 0.005,
+      "status": "ok"
+    },
+    {
+      "step": "training matrix (origins every 24 h)",
+      "seconds": 22.169,
+      "status": "ok"
+    },
+    {
+      "step": "train or load the four families",
+      "seconds": 645.334,
+      "status": "ok"
+    },
+    {
+      "step": "deterministic retraining (LightGBM, subset)",
+      "seconds": 24.162,
+      "status": "ok"
+    },
+    {
+      "step": "predict every window",
+      "seconds": 3.185,
+      "status": "ok"
+    },
+    {
+      "step": "importance, hyperparameters and records",
+      "seconds": 0.24,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "items": [
+      {
+        "codigo": "F2-T01",
+        "test": "Feature sets consistent with every factor (wind, T_dep, target, rainfall policy, scenario); C0 has no oracle column",
+        "estado": "PASA",
+        "detalle": "14 specifications"
+      },
+      {
+        "codigo": "F2-T02",
+        "test": "Training rows: targets <= end of training, history <= t0 - 1 h, origins at 00:00, target never imputed",
+        "estado": "PASA",
+        "detalle": "last valid time 2023-12-31 23:00:00"
+      },
+      {
+        "codigo": "F2-T03",
+        "test": "P1 and P2 coincide without missing rainfall and P2 >= P1 with it",
+        "estado": "PASA",
+        "detalle": "rows with missing rainfall in the 360-h window: 181640 (11.96 %)"
+      },
+      {
+        "codigo": "F2-T04",
+        "test": "Persistence: reloaded model predicts exactly as the in-memory model",
+        "estado": "PASA",
+        "detalle": "4/4 models"
+      },
+      {
+        "codigo": "F2-T05",
+        "test": "Two retrainings with seed 42 give bitwise-identical predictions",
+        "estado": "PASA",
+        "detalle": "200000 rows"
+      }
+    ]
+  },
+  "key_results": [
+    {
+      "key": "training_rows",
+      "value": 1518262,
+      "unit": "rows",
+      "description": "(origin, lead time) training rows with observed target",
+      "source": "steps/05_trees_benchmark/resumen_matriz_entrenamiento.json",
+      "origins": 2132,
+      "origin_step_h": 24
+    },
+    {
+      "key": "mae_test.LightGBM",
+      "value": 1.620576545498588,
+      "unit": "°C",
+      "description": "global MAE of LightGBM (main configuration), test 2025 corrected",
+      "source": "steps/05_trees_benchmark/metricas_arboles.csv"
+    },
+    {
+      "key": "mae_test.XGBoost",
+      "value": 1.6261944149241283,
+      "unit": "°C",
+      "description": "global MAE of XGBoost (main configuration), test 2025 corrected",
+      "source": "steps/05_trees_benchmark/metricas_arboles.csv"
+    },
+    {
+      "key": "mae_test.CatBoost",
+      "value": 1.6303205828582152,
+      "unit": "°C",
+      "description": "global MAE of CatBoost (main configuration), test 2025 corrected",
+      "source": "steps/05_trees_benchmark/metricas_arboles.csv"
+    },
+    {
+      "key": "mae_test.RandomForest",
+      "value": 1.6467206375276826,
+      "unit": "°C",
+      "description": "global MAE of RandomForest (main configuration), test 2025 corrected",
+      "source": "steps/05_trees_benchmark/metricas_arboles.csv"
+    },
+    {
+      "key": "lightgbm_effective_max_leaves",
+      "value": 16,
+      "unit": "leaves",
+      "description": "num_leaves=62 has no effect at max_depth=4",
+      "source": "steps/05_trees_benchmark/hiperparametros.csv"
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/05_trees_benchmark/predicciones_arboles.parquet",
+      "description": "Tree forecasts, main configuration: model, set, window, lead time, y, yhat",
+      "bytes": 1311576,
+      "sha256": "799cd2863ce093d7c988f5399d7dfc5e897f4a90c62942ba2e935554837bb74b",
+      "rows": 103680,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "calendario",
+        "split",
+        "ventana_k",
+        "origen_t0",
+        "h",
+        "tramo",
+        "fecha_valida",
+        "y",
+        "yhat"
+      ]
+    },
+    {
+      "path": "steps/05_trees_benchmark/metricas_arboles.csv",
+      "description": "Tree-model metrics by set and lead-time band",
+      "bytes": 9654,
+      "sha256": "9b1e2909fb24cf67b4e2430696177fda1363c3155d8696de130feaee9432aef4",
+      "rows": 72,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "tramo",
+        "n",
+        "MAE",
+        "RMSE",
+        "MBE",
+        "MASE"
+      ]
+    },
+    {
+      "path": "steps/05_trees_benchmark/resumen_matriz_entrenamiento.json",
+      "description": "Training-matrix summary: origins, rows, last valid time (input of the model cache key)",
+      "bytes": 382,
+      "sha256": "fe6aef1559bf0e8f0d9c003dcc0dd850a17319f3ab86cd9a84c9d533ec98de30"
+    },
+    {
+      "path": "steps/05_trees_benchmark/modelos_entrenados.csv",
+      "description": "Trained or cached tree models and their checks",
+      "bytes": 1115,
+      "sha256": "4138f82dcd5c15ced487004c69d550cd79d5aa3e0d2b100dd035d7f994bf58c4",
+      "rows": 4,
+      "columns": [
+        "modelo",
+        "familia",
+        "clave_cache",
+        "n_columnas",
+        "n_filas",
+        "origen",
+        "segundos_entrenamiento",
+        "roundtrip_identico",
+        "hiperparametros"
+      ]
+    },
+    {
+      "path": "steps/05_trees_benchmark/importancia_LightGBM_principal.csv",
+      "description": "LightGBM gain and split importance (descriptive)",
+      "bytes": 5612,
+      "sha256": "33d20993e5ca6b6db5196dd899755e68e43c7060e7ad29321da999e2e4c7585b",
+      "rows": 75,
+      "columns": [
+        "variable",
+        "ganancia",
+        "divisiones",
+        "ganancia_rel",
+        "tipo",
+        "factor"
+      ]
+    },
+    {
+      "path": "steps/05_trees_benchmark/hiperparametros.csv",
+      "description": "Hyperparameters and their source",
+      "bytes": 1098,
+      "sha256": "fbeba48ef0fbd78774366e2c6654e86eeadac6cd1310943462a999c6eff8d5bb",
+      "rows": 23,
+      "columns": [
+        "familia",
+        "parametro",
+        "valor",
+        "fuente"
+      ]
+    },
+    {
+      "path": "steps/05_trees_benchmark/diccionario_variables.csv",
+      "description": "Every predictor: type, factor, in the main configuration?",
+      "bytes": 6999,
+      "sha256": "2cea4a9df7d68d67e9beb94fe0c85a8125bebfc3647a8f62b214cc9eca959c0c",
+      "rows": 95,
+      "columns": [
+        "columna",
+        "variable",
+        "tipo",
+        "referencia",
+        "ventana_h",
+        "factor",
+        "causal_C0",
+        "en_config_principal"
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "colab": true,
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10",
+    "torch": "2.14.1+cu130",
+    "matplotlib": "3.10.0",
+    "pyarrow": "23.0.1",
+    "cuda": "Tesla T4"
+  },
+  "error": null
+}

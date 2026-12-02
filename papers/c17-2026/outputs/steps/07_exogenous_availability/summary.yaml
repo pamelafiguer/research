@@ -1,0 +1,162 @@
+stage: 07_exogenous_availability
+title: Exogenous-predictor availability (precipitation policies P0/P1/P2, C1 oracle)
+rq:
+- RQ5
+status: ok
+mode: full
+results_version: 1
+started: '2026-11-21T03:07:46+00:00'
+finished: '2026-11-21T03:12:20+00:00'
+elapsed_s: 274.3
+depends_on:
+- stage: 06_ablation_anomaly_tdep
+  status: ok
+  mode: full
+  finished: '2026-11-21T03:07:44+00:00'
+  results_version: 1
+inputs:
+- path: steps/05_trees_benchmark/resumen_matriz_entrenamiento.json
+  bytes: 382
+  sha256: fe6aef1559bf0e8f0d9c003dcc0dd850a17319f3ab86cd9a84c9d533ec98de30
+declared_outputs:
+- steps/07_exogenous_availability/predicciones_exogenas.parquet
+- steps/07_exogenous_availability/precipitacion_P0_P1_P2.csv
+- steps/07_exogenous_availability/summary.json
+steps:
+- step: training matrix (same rows as 05)
+  seconds: 22.386
+  status: ok
+- step: train or load P0, P1, P2 (main) and C1
+  seconds: 248.739
+  status: ok
+- step: C1 oracle equivalence
+  seconds: 0.024
+  status: ok
+- step: predict every window
+  seconds: 2.354
+  status: ok
+- step: rainfall-policy contrast and missing-rainfall windows
+  seconds: 0.025
+  status: ok
+- step: write
+  seconds: 0.189
+  status: ok
+checks:
+  passed: 2
+  failed: 0
+  skipped: 0
+  items:
+  - codigo: F2-T04
+    test: 'Persistence: reloaded models predict exactly as in memory'
+    estado: PASA
+    detalle: 4/4 models
+  - codigo: F2-T06
+    test: 'C1: oracle columns identical between training and inference'
+    estado: PASA
+    detalle: ''
+key_results:
+- key: delta_mae_test.P0_minus_P2
+  value: -0.0008154435414968741
+  unit: °C
+  description: global test MAE of policy P0 minus P2 (point estimate)
+  source: steps/07_exogenous_availability/precipitacion_P0_P1_P2.csv
+  rq: RQ5
+- key: delta_mae_test.P1_minus_P2
+  value: 0.0017861093767590486
+  unit: °C
+  description: global test MAE of policy P1 minus P2 (point estimate)
+  source: steps/07_exogenous_availability/precipitacion_P0_P1_P2.csv
+  rq: RQ5
+- key: mae_test.C1_oracle
+  value: 1.029633958528118
+  unit: °C
+  description: global test MAE with exogenous variables observed at the valid time (NOT operational)
+  source: steps/07_exogenous_availability/metricas_exogenas.csv
+  rq: RQ5
+- key: mae_test.C0_main
+  value: 1.620576545498588
+  unit: °C
+  description: global test MAE of the same model under operational constraints
+  source: steps/07_exogenous_availability/metricas_exogenas.csv
+  rq: RQ5
+- key: windows_with_missing_rainfall
+  value: 18
+  unit: windows
+  description: windows whose look-back contains missing rainfall (where P1 and P2 can differ)
+  source: steps/07_exogenous_availability/precipitacion_ventanas_con_RR_faltante.csv
+  total: 36
+notes: []
+artifacts:
+- path: steps/07_exogenous_availability/predicciones_exogenas.parquet
+  description: Forecasts of P0, P1 (operational) and C1 (exogenous oracle, NOT operational)
+  bytes: 1056772
+  sha256: ce1a338481423e384e9faf75bd9faff39678f494da19aef9046b860e24b29ff8
+  rows: 77760
+  columns:
+  - modelo
+  - conjunto
+  - calendario
+  - split
+  - ventana_k
+  - origen_t0
+  - h
+  - tramo
+  - fecha_valida
+  - y
+  - yhat
+- path: steps/07_exogenous_availability/metricas_exogenas.csv
+  description: Metrics of P0, P1, P2 (main) and C1 by set and band
+  bytes: 9600
+  sha256: 1c3df75ccc714c2dab52b59d2053b6317d1213527ca4856b9d62539c890307ca
+  rows: 72
+  columns:
+  - modelo
+  - conjunto
+  - tramo
+  - n
+  - MAE
+  - RMSE
+  - MBE
+  - MASE
+- path: steps/07_exogenous_availability/precipitacion_P0_P1_P2.csv
+  description: Rainfall-policy MAE and ΔMAE vs P2 by set and band
+  bytes: 8249
+  sha256: e27f14608146635d9ceee163364e49eef52534eb4a3ed87b548d5345d1aeffc3
+  rows: 54
+  columns:
+  - modelo
+  - conjunto
+  - tramo
+  - n
+  - MAE
+  - RMSE
+  - MBE
+  - MASE
+  - politica_rr
+  - delta_MAE_vs_P2
+- path: steps/07_exogenous_availability/precipitacion_ventanas_con_RR_faltante.csv
+  description: Missing rainfall hours in the 720-h look-back of every window
+  bytes: 1260
+  sha256: c761b7999646538dcb8898d66b6f4093238aa78bc0dc3f799a79d1eb0efc7078
+  rows: 36
+  columns:
+  - conjunto
+  - ventana_k
+  - origen_t0
+  - horas_RR_faltante_en_lookback
+- path: steps/07_exogenous_availability/modelos_entrenados.csv
+  description: Trained or cached models of this stage and their checks
+  bytes: 1240
+  sha256: 2579005b808e2a1a59d84512214c7bc7ba02b114ec2a5268f328d955c5f2d6c3
+  rows: 4
+  columns:
+  - modelo
+  - familia
+  - clave_cache
+  - n_columnas
+  - n_filas
+  - origen
+  - segundos_entrenamiento
+  - roundtrip_identico
+  - hiperparametros
+error: null

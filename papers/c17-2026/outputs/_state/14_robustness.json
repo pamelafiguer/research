@@ -1,0 +1,10 @@
+{
+  "stage": "14_robustness",
+  "scheme": 3,
+  "key": "bd1c05be66a193afdc1369e2f5c1a72f2491a17603f65b4638dcec3734184663",
+  "mode": "full",
+  "results_version": 1,
+  "code_sha": "aaa16cd671cf58229e58e622a6167a35e89ea49a806779a50fdb1fc8b7fa0a1f",
+  "elapsed_s": 1323.79,
+  "finished": "2026-11-21T03:48:48+00:00"
+}

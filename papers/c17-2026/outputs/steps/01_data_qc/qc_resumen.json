@@ -1,0 +1,229 @@
+{
+  "auditoria_cruda": {
+    "filas": 70128,
+    "horas_esperadas": 70128,
+    "marcas_duplicadas": 0,
+    "marcas_ausentes_en_malla": 0,
+    "marcas_fuera_de_malla": 0,
+    "monotona_creciente": true,
+    "ts_min": "2018-01-01 00:00:00",
+    "ts_max": "2025-12-31 23:00:00",
+    "UBIGEO_unicos": [
+      120904
+    ],
+    "FECHA_CORTE_unicos": [
+      20260526
+    ],
+    "nan_por_variable": {
+      "TT": 700,
+      "HR": 700,
+      "RR": 700,
+      "PP": 700,
+      "FF": 700,
+      "DD": 700
+    }
+  },
+  "qc": {
+    "conteo_banderas": {
+      "ts_insertada": 0,
+      "apagon_registrador": 700,
+      "fuera_limite_TT": 0,
+      "fuera_limite_HR": 0,
+      "fuera_limite_RR": 0,
+      "fuera_limite_PP": 0,
+      "fuera_limite_FF": 0,
+      "fuera_limite_DD": 0,
+      "paso_TT": 9,
+      "paso_TT_con_lluvia": 9,
+      "pico_TT_bilateral": 0,
+      "plano_TT": 0,
+      "HR_muy_baja": 3,
+      "RR_extrema": 10,
+      "RR_resolucion_atipica": 140,
+      "calma": 5
+    },
+    "metadatos_banderas": {
+      "ts_insertada": {
+        "causal": true,
+        "modifica": false,
+        "desc": "marca ausente en el CSV, insertada en la malla horaria"
+      },
+      "apagon_registrador": {
+        "causal": true,
+        "modifica": false,
+        "desc": "las 6 variables crudas faltan simultáneamente"
+      },
+      "fuera_limite_TT": {
+        "causal": true,
+        "modifica": true,
+        "desc": "TT fuera de límites físicos"
+      },
+      "fuera_limite_HR": {
+        "causal": true,
+        "modifica": true,
+        "desc": "HR fuera de [0, 100]"
+      },
+      "fuera_limite_RR": {
+        "causal": true,
+        "modifica": true,
+        "desc": "RR fuera de [0, 50] mm/h"
+      },
+      "fuera_limite_PP": {
+        "causal": true,
+        "modifica": true,
+        "desc": "PP fuera de límites"
+      },
+      "fuera_limite_FF": {
+        "causal": true,
+        "modifica": true,
+        "desc": "FF fuera de límites"
+      },
+      "fuera_limite_DD": {
+        "causal": true,
+        "modifica": true,
+        "desc": "DD fuera de [0, 360]"
+      },
+      "paso_TT": {
+        "causal": true,
+        "modifica": false,
+        "desc": "|ΔTT| > umbral respecto a t-1"
+      },
+      "paso_TT_con_lluvia": {
+        "causal": true,
+        "modifica": false,
+        "desc": "paso_TT con RR > 0 en t-1 o t (enfriamiento convectivo plausible)"
+      },
+      "pico_TT_bilateral": {
+        "causal": false,
+        "modifica": false,
+        "desc": "pico con reversión en t+1 (usa t+1: sólo auditoría)"
+      },
+      "plano_TT": {
+        "causal": true,
+        "modifica": false,
+        "desc": ">= N valores idénticos consecutivos de TT"
+      },
+      "HR_muy_baja": {
+        "causal": true,
+        "modifica": false,
+        "desc": "HR < umbral"
+      },
+      "RR_extrema": {
+        "causal": true,
+        "modifica": false,
+        "desc": "RR > umbral mm/h"
+      },
+      "RR_resolucion_atipica": {
+        "causal": true,
+        "modifica": false,
+        "desc": "RR > 0 no múltiplo de 0.254 mm (cambio de sensor/logger)"
+      },
+      "calma": {
+        "causal": true,
+        "modifica": false,
+        "desc": "FF == 0 (dirección indefinida)"
+      }
+    },
+    "banderas_por_anio": {
+      "2018": {
+        "apagon_registrador": 316,
+        "RR_extrema": 2
+      },
+      "2019": {
+        "paso_TT": 1,
+        "paso_TT_con_lluvia": 1,
+        "RR_extrema": 3
+      },
+      "2020": {
+        "apagon_registrador": 242,
+        "HR_muy_baja": 1,
+        "RR_resolucion_atipica": 5,
+        "calma": 1
+      },
+      "2021": {
+        "apagon_registrador": 8,
+        "paso_TT": 3,
+        "paso_TT_con_lluvia": 3,
+        "RR_extrema": 2,
+        "calma": 1
+      },
+      "2022": {
+        "paso_TT": 1,
+        "paso_TT_con_lluvia": 1,
+        "calma": 3
+      },
+      "2023": {
+        "apagon_registrador": 8,
+        "paso_TT": 1,
+        "paso_TT_con_lluvia": 1,
+        "HR_muy_baja": 1,
+        "RR_extrema": 1
+      },
+      "2024": {
+        "apagon_registrador": 71,
+        "HR_muy_baja": 1,
+        "RR_extrema": 2,
+        "RR_resolucion_atipica": 134
+      },
+      "2025": {
+        "apagon_registrador": 55,
+        "paso_TT": 3,
+        "paso_TT_con_lluvia": 3,
+        "RR_resolucion_atipica": 1
+      }
+    },
+    "nan_tras_qc": {
+      "TT": 700,
+      "HR": 700,
+      "RR": 700,
+      "PP": 700,
+      "FF": 700,
+      "DD": 700
+    },
+    "RR_resolucion_atipica_rango": [
+      "2020-10-26 05:00:00",
+      "2025-11-01 09:00:00"
+    ],
+    "RR_maximo": {
+      "valor": 32.766,
+      "ts": "2019-12-28 17:00:00",
+      "en_multiplos_de_0.254": 129.0
+    },
+    "Tdep_rango": [
+      0.0,
+      45.04207688175801
+    ]
+  },
+  "zona_horaria": {
+    "hora_maximo_TT": 14,
+    "hora_minimo_TT": 5,
+    "mediodia_solar_medio_local": 12.021,
+    "perfil_diurno_TT": {
+      "0": 7.349,
+      "1": 6.835,
+      "2": 6.409,
+      "3": 6.054,
+      "4": 5.751,
+      "5": 5.511,
+      "6": 6.122,
+      "7": 8.87,
+      "8": 11.227,
+      "9": 12.988,
+      "10": 14.633,
+      "11": 16.106,
+      "12": 17.353,
+      "13": 18.199,
+      "14": 18.462,
+      "15": 18.181,
+      "16": 17.209,
+      "17": 15.205,
+      "18": 13.047,
+      "19": 11.626,
+      "20": 10.509,
+      "21": 9.534,
+      "22": 8.67,
+      "23": 7.965
+    },
+    "coherente_con_UTC-5": true
+  }
+}

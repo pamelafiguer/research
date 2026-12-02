@@ -1,0 +1,105 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Jerremi Aron Chancan Labajos
+# papers/c17-2026/experiments/config.yaml
+#
+# Non-code inputs of the pipeline. This file is hashed into every stage
+# fingerprint (colab.yaml `shared_modules`): editing it re-runs the stages from
+# `smoke_from` on. The stage graph (dependencies, inputs, outputs, research
+# sub-questions) lives in pipeline.yaml; methodological constants of the
+# validated modules live in src/ (Config, ConfigF2, ConfigF3, ConfigF4) and are
+# not duplicated here.
+project: C17-2026
+drive_folder: paper-code/c17-2026 # MyDrive/<drive_folder>/{code,data,outputs}
+
+data:
+  # Hourly series of the Huayao station (Observatorio de Huancayo, IGP),
+  # 2018-01-01 00:00 → 2025-12-31 23:00, local time UTC-5.
+  csv: huayao_hourly_2018_2025.csv
+  # SHA-256 of the bytes used for the article. It is the value pinned in the
+  # legacy reproducibility notebook (EXPECTED_CSV_SHA256), so the file is the
+  # same series under a new name. `--check-data` verifies it; change it only if
+  # the upstream file really changed (the results will then differ too).
+  sha256: "16eac745a96277b467300e461a7be5fd57df07228ed9d0c798d14d4d2222f410"
+  station: Huayao (IGP), Junin, Peru
+  elevation_m: 3329
+  latitude: -12.0401
+  longitude: -75.32049
+
+protocol:
+  horizon_h: 720                  # forecast horizon of every window
+  origin_step_days: 30            # corrected calendars: validation 2024, test 2025
+  n_windows: 12
+  seed: 42
+
+# Model caches shared between stages (outputs/models/). A cached model is
+# reused only when its key matches and its control predictions are bitwise
+# identical to the ones recorded when it was trained; false retrains.
+models:
+  use_cache: true
+
+# Smoke mode (EXP_FAST=1, `--mode smoke`): wiring check only, never cited.
+smoke:
+  tree_origin_step_h: 168         # full: 24 h (ConfigF2.paso_origen_entrenamiento_h)
+  max_epochs: 2                   # full: manuscript epochs (35 LSTM, 15 TFT)
+  skip_tft_sensitivity: true
+  bootstrap_B: 200                # full: 5000 (ConfigF4.B)
+
+# Stage 12_calibration (RQ4): residual-quantile recalibration of every point
+# forecast, fitted on the 2024 validation windows only and scored on 2025. The
+# quantile levels match the TFT output (P10, P50, P90).
+calibration:
+  quantiles: [0.1, 0.5, 0.9]
+  fit_set: validacion_corregido
+  eval_sets: [prueba_corregido, prueba_original]
+
+# Stage 13_explainability (RQ6): SHAP on the 12 test windows of 2025.
+#   trees: exact TreeSHAP (Lundberg et al., 2020) on every forecast hour; Random
+#     Forest trees are deep (~7,000 nodes, ~0.15 s per row), so its rows are a
+#     band-stratified sample, re-weighted to the true band shares in 'global'.
+#   networks: expected gradients (Erion et al., 2021; the estimator behind
+#     shap.GradientExplainer), background = training-period origins.
+explainability:
+  explain_set: prueba_corregido
+  rf_max_rows: 960                # Random Forest: 192 hours per band (re-weighted in 'global'); others use all 8640
+  background_origins: 64          # training origins drawn as the SHAP baseline (networks)
+  eg_samples: 128                 # expected-gradient samples per explained window
+  top_features: 20                # features kept in the per-row SHAP table of LightGBM
+  stability_samples_factor: 2     # second network run: other baselines and k x eg_samples (XAI-T05)
+  smoke: {rf_max_rows: 100, background_origins: 8, eg_samples: 16}
+
+# Stage 14_robustness (RQ3, RQ4): are the conclusions an artefact of 12 origins,
+# of the season or of one random seed?
+#   dense origins: every day at 00:00 of 2025 whose 720 h fit in 2025 (336
+#     origins) with the models already trained; intervals by moving-block
+#     bootstrap over origins inside runs of consecutive origins. block_origins =
+#     one window length (30 daily origins = 720 h; null = derive it from the
+#     horizon and dense_step_h); every conclusion is recomputed for the lengths
+#     in block_sensitivity. p-values use (k + 1)/(B + 1).
+#   seasons (by origin month): wet Dec-Mar, dry May-Aug, transition otherwise.
+#   seeds: retrain the models whose fit depends on the seed and score them on the
+#     12 test windows. LightGBM and XGBoost use no row or feature subsampling,
+#     so the seed does not enter their fit (confirmed with two seeds on a subset).
+robustness:
+  dense_start: "2025-01-01"
+  dense_step_h: 24
+  block_origins: 30
+  block_sensitivity: [15, 30, 60]
+  bootstrap_B: 2000
+  seasons: {wet: [12, 1, 2, 3], dry: [5, 6, 7, 8]}
+  seeds: [43, 44]                 # extra seeds; 42 is the main run
+  seed_models: [CatBoost, RandomForest, LSTM, TFT]
+  smoke: {dense_step_h: 168, block_origins: null, block_sensitivity: [2, 8], bootstrap_B: 200, seeds: [43],
+          seed_models: [CatBoost, LSTM]}
+
+# Library versions that decide the fitted models, as declared by the article
+# (legacy notebook, section 2a). NumPy/pandas/SciPy/PyTorch come from the Colab
+# image and are recorded in each stage's summary.json at run time.
+versions:
+  lightgbm: "4.6.0"
+  xgboost: "3.4.1"
+  catboost: "1.2.10"
+  scikit-learn: "1.6.1"
+  numpy: "2.4.6"                  # image; never pinned in requirements.txt
+  pandas: "2.2.3"
+  scipy: "1.16.3"
+  python: "3.13"

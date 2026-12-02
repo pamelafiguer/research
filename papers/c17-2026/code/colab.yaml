@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Jerremi Aron Chancan Labajos
+# Colab spec for c17-2026. The notebook is generated from this file:
+#   python scripts/paper_notebook.py --slug c17-2026
+# Never edit notebooks/experiments.ipynb by hand. Rules: COLAB.md (repo root).
+
+title: "c17-2026: Subseasonal air temperature forecasting in the Central Andes via thermal anomaly decomposition, gradient boosting, long short-term memory networks and a Temporal Fusion Transformer"
+drive_folder: paper-code/c17-2026 # MyDrive/<drive_folder>/{code,data,outputs}
+
+# required | optional | none. Stages 08_lstm, 09_tft and 14_robustness (seed
+# retraining) recommend a GPU (T4, tens of minutes) but run on CPU (roughly 2-3x
+# slower); nothing else needs one.
+gpu: optional
+
+# Installed once per runtime (cell 2); same set as requirements.txt.
+# Never list torch: Colab ships a CUDA build (COLAB.md).
+pip: [lightgbm==4.6.0, xgboost==3.4.1, catboost==1.2.10, scikit-learn==1.6.1, shap==0.54.1, pyarrow, pyyaml, joblib]
+
+# Commands run in order before the pipeline (cell 2); a non-zero exit stops the
+# notebook. setup = verify the input CSV and its SHA-256, naming the Drive path
+# when it is missing.
+setup:
+  - [colab_run.py, --check-data]
+probes: []
+
+# The pipeline entry point (cell 3). It must accept --mode full|smoke, --force,
+# --only STAGE..., --from/--to, and report failures through _colab_runtime
+# (COLAB.md, "The pipeline contract").
+run: [colab_run.py]
+report: []
+# figures: outputs/steps/16_figures/figures/*.png
+# machine-readable synthesis (RAG): outputs/rag/{rq_answers.yaml,claims.yaml,index.json}
+
+# Files hashed into every stage fingerprint (paths under data/ or outputs/).
+state_inputs:
+  - data/raw/huayao_hourly_2018_2025.csv
+# Code hashed into every fingerprint besides the stage file itself (globs).
+# pipeline.yaml declares each stage's dependencies, inputs and outputs.
+shared_modules: ["_*.py", "src/*.py", "config.yaml", "pipeline.yaml"]
+# First stage whose work changes in smoke mode (EXP_FAST=1); earlier stages are
+# shared by smoke and full runs. 01-04 are cheap and identical in both modes.
+smoke_from: 05_trees_benchmark
+
+# Stage -> what it writes, shown in notebooks/README.md.
+stages:
+  01_data_qc: outputs/steps/01_data_qc/serie_procesada.parquet
+  02_forecast_windows: outputs/steps/02_forecast_windows/manifiesto_cobertura.json
+  03_training_artifacts: outputs/steps/03_training_artifacts/artefactos_entrenamiento.json
+  04_operational_audit: outputs/steps/04_operational_audit/test_antifuga_referencias.csv
+  05_trees_benchmark: outputs/steps/05_trees_benchmark/predicciones_arboles.parquet
+  06_ablation_anomaly_tdep: outputs/steps/06_ablation_anomaly_tdep/ablacion_efectos_factoriales.csv
+  07_exogenous_availability: outputs/steps/07_exogenous_availability/precipitacion_P0_P1_P2.csv
+  08_lstm: outputs/steps/08_lstm/predicciones_lstm.parquet
+  09_tft: outputs/steps/09_tft/predicciones_tft.parquet
+  10_leakage_audit_models: outputs/steps/10_leakage_audit_models/test_antifuga_modelos.csv
+  11_evaluation: outputs/steps/11_evaluation/jerarquia_por_tramo.csv
+  12_calibration: outputs/steps/12_calibration/jerarquia_calibracion.csv
+  13_explainability: outputs/steps/13_explainability/shap_grupos_arboles.csv
+  14_robustness: outputs/steps/14_robustness/habilidad_origenes_diarios.csv
+  15_statistical_inference: outputs/steps/15_statistical_inference/tables/T00_index.csv
+  16_figures: outputs/steps/16_figures/figures/Fig28_seed_variability.png
+  17_rq_synthesis: outputs/rag/rq_answers.yaml

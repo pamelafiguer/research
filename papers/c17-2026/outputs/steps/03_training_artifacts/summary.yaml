@@ -1,0 +1,80 @@
+stage: 03_training_artifacts
+title: Training-only climatology (anomaly baseline) and MASE scale
+rq:
+- RQ0
+- RQ1
+status: ok
+mode: full
+results_version: 1
+started: '2026-11-21T02:46:32+00:00'
+finished: '2026-11-21T02:46:33+00:00'
+elapsed_s: 1.6
+depends_on:
+- stage: 01_data_qc
+  status: ok
+  mode: full
+  finished: '2026-11-21T02:46:29+00:00'
+  results_version: 1
+inputs:
+- path: steps/01_data_qc/serie_procesada.parquet
+  bytes: 5675489
+  sha256: 46902c042cd619cef9f7518b3606d9db021473b9c45b0e64309455b279accc27
+declared_outputs:
+- steps/03_training_artifacts/artefactos_entrenamiento.json
+- steps/03_training_artifacts/climatologia_mes_hora.csv
+- steps/03_training_artifacts/summary.json
+steps:
+- step: fit artifacts on 2018-2023
+  seconds: 0.194
+  status: ok
+- step: 'invariance test: corrupt 2024-2025 and refit'
+  seconds: 1.154
+  status: ok
+- step: write artifacts
+  seconds: 0.067
+  status: ok
+checks:
+  passed: 1
+  failed: 0
+  skipped: 0
+  items:
+  - codigo: T07
+    test: Climatología/escala MASE ajustadas sólo con entrenamiento (hash invariante al corromper 2024-2025)
+    estado: PASA
+    detalle: sha256=f3a533266631f8d2…
+key_results:
+- key: mase_scale_m24
+  value: 1.6834655326606889
+  unit: °C
+  description: in-sample MAE of the 24-h seasonal naive forecast over 2018-2023 (MASE denominator)
+  source: steps/03_training_artifacts/artefactos_entrenamiento.json
+- key: training_rows
+  value: 52584
+  unit: h
+  description: hours in the training block
+  source: steps/03_training_artifacts/artefactos_entrenamiento.json
+- key: clim_TT_range
+  value:
+  - 1.774231559139785
+  - 19.77685097142857
+  unit: °C
+  description: range of the TT month-hour climatology
+  source: steps/03_training_artifacts/climatologia_mes_hora.csv
+notes: []
+artifacts:
+- path: steps/03_training_artifacts/artefactos_entrenamiento.json
+  description: Training-only month-hour climatologies, counts, MASE scale and their hash
+  bytes: 67254
+  sha256: bbf398f3accac2b70e5bee4bda978e929e6318f056db1e1b9a3b01a1ae0baae1
+- path: steps/03_training_artifacts/climatologia_mes_hora.csv
+  description: Month-hour climatology of each variable (training block), long format
+  bytes: 61322
+  sha256: 72213edde3dcf5ad09c297aee56ffc026b4a93cd738206eb2e7b52d23fad6c83
+  rows: 2016
+  columns:
+  - variable
+  - mes
+  - hora
+  - climatologia
+  - n
+error: null

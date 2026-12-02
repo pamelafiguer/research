@@ -1,0 +1,138 @@
+stage: 17_rq_synthesis
+title: Answers to the research sub-questions, claims, manuscript tables and RAG index
+rq:
+- RQ0
+- RQ1
+- RQ2
+- RQ3
+- RQ4
+- RQ5
+- RQ6
+status: ok
+mode: full
+results_version: 1
+started: '2026-11-21T03:50:33+00:00'
+finished: '2026-11-21T03:50:33+00:00'
+elapsed_s: 0.5
+depends_on:
+- stage: 16_figures
+  status: ok
+  mode: full
+  finished: '2026-11-21T03:50:31+00:00'
+  results_version: 1
+inputs:
+- path: steps/15_statistical_inference/tables/T00_index.csv
+  bytes: 952
+  sha256: 7cbf3d4d8596e7eb2514c6d1e62bfeed29d3202488e29004b101a646233eabd8
+- path: steps/12_calibration/jerarquia_calibracion.csv
+  bytes: 34166
+  sha256: 5f568e8725b661a2960303291ae474fea82b808d21af636b2a1c758432f36aab
+declared_outputs:
+- rag/rq_answers.yaml
+- rag/claims.yaml
+- rag/index.json
+- steps/17_rq_synthesis/summary.json
+steps:
+- step: collect stage records
+  seconds: 0.028
+  status: ok
+- step: answer RQ0-RQ6
+  seconds: 0.173
+  status: ok
+- step: write the RAG files
+  seconds: 0.291
+  status: ok
+checks:
+  passed: 3
+  failed: 0
+  skipped: 0
+  items:
+  - codigo: RQ-T01
+    test: Every earlier stage finished with status ok
+    estado: PASA
+    detalle: 'not ok: none'
+  - codigo: RQ-T03
+    test: Every sub-question RQ0-RQ6 has an answer with at least one claim
+    estado: PASA
+    detalle: ''
+  - codigo: RQ-T02
+    test: Every claim cites a file that exists
+    estado: PASA
+    detalle: '110 claims; missing source: none'
+key_results:
+- key: RQ0.status
+  value: supported
+  unit: ''
+  description: Operational validity
+  source: rag/rq_answers.yaml
+- key: RQ1.status
+  value: not_detected
+  unit: ''
+  description: Thermal-anomaly decomposition
+  source: rag/rq_answers.yaml
+- key: RQ2.status
+  value: not_detected
+  unit: ''
+  description: Causal thermodynamic predictors
+  source: rag/rq_answers.yaml
+- key: RQ3.status
+  value: not_detected
+  unit: ''
+  description: Performance hierarchy by lead-time regime
+  source: rag/rq_answers.yaml
+- key: RQ4.status
+  value: new_analysis
+  unit: ''
+  description: Calibration hierarchy
+  source: rag/rq_answers.yaml
+- key: RQ5.status
+  value: mixed
+  unit: ''
+  description: Availability of exogenous predictors
+  source: rag/rq_answers.yaml
+- key: RQ6.status
+  value: descriptive
+  unit: ''
+  description: What drives the forecasts (explainability)
+  source: rag/rq_answers.yaml
+- key: claims
+  value: 110
+  unit: claims
+  description: atomic claims written
+  source: rag/claims.yaml
+  by_status:
+    descriptive: 31
+    new_analysis: 16
+    not_detected: 49
+    supported: 14
+notes: []
+artifacts:
+- path: rag/rq_answers.yaml
+  description: Answers to RQ0-RQ5 with evidence and caveats
+  bytes: 10230
+  sha256: 3cd723964d01983808b32b561be907241239b3c0691e9555e6f6265165f886aa
+- path: rag/claims.yaml
+  description: 'Atomic citable claims: statement, numbers, status, source file'
+  bytes: 48267
+  sha256: be46c7bbdd7bf16ce0eab666a8d5594302a3c27d70831b8cb4f22670a5e41536
+- path: rag/index.json
+  description: Index of every file of the run with descriptions and columns
+  bytes: 95235
+  sha256: db9c6bb084b3939353fed695d1bd07d6d409bff7c2fc2a16087b2b7cecbf8989
+- path: rag/index.yaml
+  description: Same index in YAML
+  bytes: 72273
+  sha256: cae0a15cca862509ce9d80e75e63aa3848fc6da132ffe860a55d8dfbdc9a7bba
+- path: rag/pipeline.json
+  description: Stage graph with status
+  bytes: 16723
+  sha256: a1157bac4e7fe5cbdf9f54d61d0b3cd0b248b9f4aeed5bc23a2b713e69642c55
+- path: rag/glossary.yaml
+  description: Terms used in the files
+  bytes: 3160
+  sha256: 7731ffd3bd0c665fd15793dad2b849260cb3382d85b3475b687d73ba780d64fe
+- path: rag/REPORT.md
+  description: Human-readable synthesis
+  bytes: 33269
+  sha256: 857ab98499acfe6f97867e6c24d6321f46777172f0eeb19431b252343774f05e
+error: null

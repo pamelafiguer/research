@@ -1,0 +1,312 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Jerremi Aron Chancan Labajos
+# papers/c17-2026/experiments/pipeline.yaml
+#
+# The stage graph of the c17-2026 pipeline: which research sub-question each
+# stage answers, which stages it depends on, which files it reads and which it
+# writes. It is the single source of truth for those declarations:
+#
+#   * every NN_name.py stage loads its own entry (`_stage.load_stage`), checks
+#     that its dependencies finished and that its inputs exist BEFORE doing any
+#     work, and fails with the name of the stage to run first otherwise;
+#   * stage 17 copies this graph into outputs/rag/ so an AI (or a person) can
+#     navigate results from question → stage → file;
+#   * tests/test_pipeline_structure.py checks that it matches the stage files.
+#
+# Paths are relative to outputs/ (on Colab, MyDrive/<drive_folder>/outputs/).
+# `depends_on` must only name earlier stages: run_all.py executes them in
+# filename order, so a dependency on a later stage can never be satisfied.
+
+research_question: >-
+  How much forecast skill over local climatology do gradient-boosting
+  ensembles, an LSTM and a Temporal Fusion Transformer provide for hourly air
+  temperature at Huayao (Central Andes) at lead times of 1-720 h under a
+  leakage-free operational protocol, and how do this skill and the calibration
+  of their prediction intervals vary with lead time?
+research_question_es: >-
+  ¿Cuánta habilidad predictiva aportan, por encima de la climatología local,
+  los ensamblados de gradient boosting, una red LSTM y un Temporal Fusion
+  Transformer al pronosticar la temperatura horaria del aire en Huayao (Andes
+  Centrales) entre 1 y 720 h de anticipación bajo un protocolo operativo sin
+  fuga de información, y cómo varían esa habilidad y la calibración de sus
+  intervalos según el horizonte?
+research_question_plain_es: >-
+  ¿Qué tan bien pueden distintos modelos de inteligencia artificial predecir la
+  temperatura de cada hora de los próximos 30 días en Huayao, usando solo
+  información disponible al hacer el pronóstico? ¿Lo hacen mejor que la
+  temperatura habitual de la zona, y qué tan confiables son sus estimaciones y
+  rangos conforme intentan predecir más lejos?
+
+sub_questions:
+  RQ0:
+    title: Operational validity
+    question: >-
+      Do the forecasts use only information available at the forecast origin
+      (observations up to t0 - 1 h, calendar and the training climatology)?
+    evidence: anti-leakage tests (stages 04 and 10), training-only artifacts (stage 03)
+  RQ1:
+    title: Thermal-anomaly decomposition
+    question: >-
+      Does predicting the anomaly with respect to the training month-hour
+      climatology, instead of absolute temperature, change the error of the
+      same model under C0, globally and by lead-time band?
+    evidence: factor C of the 2x2x2 ablation (stages 06, 15); SHAP of the target-related inputs (stage 13)
+  RQ2:
+    title: Causal thermodynamic predictors
+    question: >-
+      Does the observed history of dew-point depression (factor B), and of the
+      wind vector (factor A), add predictive capacity under C0?
+    evidence: factors B and A of the 2x2x2 ablation (stages 06, 15); SHAP share of T_dep and wind (stage 13)
+  RQ3:
+    title: Performance hierarchy by lead-time regime
+    question: >-
+      How do gradient boosting (LightGBM, XGBoost, CatBoost), Random Forest,
+      LSTM and TFT rank against climatology and against each other in each
+      lead-time band (1-24, 25-72, 73-168, 169-336, 337-720 h), and which
+      differences are statistically supported with the forecast origin as the
+      unit of replication?
+    evidence: metrics by band and skill vs climatology (stage 11), dense-origin, seasonal and seed robustness (stage 14), paired tests (stage 15)
+  RQ4:
+    title: Calibration hierarchy
+    question: >-
+      Which models provide calibrated 80 % (P10-P90) intervals in 2025: the
+      native TFT quantiles, or every point model after recalibration on the
+      2024 validation residuals, and how does coverage change with lead time?
+    evidence: native TFT quantiles (stage 09), residual-quantile recalibration (stage 12), dense-origin coverage (stage 14), intervals (stage 15)
+  RQ5:
+    title: Availability of exogenous predictors
+    question: >-
+      How much does accuracy depend on which exogenous information is
+      available: no rainfall predictors (P0), zero-filled (P1) or
+      climatology-filled rainfall (P2), and observed future humidity, wind and
+      T_dep at the valid time (C1, non-operational upper bound)?
+    evidence: precipitation policies and C1 diagnostic (stages 07, 15)
+  RQ6:
+    title: What drives the forecasts (explainability)
+    question: >-
+      Which inputs (temperature history, humidity, pressure, wind, T_dep,
+      rainfall, calendar, climatology, lead time) and which past time lags
+      carry the forecasts of each model, and does that change with lead time?
+    evidence: TreeSHAP for the tree families and expected-gradient (SHAP) attributions for LSTM and TFT (stage 13)
+
+stages:
+  01_data_qc:
+    title: Ingestion, quality control and derived variables
+    rq: [RQ0]
+    gpu: false
+    depends_on: []
+    inputs: []                       # data/raw/<csv>, checked by SHA-256
+    outputs:
+      - steps/01_data_qc/serie_procesada.parquet
+      - steps/01_data_qc/qc_resumen.json
+      - steps/01_data_qc/qc_huecos_TT.csv
+      - steps/01_data_qc/summary.json
+  02_forecast_windows:
+    title: Forecast-origin manifests of the evaluation calendars
+    rq: [RQ0]
+    gpu: false
+    depends_on: [01_data_qc]
+    inputs: [steps/01_data_qc/serie_procesada.parquet]
+    outputs:
+      - steps/02_forecast_windows/manifiesto_ventanas_prueba_corregido.csv
+      - steps/02_forecast_windows/manifiesto_cobertura.json
+      - steps/02_forecast_windows/summary.json
+  03_training_artifacts:
+    title: Training-only climatology (anomaly baseline) and MASE scale
+    rq: [RQ0, RQ1]
+    gpu: false
+    depends_on: [01_data_qc]
+    inputs: [steps/01_data_qc/serie_procesada.parquet]
+    outputs:
+      - steps/03_training_artifacts/artefactos_entrenamiento.json
+      - steps/03_training_artifacts/climatologia_mes_hora.csv
+      - steps/03_training_artifacts/summary.json
+  04_operational_audit:
+    title: Causal context, reference forecasts and anti-leakage test with negative controls
+    rq: [RQ0, RQ3]
+    gpu: false
+    depends_on: [02_forecast_windows, 03_training_artifacts]
+    inputs:
+      - steps/02_forecast_windows/manifiesto_cobertura.json
+      - steps/03_training_artifacts/artefactos_entrenamiento.json
+    outputs:
+      - steps/04_operational_audit/predicciones_referencias.parquet
+      - steps/04_operational_audit/test_antifuga_referencias.csv
+      - steps/04_operational_audit/summary.json
+  05_trees_benchmark:
+    title: Direct multi-horizon tree ensembles (LightGBM, XGBoost, CatBoost, Random Forest), main configuration
+    rq: [RQ3]
+    gpu: false
+    depends_on: [04_operational_audit]
+    inputs: [steps/03_training_artifacts/artefactos_entrenamiento.json]
+    outputs:
+      - steps/05_trees_benchmark/predicciones_arboles.parquet
+      - steps/05_trees_benchmark/resumen_matriz_entrenamiento.json
+      - steps/05_trees_benchmark/modelos_entrenados.csv
+      - steps/05_trees_benchmark/importancia_LightGBM_principal.csv
+      - steps/05_trees_benchmark/summary.json
+  06_ablation_anomaly_tdep:
+    title: 2x2x2 factorial ablation (wind, T_dep, anomaly target) with LightGBM
+    rq: [RQ1, RQ2]
+    gpu: false
+    depends_on: [05_trees_benchmark]
+    inputs: [steps/05_trees_benchmark/resumen_matriz_entrenamiento.json]
+    outputs:
+      - steps/06_ablation_anomaly_tdep/predicciones_ablacion.parquet
+      - steps/06_ablation_anomaly_tdep/ablacion_efectos_factoriales.csv
+      - steps/06_ablation_anomaly_tdep/summary.json
+  07_exogenous_availability:
+    title: Exogenous-predictor availability (precipitation policies P0/P1/P2, C1 oracle)
+    rq: [RQ5]
+    gpu: false
+    depends_on: [06_ablation_anomaly_tdep]
+    inputs: [steps/05_trees_benchmark/resumen_matriz_entrenamiento.json]
+    outputs:
+      - steps/07_exogenous_availability/predicciones_exogenas.parquet
+      - steps/07_exogenous_availability/precipitacion_P0_P1_P2.csv
+      - steps/07_exogenous_availability/summary.json
+  08_lstm:
+    title: LSTM (direct 720-h output), epoch selected on validation 2024
+    rq: [RQ3]
+    gpu: optional
+    depends_on: [05_trees_benchmark]
+    inputs: [steps/05_trees_benchmark/resumen_matriz_entrenamiento.json]
+    outputs:
+      - steps/08_lstm/predicciones_lstm.parquet
+      - steps/08_lstm/escalado_entrenamiento.json
+      - steps/08_lstm/redes_entrenadas.csv
+      - steps/08_lstm/summary.json
+  09_tft:
+    title: Temporal Fusion Transformer (P10/P50/P90) and its learning-rate sensitivity run
+    rq: [RQ3, RQ4]
+    gpu: optional
+    depends_on: [08_lstm]
+    inputs: [steps/08_lstm/escalado_entrenamiento.json]
+    outputs:
+      - steps/09_tft/predicciones_tft.parquet
+      - steps/09_tft/tft_pesos_seleccion_variables.csv
+      - steps/09_tft/metricas_probabilisticas_TFT.csv
+      - steps/09_tft/redes_entrenadas.csv
+      - steps/09_tft/summary.json
+  10_leakage_audit_models:
+    title: Anti-leakage test of every learned model (full raw-to-forecast chain)
+    rq: [RQ0]
+    gpu: optional
+    depends_on: [05_trees_benchmark, 07_exogenous_availability, 08_lstm, 09_tft]
+    inputs:
+      - steps/05_trees_benchmark/modelos_entrenados.csv
+      - steps/08_lstm/redes_entrenadas.csv
+      - steps/09_tft/redes_entrenadas.csv
+    outputs:
+      - steps/10_leakage_audit_models/test_antifuga_modelos.csv
+      - steps/10_leakage_audit_models/summary.json
+  11_evaluation:
+    title: Combined forecasts, point metrics by lead-time band, skill vs climatology, hierarchy
+    rq: [RQ1, RQ2, RQ3, RQ4, RQ5]
+    gpu: false
+    depends_on: [04_operational_audit, 05_trees_benchmark, 06_ablation_anomaly_tdep,
+                 07_exogenous_availability, 08_lstm, 09_tft]
+    inputs:
+      - steps/04_operational_audit/predicciones_referencias.parquet
+      - steps/05_trees_benchmark/predicciones_arboles.parquet
+      - steps/06_ablation_anomaly_tdep/predicciones_ablacion.parquet
+      - steps/07_exogenous_availability/predicciones_exogenas.parquet
+      - steps/08_lstm/predicciones_lstm.parquet
+      - steps/09_tft/predicciones_tft.parquet
+    outputs:
+      - steps/11_evaluation/predicciones_combinadas.parquet
+      - steps/11_evaluation/metricas_puntuales_todas.csv
+      - steps/11_evaluation/jerarquia_por_tramo.csv
+      - steps/11_evaluation/summary.json
+  12_calibration:
+    title: Residual-quantile recalibration of point forecasts (fit 2024, score 2025)
+    rq: [RQ4]
+    gpu: false
+    depends_on: [11_evaluation]
+    inputs: [steps/11_evaluation/predicciones_combinadas.parquet]
+    outputs:
+      - steps/12_calibration/calibracion_metricas.csv
+      - steps/12_calibration/jerarquia_calibracion.csv
+      - steps/12_calibration/cuantiles_residuales_validacion.csv
+      - steps/12_calibration/summary.json
+  13_explainability:
+    title: SHAP explanations - TreeSHAP for trees, expected gradients for LSTM and TFT
+    rq: [RQ1, RQ2, RQ6]
+    gpu: optional
+    depends_on: [05_trees_benchmark, 08_lstm, 09_tft]
+    inputs:
+      - steps/05_trees_benchmark/resumen_matriz_entrenamiento.json
+      - steps/08_lstm/redes_entrenadas.csv
+      - steps/09_tft/redes_entrenadas.csv
+    outputs:
+      - steps/13_explainability/shap_grupos_arboles.csv
+      - steps/13_explainability/shap_importancia_arboles.csv
+      - steps/13_explainability/shap_rezagos_arboles.csv
+      - steps/13_explainability/shap_valores_LightGBM.parquet
+      - steps/13_explainability/atribucion_redes_grupos.csv
+      - steps/13_explainability/atribucion_redes_rezagos.csv
+      - steps/13_explainability/summary.json
+  14_robustness:
+    title: Robustness - daily origins in 2025, wet/dry season, random seeds
+    rq: [RQ3, RQ4]
+    gpu: optional
+    depends_on: [05_trees_benchmark, 08_lstm, 09_tft, 11_evaluation, 12_calibration]
+    inputs:
+      - steps/11_evaluation/predicciones_combinadas.parquet
+      - steps/12_calibration/cuantiles_residuales_validacion.csv
+      - steps/05_trees_benchmark/resumen_matriz_entrenamiento.json
+      - steps/08_lstm/redes_entrenadas.csv
+      - steps/09_tft/redes_entrenadas.csv
+    outputs:
+      - steps/14_robustness/predicciones_origenes_diarios.parquet
+      - steps/14_robustness/habilidad_origenes_diarios.csv
+      - steps/14_robustness/diferencias_origenes_diarios.csv
+      - steps/14_robustness/habilidad_por_estacion.csv
+      - steps/14_robustness/cobertura_origenes_diarios.csv
+      - steps/14_robustness/semillas_metricas.csv
+      - steps/14_robustness/sensibilidad_bloque.csv
+      - steps/14_robustness/summary.json
+  15_statistical_inference:
+    title: Paired inference with the origin as unit (DM-HLN, Wilcoxon, bootstrap, HAC, Holm)
+    rq: [RQ1, RQ2, RQ3, RQ4, RQ5]
+    gpu: false
+    depends_on: [03_training_artifacts, 11_evaluation]
+    inputs:
+      - steps/11_evaluation/predicciones_combinadas.parquet
+      - steps/11_evaluation/metricas_puntuales_todas.csv
+    outputs:
+      - steps/15_statistical_inference/tables/T1_point_metrics_CI.csv
+      - steps/15_statistical_inference/tables/T3_main_comparison.csv
+      - steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+      - steps/15_statistical_inference/tables/T00_index.csv
+      - steps/15_statistical_inference/summary.json
+  16_figures:
+    title: Publication figures (Fig01-Fig28, PNG + PDF + plotted data)
+    rq: [RQ0, RQ1, RQ2, RQ3, RQ4, RQ5, RQ6]
+    gpu: false
+    depends_on: [10_leakage_audit_models, 12_calibration, 13_explainability, 14_robustness,
+                 15_statistical_inference]
+    inputs:
+      - steps/15_statistical_inference/tables/T00_index.csv
+      - steps/12_calibration/calibracion_metricas.csv
+      - steps/13_explainability/shap_grupos_arboles.csv
+      - steps/14_robustness/habilidad_origenes_diarios.csv
+    outputs:
+      - steps/16_figures/figures/Fig15_LightGBM_vs_TFT.png
+      - steps/16_figures/figures/Fig22_calibration_hierarchy.png
+      - steps/16_figures/figures/Fig23_shap_trees.png
+      - steps/16_figures/figures/Fig28_seed_variability.png
+      - steps/16_figures/summary.json
+  17_rq_synthesis:
+    title: Answers to the research sub-questions, claims, manuscript tables and RAG index
+    rq: [RQ0, RQ1, RQ2, RQ3, RQ4, RQ5, RQ6]
+    gpu: false
+    depends_on: [16_figures]
+    inputs:
+      - steps/15_statistical_inference/tables/T00_index.csv
+      - steps/12_calibration/jerarquia_calibracion.csv
+    outputs:
+      - rag/rq_answers.yaml
+      - rag/claims.yaml
+      - rag/index.json
+      - steps/17_rq_synthesis/summary.json

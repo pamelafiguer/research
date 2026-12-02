@@ -1,0 +1,57 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Jerremi Aron Chancan Labajos
+# papers/c17-2026/experiments/timings.yaml
+#
+# A-priori time estimates for this pipeline, in seconds, per stage. The runtime
+# writes outputs/timings.json (measured) and outputs/timings.md (the human view)
+# from these plus the run history; see `_colab_runtime.Timings`. Each stage also
+# prints its estimate before it starts so the progress bar has a denominator.
+#
+# These numbers are a YARDSTICK, not a measurement, and are never overwritten
+# from measurements. Update them by hand, with a note below, when a real run
+# contradicts them.
+#
+# by: agent 2026-11-14. UNMEASURED on Colab: derived from the legacy per-phase
+#   timings (outputs/fase*_v01/tiempos_ejecucion.csv of the reproducibility run,
+#   2-core CPU): phase-1 anti-leakage 36 s; tree matrix 18 s, 13 tree fits
+#   15-25 min CPU, tree anti-leakage 50 s; LSTM 433 s, TFT 1436 s and TFT_sens
+#   211 s of CPU training, network anti-leakage 34 s; statistics 1-2 min.
+#   Split across the 15 stages of the new pipeline. Smoke mode is far faster
+#   from 05 on (one origin per week, 2 epochs, B = 200).
+# Fields per stage: min_s / typical_s / max_s, plus optional `unit` (what one
+#   unit of work is) and `unit_typical_s`.
+
+session:
+  mount: {min_s: 5, typical_s: 15, max_s: 120}
+  deps: {min_s: 60, typical_s: 180, max_s: 600}
+  data: {min_s: 5, typical_s: 20, max_s: 120}
+
+stages:
+  01_data_qc: {min_s: 2, typical_s: 5, max_s: 60}
+  02_forecast_windows: {min_s: 1, typical_s: 3, max_s: 60}
+  03_training_artifacts: {min_s: 3, typical_s: 8, max_s: 120}
+  04_operational_audit: {min_s: 20, typical_s: 45, max_s: 300,
+                         unit: origin_x_model, unit_typical_s: 0.3}
+  05_trees_benchmark: {min_s: 120, typical_s: 480, max_s: 1500,
+                       unit: configuration, unit_typical_s: 100}
+  06_ablation_anomaly_tdep: {min_s: 120, typical_s: 500, max_s: 1500,
+                             unit: configuration, unit_typical_s: 60}
+  07_exogenous_availability: {min_s: 60, typical_s: 240, max_s: 900,
+                              unit: configuration, unit_typical_s: 60}
+  08_lstm: {min_s: 120, typical_s: 480, max_s: 1500,
+            unit: epoch, unit_typical_s: 12}
+  09_tft: {min_s: 300, typical_s: 1700, max_s: 3600,
+           unit: epoch, unit_typical_s: 55}
+  10_leakage_audit_models: {min_s: 40, typical_s: 100, max_s: 600,
+                            unit: origin_x_model, unit_typical_s: 0.4}
+  11_evaluation: {min_s: 3, typical_s: 15, max_s: 120}
+  12_calibration: {min_s: 5, typical_s: 30, max_s: 300}
+  13_explainability: {min_s: 60, typical_s: 300, max_s: 1200,
+                      unit: window, unit_typical_s: 5}
+  14_robustness: {min_s: 600, typical_s: 2700, max_s: 7200,
+                  unit: seed_run, unit_typical_s: 400}
+  15_statistical_inference: {min_s: 30, typical_s: 90, max_s: 600,
+                             unit: bootstrap_job, unit_typical_s: 1.5}
+  16_figures: {min_s: 10, typical_s: 40, max_s: 300,
+               unit: figure, unit_typical_s: 2}
+  17_rq_synthesis: {min_s: 1, typical_s: 3, max_s: 60}

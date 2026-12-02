@@ -1,0 +1,443 @@
+stage: 14_robustness
+title: Robustness - daily origins in 2025, wet/dry season, random seeds
+rq:
+- RQ3
+- RQ4
+status: ok
+mode: full
+results_version: 1
+started: '2026-11-21T03:26:45+00:00'
+finished: '2026-11-21T03:48:46+00:00'
+elapsed_s: 1321.6
+depends_on:
+- stage: 05_trees_benchmark
+  status: ok
+  mode: full
+  finished: '2026-11-21T02:59:09+00:00'
+  results_version: 1
+- stage: 08_lstm
+  status: ok
+  mode: full
+  finished: '2026-11-21T03:13:03+00:00'
+  results_version: 1
+- stage: 09_tft
+  status: ok
+  mode: full
+  finished: '2026-11-21T03:16:07+00:00'
+  results_version: 1
+- stage: 11_evaluation
+  status: ok
+  mode: full
+  finished: '2026-11-21T03:18:33+00:00'
+  results_version: 1
+- stage: 12_calibration
+  status: ok
+  mode: full
+  finished: '2026-11-21T03:18:37+00:00'
+  results_version: 1
+inputs:
+- path: steps/11_evaluation/predicciones_combinadas.parquet
+  bytes: 6353197
+  sha256: 945982e4c0b2c8042f799125ceb0aa8b9822eb94e0e2e2aa8ffececd63645f92
+- path: steps/12_calibration/cuantiles_residuales_validacion.csv
+  bytes: 4009
+  sha256: 25f62496330de30d4397c3f51b4a2321bbb7b6817018d9f253ae593f9a81489f
+- path: steps/05_trees_benchmark/resumen_matriz_entrenamiento.json
+  bytes: 382
+  sha256: fe6aef1559bf0e8f0d9c003dcc0dd850a17319f3ab86cd9a84c9d533ec98de30
+- path: steps/08_lstm/redes_entrenadas.csv
+  bytes: 269
+  sha256: aad55945755f8d1c08f2e746e3b900d0565cbedfb7f23455a13bd345806108c9
+- path: steps/09_tft/redes_entrenadas.csv
+  bytes: 423
+  sha256: 07c588a8aa11a8763a1ba8ffb4ac7db41ad2649babed9034f355ced76cc6b737
+declared_outputs:
+- steps/14_robustness/predicciones_origenes_diarios.parquet
+- steps/14_robustness/habilidad_origenes_diarios.csv
+- steps/14_robustness/diferencias_origenes_diarios.csv
+- steps/14_robustness/habilidad_por_estacion.csv
+- steps/14_robustness/cobertura_origenes_diarios.csv
+- steps/14_robustness/semillas_metricas.csv
+- steps/14_robustness/sensibilidad_bloque.csv
+- steps/14_robustness/summary.json
+steps:
+- step: forecasts from dense origins (every 24 h in 2025)
+  seconds: 36.812
+  status: ok
+- step: skill and differences, moving-block bootstrap of 30 origins (B = 2000)
+  seconds: 2.292
+  status: ok
+- step: block-length sensitivity (30, 15, 60 origins)
+  seconds: 0.898
+  status: ok
+- step: season split (wet / dry / transition)
+  seconds: 1.62
+  status: ok
+- step: coverage on the dense origins
+  seconds: 3.98
+  status: ok
+- step: random-seed variability
+  seconds: 1273.944
+  status: ok
+- step: write
+  seconds: 1.442
+  status: ok
+checks:
+  passed: 4
+  failed: 0
+  skipped: 0
+  items:
+  - codigo: ROB-T01
+    test: Dense origins all in 2025 with the full 720-h grid for every model
+    estado: PASA
+    detalle: 336 origins 2025-01-01 → 2025-12-02 · block = 30 origins
+  - codigo: ROB-T02
+    test: On the test origins that coincide with dense origins, forecasts equal 11_evaluation (same models,
+      same inputs)
+    estado: PASA
+    detalle: 12 common origins
+  - codigo: ROB-T03
+    test: 'LightGBM and XGBoost (no row or feature subsampling): seeds 42 and 43 give bitwise-identical
+      predictions when fitted on a training subset of 200000 rows'
+    estado: PASA
+    detalle: LightGBM identical; XGBoost identical
+  - codigo: ROB-T04
+    test: Every seed model predicts the full 12 x 720 test grid
+    estado: PASA
+    detalle: 8 seed runs
+key_results:
+- key: dense_skill.LightGBM.global
+  value: 0.01584725395367903
+  unit: fraction
+  description: skill vs climatology, 336 daily origins 2025, band global
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  rq: RQ3
+  ci95:
+  - 0.0006079116600636703
+  - 0.03566433112916979
+  p_boot: 0.03798100949525238
+- key: dense_skill.LSTM.global
+  value: 0.009647707074298406
+  unit: fraction
+  description: skill vs climatology, 336 daily origins 2025, band global
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  rq: RQ3
+  ci95:
+  - -0.00019994721112299158
+  - 0.020343314243255924
+  p_boot: 0.0559720139930035
+- key: dense_skill.TFT.global
+  value: -0.027507940852313784
+  unit: fraction
+  description: skill vs climatology, 336 daily origins 2025, band global
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  rq: RQ3
+  ci95:
+  - -0.051788782059673785
+  - -0.0133255559793262
+  p_boot: 0.001999000499750125
+- key: dense_skill.LightGBM.001-024
+  value: 0.09643073720548434
+  unit: fraction
+  description: skill vs climatology, 336 daily origins 2025, band 001-024
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  rq: RQ3
+  ci95:
+  - 0.06258938781713885
+  - 0.14699301042360566
+  p_boot: 0.0009995002498750624
+- key: dense_skill.LSTM.001-024
+  value: 0.19615968600440126
+  unit: fraction
+  description: skill vs climatology, 336 daily origins 2025, band 001-024
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  rq: RQ3
+  ci95:
+  - 0.13142776778831639
+  - 0.2811285841729427
+  p_boot: 0.0009995002498750624
+- key: dense_skill.TFT.001-024
+  value: -0.040403563172068946
+  unit: fraction
+  description: skill vs climatology, 336 daily origins 2025, band 001-024
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  rq: RQ3
+  ci95:
+  - -0.06988000313952042
+  - -0.020637604704322368
+  p_boot: 0.0009995002498750624
+- key: dense_skill.LightGBM.337-720
+  value: 0.014145671281804217
+  unit: fraction
+  description: skill vs climatology, 336 daily origins 2025, band 337-720
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  rq: RQ3
+  ci95:
+  - -0.0027502301320902977
+  - 0.03471340798424903
+  p_boot: 0.1089455272363818
+- key: dense_skill.LSTM.337-720
+  value: 0.0012196480909218987
+  unit: fraction
+  description: skill vs climatology, 336 daily origins 2025, band 337-720
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  rq: RQ3
+  ci95:
+  - -0.012576175416922174
+  - 0.013751199498178246
+  p_boot: 0.9315342328835582
+- key: dense_skill.TFT.337-720
+  value: -0.02172701359462592
+  unit: fraction
+  description: skill vs climatology, 336 daily origins 2025, band 337-720
+  source: steps/14_robustness/habilidad_origenes_diarios.csv
+  rq: RQ3
+  ci95:
+  - -0.04947757098976893
+  - -0.005242450907440186
+  p_boot: 0.017991004497751123
+- key: dense.dMAE_LightGBM_minus_TFT
+  value: -0.07075992979163037
+  unit: °C
+  description: LightGBM - TFT global MAE on 336 daily origins (block bootstrap)
+  source: steps/14_robustness/diferencias_origenes_diarios.csv
+  rq: RQ3
+  ci95:
+  - -0.12500769877976858
+  - -0.036921231700354426
+  p_boot: 0.0009995002498750624
+  p_Holm: 0.0079960019990005
+- key: block_sensitivity.same_conclusions
+  value: false
+  unit: ''
+  description: Holm-significance of every LightGBM comparison is the same for blocks of [15, 30, 60] origins
+  source: steps/14_robustness/sensibilidad_bloque.csv
+  rq: RQ3
+  lightgbm_minus_tft_p_holm:
+    '30': 0.0079960019990005
+    '15': 0.0079960019990005
+    '60': 0.0079960019990005
+- key: dense_picp.TFT (native quantiles)
+  value: 0.47268446101108264
+  unit: fraction
+  description: P10-P90 coverage on 336 daily origins (nominal 0.80)
+  source: steps/14_robustness/cobertura_origenes_diarios.csv
+  rq: RQ4
+  ci95:
+  - 0.43980282747563043
+  - 0.5372816996584506
+- key: dense_picp.TFT (lr 1e-3) (native quantiles)
+  value: 0.7814299264485639
+  unit: fraction
+  description: P10-P90 coverage on 336 daily origins (nominal 0.80)
+  source: steps/14_robustness/cobertura_origenes_diarios.csv
+  rq: RQ4
+  ci95:
+  - 0.7540481901929948
+  - 0.8078344283624858
+- key: dense_picp.LightGBM + residual quantiles
+  value: 0.7861267347821745
+  unit: fraction
+  description: P10-P90 coverage on 336 daily origins (nominal 0.80)
+  source: steps/14_robustness/cobertura_origenes_diarios.csv
+  rq: RQ4
+  ci95:
+  - 0.744922968555696
+  - 0.8273734188360162
+- key: dense_picp.LSTM + residual quantiles
+  value: 0.7867590774453357
+  unit: fraction
+  description: P10-P90 coverage on 336 daily origins (nominal 0.80)
+  source: steps/14_robustness/cobertura_origenes_diarios.csv
+  rq: RQ4
+  ci95:
+  - 0.7487011727945018
+  - 0.8251485230164882
+- key: seed_range.CatBoost
+  value: 0.004095191820653321
+  unit: °C
+  description: range of global test MAE of CatBoost over 3 seeds
+  source: steps/14_robustness/semillas_resumen.csv
+  rq: RQ3
+  mae_min: 1.6262253910375621
+  mae_max: 1.6303205828582155
+  lightgbm_better_for_every_seed: true
+- key: seed_range.Random Forest
+  value: 0.004859912231057528
+  unit: °C
+  description: range of global test MAE of Random Forest over 3 seeds
+  source: steps/14_robustness/semillas_resumen.csv
+  rq: RQ3
+  mae_min: 1.6442092723830974
+  mae_max: 1.649069184614155
+  lightgbm_better_for_every_seed: true
+- key: seed_range.LSTM
+  value: 0.008888506605864377
+  unit: °C
+  description: range of global test MAE of LSTM over 3 seeds
+  source: steps/14_robustness/semillas_resumen.csv
+  rq: RQ3
+  mae_min: 1.650445296375105
+  mae_max: 1.6593338029809694
+  lightgbm_better_for_every_seed: true
+- key: seed_range.TFT
+  value: 0.027967338295715516
+  unit: °C
+  description: range of global test MAE of TFT over 3 seeds
+  source: steps/14_robustness/semillas_resumen.csv
+  rq: RQ3
+  mae_min: 1.6668837469155553
+  mae_max: 1.6948510852112708
+  lightgbm_better_for_every_seed: true
+notes:
+- 'Holm significance changes with the block length for: 025-072 LightGBM vs LSTM; 025-072 LightGBM vs
+  Climatology; 025-072 LightGBM vs Random Forest; 073-168 LightGBM vs TFT (lr 1e-3); 169-336 LightGBM
+  vs LSTM; 169-336 LightGBM vs TFT (lr 1e-3); 337-720 LightGBM vs TFT; global LightGBM vs TFT (lr 1e-3)'
+artifacts:
+- path: steps/14_robustness/predicciones_origenes_diarios.parquet
+  description: Forecasts of every operational model from every dense 2025 origin (y, yhat, q10/q50/q90
+    TFT)
+  bytes: 29350151
+  sha256: e9705df2008baf353dee3610b01ab2e38362ccaa0a40ab519b3af12298cfd6be
+  rows: 2177280
+  columns:
+  - modelo
+  - origen_t0
+  - h
+  - tramo
+  - fecha_valida
+  - y
+  - yhat
+  - q10
+  - q50
+  - q90
+- path: steps/14_robustness/habilidad_origenes_diarios.csv
+  description: MAE and skill vs climatology with 95 % moving-block-bootstrap CI and Holm p, per model
+    and band
+  bytes: 9870
+  sha256: a6a4098d364dcfe606682b148aaa590d4080d1249cee9b7c5f12697ee40a8231
+  rows: 48
+  columns:
+  - subconjunto
+  - tramo
+  - modelo
+  - modelo_nombre
+  - n_origenes
+  - MAE
+  - MAE_IC_inf
+  - MAE_IC_sup
+  - habilidad
+  - habilidad_IC_inf
+  - habilidad_IC_sup
+  - bloque_origenes
+  - p_boot_habilidad
+  - p_Holm_habilidad
+- path: steps/14_robustness/diferencias_origenes_diarios.csv
+  description: 'LightGBM minus each model: ΔMAE, 95 % CI, two-sided bootstrap p and Holm (within band)'
+  bytes: 8545
+  sha256: 3d8373bafe9efade6e325a297f2e1b8022a33b38af56cc9fdc98e87c50dd69b6
+  rows: 48
+  columns:
+  - tramo
+  - A
+  - B
+  - A_nombre
+  - B_nombre
+  - dMAE
+  - IC_inf
+  - IC_sup
+  - bloque_origenes
+  - p_boot
+  - p_Holm
+- path: steps/14_robustness/habilidad_por_estacion.csv
+  description: Skill vs climatology by season (origin month) and band; block bootstrap inside each contiguous
+    run of the season
+  bytes: 29437
+  sha256: d79d029a85ecc91fb2e7467fafd2764667cd6e05e7d910f88fcdb8b1fe8363c2
+  rows: 144
+  columns:
+  - subconjunto
+  - tramo
+  - modelo
+  - modelo_nombre
+  - n_origenes
+  - MAE
+  - MAE_IC_inf
+  - MAE_IC_sup
+  - habilidad
+  - habilidad_IC_inf
+  - habilidad_IC_sup
+  - bloque_origenes
+  - p_boot_habilidad
+  - p_Holm_habilidad
+- path: steps/14_robustness/sensibilidad_bloque.csv
+  description: LightGBM minus each model (and each model's skill) for every block length of the sensitivity
+    analysis
+  bytes: 35980
+  sha256: df279064bbe4d120dc4f393189d9d028be735706bd093a63b2cbaa163032eba1
+  rows: 144
+  columns:
+  - tramo
+  - A
+  - B
+  - A_nombre
+  - B_nombre
+  - dMAE
+  - IC_inf
+  - IC_sup
+  - bloque_origenes
+  - p_boot
+  - p_Holm
+  - subconjunto
+  - habilidad
+  - habilidad_IC_inf
+  - habilidad_IC_sup
+  - p_Holm_habilidad
+- path: steps/14_robustness/cobertura_origenes_diarios.csv
+  description: P10-P90 coverage, quantile loss and width on the dense origins (TFT native; point models
+    with the 2024 residual quantiles of stage 12)
+  bytes: 12931
+  sha256: 35770e73a8ac6dd3af8b60cce6b4ad73401a2b30c435ec5701eabec8c6754833
+  rows: 66
+  columns:
+  - tramo
+  - modelo
+  - modelo_nombre
+  - n_origenes
+  - PICP
+  - PICP_IC_inf
+  - PICP_IC_sup
+  - QL_media
+  - QL_IC_inf
+  - QL_IC_sup
+  - MPIW
+- path: steps/14_robustness/semillas_metricas.csv
+  description: Test MAE per model, seed and band (seed 42 = main run)
+  bytes: 5793
+  sha256: a84771717ec73fe4dbd3b305f149822502e7dfb8fa641352f18bf58249da9577
+  rows: 102
+  columns:
+  - modelo
+  - semilla
+  - tramo
+  - MAE
+  - modelo_nombre
+- path: steps/14_robustness/semillas_resumen.csv
+  description: Spread of test MAE across seeds and LightGBM comparison
+  bytes: 4020
+  sha256: d948a1ae8365a34d2ca907648a0b680dfa3372a911b79a6582fab28d00798eee
+  rows: 24
+  columns:
+  - modelo
+  - modelo_nombre
+  - tramo
+  - n_semillas
+  - MAE_min
+  - MAE_max
+  - MAE_media
+  - MAE_sd
+  - rango
+  - MAE_LightGBM
+  - LightGBM_mejor_en_todas
+  - LightGBM_mejor_en_ninguna
+error: null

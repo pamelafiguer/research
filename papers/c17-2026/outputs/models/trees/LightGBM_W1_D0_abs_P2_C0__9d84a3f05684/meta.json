@@ -1,0 +1,20 @@
+{
+  "modelo": "LightGBM|W1|D0|abs|P2|C0",
+  "familia": "LightGBM",
+  "clave_cache": "9d84a3f05684c694dabbb2fb07448edaaec747f708c7b58d3aa2ef73fe080bbb",
+  "n_columnas": 66,
+  "n_filas": 1518262,
+  "params": {
+    "n_estimators": 250,
+    "learning_rate": 0.0441,
+    "max_depth": 4,
+    "num_leaves": 62,
+    "min_child_samples": 22,
+    "reg_alpha": 0.0106,
+    "reg_lambda": 0.6282
+  },
+  "segundos_entrenamiento": 79.62,
+  "roundtrip_identico": true,
+  "sha_pred_control": "654ca2444d24e5b0de9b31fd4f19e63be5b6d32adcdd2810125df409c100fc44",
+  "bytes_modelo": 427701
+}

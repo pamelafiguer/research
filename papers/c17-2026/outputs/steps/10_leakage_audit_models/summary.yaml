@@ -1,0 +1,139 @@
+stage: 10_leakage_audit_models
+title: Anti-leakage test of every learned model (full raw-to-forecast chain)
+rq:
+- RQ0
+status: ok
+mode: full
+results_version: 1
+started: '2026-11-21T03:16:09+00:00'
+finished: '2026-11-21T03:18:28+00:00'
+elapsed_s: 139.3
+depends_on:
+- stage: 05_trees_benchmark
+  status: ok
+  mode: full
+  finished: '2026-11-21T02:59:09+00:00'
+  results_version: 1
+- stage: 07_exogenous_availability
+  status: ok
+  mode: full
+  finished: '2026-11-21T03:12:20+00:00'
+  results_version: 1
+- stage: 08_lstm
+  status: ok
+  mode: full
+  finished: '2026-11-21T03:13:03+00:00'
+  results_version: 1
+- stage: 09_tft
+  status: ok
+  mode: full
+  finished: '2026-11-21T03:16:07+00:00'
+  results_version: 1
+inputs:
+- path: steps/05_trees_benchmark/modelos_entrenados.csv
+  bytes: 1115
+  sha256: 4138f82dcd5c15ced487004c69d550cd79d5aa3e0d2b100dd035d7f994bf58c4
+- path: steps/08_lstm/redes_entrenadas.csv
+  bytes: 269
+  sha256: aad55945755f8d1c08f2e746e3b900d0565cbedfb7f23455a13bd345806108c9
+- path: steps/09_tft/redes_entrenadas.csv
+  bytes: 423
+  sha256: 07c588a8aa11a8763a1ba8ffb4ac7db41ad2649babed9034f355ced76cc6b737
+declared_outputs:
+- steps/10_leakage_audit_models/test_antifuga_modelos.csv
+- steps/10_leakage_audit_models/summary.json
+steps:
+- step: tree models (operational C0)
+  seconds: 69.791
+  status: ok
+- step: 'positive control: C1 exogenous oracle'
+  seconds: 16.83
+  status: ok
+- step: networks (LSTM, TFT, TFT_sens_lr)
+  seconds: 51.838
+  status: ok
+checks:
+  passed: 8
+  failed: 0
+  skipped: 0
+  items:
+  - codigo: F2-T07
+    test: 'Anti-leakage LightGBM|W1|D1|anom|P2|C0: 720 forecasts bitwise identical under 5 corruptions
+      x 33 origins'
+    estado: PASA
+    detalle: 165/165
+  - codigo: F2-T08
+    test: 'Anti-leakage XGBoost|W1|D1|anom|P2|C0: 720 forecasts bitwise identical under 5 corruptions
+      x 33 origins'
+    estado: PASA
+    detalle: 165/165
+  - codigo: F2-T09
+    test: 'Anti-leakage CatBoost|W1|D1|anom|P2|C0: 720 forecasts bitwise identical under 5 corruptions
+      x 33 origins'
+    estado: PASA
+    detalle: 165/165
+  - codigo: F2-T10
+    test: 'Anti-leakage RandomForest|W1|D1|anom|P2|C0: 720 forecasts bitwise identical under 5 corruptions
+      x 33 origins'
+    estado: PASA
+    detalle: 165/165
+  - codigo: F2-T11
+    test: 'Control C1 (exogenous oracle): the test detects the leak'
+    estado: PASA
+    detalle: detected in 165/165 cases
+  - codigo: F3-T06
+    test: 'Anti-leakage LSTM: 720 forecasts bitwise identical under 5 corruptions x 33 origins'
+    estado: PASA
+    detalle: 165/165
+  - codigo: F3-T07
+    test: 'Anti-leakage TFT: 720 forecasts bitwise identical under 5 corruptions x 33 origins'
+    estado: PASA
+    detalle: 165/165
+  - codigo: F3-T08
+    test: 'Anti-leakage TFT_sens_lr: 720 forecasts bitwise identical under 5 corruptions x 33 origins'
+    estado: PASA
+    detalle: 165/165
+key_results:
+- key: antileak_model_identical_cases
+  value: 1155
+  unit: cases
+  description: operational model cases with bitwise-identical forecasts (of 1155)
+  source: steps/10_leakage_audit_models/test_antifuga_modelos.csv
+  total: 1155
+  models: 7
+- key: antileak_c1_detected_cases
+  value: 165
+  unit: cases
+  description: cases where the test flagged the C1 oracle (positive control)
+  source: steps/10_leakage_audit_models/test_antifuga_modelos.csv
+notes: []
+artifacts:
+- path: steps/10_leakage_audit_models/test_antifuga_modelos.csv
+  description: 'Anti-leakage detail: model, context mode, origin, corruption, identical?, max |Δ|'
+  bytes: 115162
+  sha256: cd014022f8a29171053b899942b0a2468f06263c0e1fdbbb5175f59d7942b6f6
+  rows: 1320
+  columns:
+  - modelo
+  - modo_contexto
+  - split
+  - origen_t0
+  - corrupcion
+  - predicciones_identicas
+  - max_abs_dif
+  - n_h_distintas
+  - prefijo_procesado_identico
+  - n_pred_nan
+- path: steps/10_leakage_audit_models/resumen_antifuga.csv
+  description: Anti-leakage verdict per model
+  bytes: 456
+  sha256: ad5cbc252cd061016705d4b1a78da41cf1236269f1ece4847e7ac3897cf27950
+  rows: 8
+  columns:
+  - modelo
+  - modo_contexto
+  - casos
+  - identicos
+  - esperado
+  - veredicto
+error: null

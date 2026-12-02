@@ -1,0 +1,19 @@
+{
+  "modelo": "XGBoost|W1|D1|anom|P2|C0",
+  "familia": "XGBoost",
+  "clave_cache": "c3c6803642fb625f398172ddbff9917aa6b270b5087a6cacd7ba056afd73c9e8",
+  "n_columnas": 75,
+  "n_filas": 1518262,
+  "params": {
+    "n_estimators": 124,
+    "learning_rate": 0.0627,
+    "max_depth": 5,
+    "min_child_weight": 2,
+    "reg_alpha": 0.0033,
+    "reg_lambda": 0.0106
+  },
+  "segundos_entrenamiento": 40.68,
+  "roundtrip_identico": true,
+  "sha_pred_control": "5183638e25edc9150e40eb8d35bc5cd2b43225567c5fa2b8f7c00b5ee3a5277e",
+  "bytes_modelo": 348094
+}

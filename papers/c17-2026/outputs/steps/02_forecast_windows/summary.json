@@ -1,0 +1,294 @@
+{
+  "stage": "02_forecast_windows",
+  "title": "Forecast-origin manifests of the evaluation calendars",
+  "rq": [
+    "RQ0"
+  ],
+  "status": "ok",
+  "mode": "full",
+  "results_version": 1,
+  "started": "2026-11-21T02:46:30+00:00",
+  "finished": "2026-11-21T02:46:31+00:00",
+  "elapsed_s": 0.9,
+  "depends_on": [
+    {
+      "stage": "01_data_qc",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-21T02:46:29+00:00",
+      "results_version": 1
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/01_data_qc/serie_procesada.parquet",
+      "bytes": 5675489,
+      "sha256": "46902c042cd619cef9f7518b3606d9db021473b9c45b0e64309455b279accc27"
+    }
+  ],
+  "declared_outputs": [
+    "steps/02_forecast_windows/manifiesto_ventanas_prueba_corregido.csv",
+    "steps/02_forecast_windows/manifiesto_cobertura.json",
+    "steps/02_forecast_windows/summary.json"
+  ],
+  "steps": [
+    {
+      "step": "build the three calendars",
+      "seconds": 0.177,
+      "status": "ok"
+    },
+    {
+      "step": "write the manifests",
+      "seconds": 0.596,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "items": [
+      {
+        "codigo": "T02",
+        "test": "fecha_valida = origen + (h-1) h; h=1 ⇔ t0; última obs = t0 - 1 h",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "T03",
+        "test": "Prueba corregida: 12 ventanas, 8640 h únicas, sin solape, hasta 26-dic-2025 23:00",
+        "estado": "PASA",
+        "detalle": "únicas=8640, solape=0, fin=2025-12-26 23:00:00"
+      },
+      {
+        "codigo": "T04",
+        "test": "Prueba original: 8592 h únicas, 48 h solapadas sólo feb→mar",
+        "estado": "PASA",
+        "detalle": "únicas=8592, solape feb-mar=48"
+      },
+      {
+        "codigo": "T05",
+        "test": "Validación ⊂ 2024, sin solape interno, disjunta de prueba; objetivos > fin de entrenamiento",
+        "estado": "PASA",
+        "detalle": "val 2024-01-01 00:00:00 → 2024-12-25 23:00:00"
+      }
+    ]
+  },
+  "key_results": [
+    {
+      "key": "validacion_corregido.distinct_hours",
+      "value": 8640,
+      "unit": "h",
+      "description": "distinct valid hours, validacion_corregido",
+      "source": "steps/02_forecast_windows/manifiesto_cobertura.json"
+    },
+    {
+      "key": "validacion_corregido.overlap_hours",
+      "value": 0,
+      "unit": "h",
+      "description": "hours scored twice, validacion_corregido",
+      "source": "steps/02_forecast_windows/manifiesto_cobertura.json"
+    },
+    {
+      "key": "validacion_corregido.valid_targets",
+      "value": 8569,
+      "unit": "h",
+      "description": "valid targets, validacion_corregido",
+      "source": "steps/02_forecast_windows/manifiesto_cobertura.json"
+    },
+    {
+      "key": "prueba_corregido.distinct_hours",
+      "value": 8640,
+      "unit": "h",
+      "description": "distinct valid hours, prueba_corregido",
+      "source": "steps/02_forecast_windows/manifiesto_cobertura.json"
+    },
+    {
+      "key": "prueba_corregido.overlap_hours",
+      "value": 0,
+      "unit": "h",
+      "description": "hours scored twice, prueba_corregido",
+      "source": "steps/02_forecast_windows/manifiesto_cobertura.json"
+    },
+    {
+      "key": "prueba_corregido.valid_targets",
+      "value": 8585,
+      "unit": "h",
+      "description": "valid targets, prueba_corregido",
+      "source": "steps/02_forecast_windows/manifiesto_cobertura.json"
+    },
+    {
+      "key": "prueba_original.distinct_hours",
+      "value": 8592,
+      "unit": "h",
+      "description": "distinct valid hours, prueba_original",
+      "source": "steps/02_forecast_windows/manifiesto_cobertura.json"
+    },
+    {
+      "key": "prueba_original.overlap_hours",
+      "value": 48,
+      "unit": "h",
+      "description": "hours scored twice, prueba_original",
+      "source": "steps/02_forecast_windows/manifiesto_cobertura.json"
+    },
+    {
+      "key": "prueba_original.valid_targets",
+      "value": 8587,
+      "unit": "h",
+      "description": "valid targets, prueba_original",
+      "source": "steps/02_forecast_windows/manifiesto_cobertura.json"
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/02_forecast_windows/manifiesto_ventanas_validacion_corregido.csv",
+      "description": "Forecast windows of validacion_corregido: origin, last admissible observation, valid targets",
+      "bytes": 1686,
+      "sha256": "4c6b768f46a1cb99d9612ef78bb3f71eab303aaa4cc800a2d56c07d017e7e4e7",
+      "rows": 12,
+      "columns": [
+        "calendario",
+        "split",
+        "ventana_k",
+        "id_ventana",
+        "origen_t0",
+        "ultima_obs_permitida",
+        "fecha_valida_h1",
+        "fecha_valida_hH",
+        "n_horas",
+        "n_objetivo_valido",
+        "n_objetivo_faltante",
+        "contexto_inicio",
+        "n_contexto_faltante_TT",
+        "solape_con_ventanas_previas_h"
+      ]
+    },
+    {
+      "path": "steps/02_forecast_windows/manifiesto_horizontes_validacion_corregido.csv.gz",
+      "description": "One row per (window, lead time) of validacion_corregido, with lead-time band",
+      "bytes": 42085,
+      "sha256": "bd9c213ebaa9a5a9b6102254b80dd94f41b7d7c06a6da8251e0699f9577b118a",
+      "rows": 8640,
+      "columns": [
+        "calendario",
+        "split",
+        "ventana_k",
+        "origen_t0",
+        "h",
+        "fecha_valida",
+        "tramo",
+        "y_disponible"
+      ]
+    },
+    {
+      "path": "steps/02_forecast_windows/manifiesto_ventanas_prueba_corregido.csv",
+      "description": "Forecast windows of prueba_corregido: origin, last admissible observation, valid targets",
+      "bytes": 1637,
+      "sha256": "52fd78c7eba9c03bcda98d4c1d6c84726457ae1fc3d6b8718307f0bfe809c84f",
+      "rows": 12,
+      "columns": [
+        "calendario",
+        "split",
+        "ventana_k",
+        "id_ventana",
+        "origen_t0",
+        "ultima_obs_permitida",
+        "fecha_valida_h1",
+        "fecha_valida_hH",
+        "n_horas",
+        "n_objetivo_valido",
+        "n_objetivo_faltante",
+        "contexto_inicio",
+        "n_contexto_faltante_TT",
+        "solape_con_ventanas_previas_h"
+      ]
+    },
+    {
+      "path": "steps/02_forecast_windows/manifiesto_horizontes_prueba_corregido.csv.gz",
+      "description": "One row per (window, lead time) of prueba_corregido, with lead-time band",
+      "bytes": 41592,
+      "sha256": "1184c352764e04d5c1416b6ec6b66dca2f04ee55703bc2de28f7d1be616daf2e",
+      "rows": 8640,
+      "columns": [
+        "calendario",
+        "split",
+        "ventana_k",
+        "origen_t0",
+        "h",
+        "fecha_valida",
+        "tramo",
+        "y_disponible"
+      ]
+    },
+    {
+      "path": "steps/02_forecast_windows/manifiesto_ventanas_prueba_original.csv",
+      "description": "Forecast windows of prueba_original: origin, last admissible observation, valid targets",
+      "bytes": 1626,
+      "sha256": "34fe5abb33a730a5a2a58682c7bd2ae8613709b05a8b21853e3de776e2f770bb",
+      "rows": 12,
+      "columns": [
+        "calendario",
+        "split",
+        "ventana_k",
+        "id_ventana",
+        "origen_t0",
+        "ultima_obs_permitida",
+        "fecha_valida_h1",
+        "fecha_valida_hH",
+        "n_horas",
+        "n_objetivo_valido",
+        "n_objetivo_faltante",
+        "contexto_inicio",
+        "n_contexto_faltante_TT",
+        "solape_con_ventanas_previas_h"
+      ]
+    },
+    {
+      "path": "steps/02_forecast_windows/manifiesto_horizontes_prueba_original.csv.gz",
+      "description": "One row per (window, lead time) of prueba_original, with lead-time band",
+      "bytes": 42020,
+      "sha256": "f901bea90789a9aff4be0f6d5649f1cc74baf1872c2e2ccd4549bb46038c221e",
+      "rows": 8640,
+      "columns": [
+        "calendario",
+        "split",
+        "ventana_k",
+        "origen_t0",
+        "h",
+        "fecha_valida",
+        "tramo",
+        "y_disponible"
+      ]
+    },
+    {
+      "path": "steps/02_forecast_windows/manifiesto_cobertura.json",
+      "description": "Coverage of each calendar",
+      "bytes": 1375,
+      "sha256": "630e04468781059de2e1fb5179a098cac0e6720f2a8c569d019ae92886b471d4"
+    },
+    {
+      "path": "steps/02_forecast_windows/manifiesto_hashes.json",
+      "description": "Content hashes of the manifests; later stages rebuild and verify them",
+      "bytes": 600,
+      "sha256": "649154e0b9f92ebf685835e4eed29c3025350e5b85c4ab0858715af9259a3565"
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "colab": true,
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10",
+    "torch": "2.14.1+cu130",
+    "matplotlib": "3.10.0",
+    "pyarrow": "23.0.1"
+  },
+  "error": null
+}

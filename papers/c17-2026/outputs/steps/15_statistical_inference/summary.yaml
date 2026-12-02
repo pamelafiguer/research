@@ -1,0 +1,850 @@
+stage: 15_statistical_inference
+title: Paired inference with the origin as unit (DM-HLN, Wilcoxon, bootstrap, HAC, Holm)
+rq:
+- RQ1
+- RQ2
+- RQ3
+- RQ4
+- RQ5
+status: ok
+mode: full
+results_version: 1
+started: '2026-11-21T03:48:49+00:00'
+finished: '2026-11-21T03:49:40+00:00'
+elapsed_s: 51.2
+depends_on:
+- stage: 03_training_artifacts
+  status: ok
+  mode: full
+  finished: '2026-11-21T02:46:33+00:00'
+  results_version: 1
+- stage: 11_evaluation
+  status: ok
+  mode: full
+  finished: '2026-11-21T03:18:33+00:00'
+  results_version: 1
+inputs:
+- path: steps/11_evaluation/predicciones_combinadas.parquet
+  bytes: 6353197
+  sha256: 945982e4c0b2c8042f799125ceb0aa8b9822eb94e0e2e2aa8ffececd63645f92
+- path: steps/11_evaluation/metricas_puntuales_todas.csv
+  bytes: 44178
+  sha256: bc703848aa766d950c251210f06dbce6e86509c0d914059c00fe7d5d06b33582
+declared_outputs:
+- steps/15_statistical_inference/tables/T1_point_metrics_CI.csv
+- steps/15_statistical_inference/tables/T3_main_comparison.csv
+- steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+- steps/15_statistical_inference/tables/T00_index.csv
+- steps/15_statistical_inference/summary.json
+steps:
+- step: inputs and consistency with 03 and 11
+  seconds: 2.485
+  status: ok
+- step: point and probabilistic metrics with 95 % window-bootstrap intervals
+  seconds: 1.071
+  status: ok
+- step: validity of the tests (size, Wilcoxon, Holm)
+  seconds: 1.513
+  status: ok
+- step: main comparison LightGBM vs TFT
+  seconds: 43.021
+  status: ok
+- step: secondary comparisons (Holm)
+  seconds: 1.425
+  status: ok
+- step: rainfall policy and ablation with intervals
+  seconds: 0.641
+  status: ok
+- step: tables (CSV + LaTeX)
+  seconds: 0.449
+  status: ok
+checks:
+  passed: 7
+  failed: 0
+  skipped: 0
+  items:
+  - codigo: F4-T00
+    test: Training artifacts rebuilt from the stored series identical to 03_training_artifacts
+    estado: PASA
+    detalle: MASE scale 1.683466 °C
+  - codigo: F4-T01
+    test: Complete panels (12 x 720 per model and set) with the same target for every model
+    estado: PASA
+    detalle: 19 models x 3 sets
+  - codigo: F4-T02
+    test: Point metrics recomputed from the panels = 11_evaluation (tolerance 1e-12)
+    estado: PASA
+    detalle: 180 rows compared
+  - codigo: F4-T03
+    test: Empirical size of DM-HLN (K = 12, H0 true) close to 0.05
+    estado: PASA
+    detalle: 0.0530 over 4000 simulations
+  - codigo: F4-T04
+    test: DM-HLN (h = 1) equals the one-sample t test; Holm verified on a known case
+    estado: PASA
+    detalle: ''
+  - codigo: F4-T05
+    test: Moving blocks contiguous and always inside their window (none crosses a boundary)
+    estado: PASA
+    detalle: ''
+  - codigo: F4-T06
+    test: 'Bootstrap reproducible: repeating with the same seed gives identical intervals'
+    estado: PASA
+    detalle: ''
+key_results:
+- key: main.dMAE_LightGBM_minus_TFT
+  value: -0.06601485382046568
+  unit: °C
+  description: global MAE difference LightGBM - TFT, test 2025 corrected (negative favours LightGBM)
+  source: steps/15_statistical_inference/tables/T3_main_comparison.csv
+  rq: RQ3
+  ci95_windows:
+  - -0.13340524156781328
+  - 0.0005266072372401397
+  p_DM_HLN: 0.09901609096084675
+  p_Wilcoxon: 0.04248046875
+  MDE_80: 0.11277741178089544
+  ci95_MBB24:
+  - -0.091059186195755
+  - -0.02933985594204738
+  ci95_MBB72:
+  - -0.09676156993023281
+  - -0.015550161990181173
+  ci95_MBB168:
+  - -0.09150920298466139
+  - -0.009828205446666807
+- key: main_by_band.global
+  value: -0.06601485382046568
+  unit: °C
+  description: LightGBM - TFT, band global (descriptive, no multiplicity adjustment)
+  source: steps/15_statistical_inference/tables/T3_main_comparison.csv
+  rq: RQ3
+  p_DM_HLN: 0.09901609096084675
+  ci95_windows:
+  - -0.13340524156781328
+  - 0.0005266072372401397
+- key: main_by_band.001-024
+  value: -0.3371027049967863
+  unit: °C
+  description: LightGBM - TFT, band 001-024 (descriptive, no multiplicity adjustment)
+  source: steps/15_statistical_inference/tables/T3_main_comparison.csv
+  rq: RQ3
+  p_DM_HLN: 0.03674451611925404
+  ci95_windows:
+  - -0.6157576178426304
+  - -0.0725161522401912
+- key: main_by_band.025-072
+  value: -0.20665516964461217
+  unit: °C
+  description: LightGBM - TFT, band 025-072 (descriptive, no multiplicity adjustment)
+  source: steps/15_statistical_inference/tables/T3_main_comparison.csv
+  rq: RQ3
+  p_DM_HLN: 0.062302329703007496
+  ci95_windows:
+  - -0.38178494881365643
+  - -0.017531612844120775
+- key: main_by_band.073-168
+  value: -0.10149265168522725
+  unit: °C
+  description: LightGBM - TFT, band 073-168 (descriptive, no multiplicity adjustment)
+  source: steps/15_statistical_inference/tables/T3_main_comparison.csv
+  rq: RQ3
+  p_DM_HLN: 0.3175022834416053
+  ci95_windows:
+  - -0.26382386457435375
+  - 0.07670910360641575
+- key: main_by_band.169-336
+  value: -0.08268442487019056
+  unit: °C
+  description: LightGBM - TFT, band 169-336 (descriptive, no multiplicity adjustment)
+  source: steps/15_statistical_inference/tables/T3_main_comparison.csv
+  rq: RQ3
+  p_DM_HLN: 0.08115424722396286
+  ci95_windows:
+  - -0.1641128258007217
+  - -0.0034953908253499578
+- key: main_by_band.337-720
+  value: -0.015331646943923749
+  unit: °C
+  description: LightGBM - TFT, band 337-720 (descriptive, no multiplicity adjustment)
+  source: steps/15_statistical_inference/tables/T3_main_comparison.csv
+  rq: RQ3
+  p_DM_HLN: 0.6584387225233439
+  ci95_windows:
+  - -0.0846470757041067
+  - 0.045296883893642025
+- key: secondary.LightGBM_minus_TFT (lr 1e-3)
+  value: -0.021872853740287246
+  unit: °C
+  description: LightGBM - TFT (lr 1e-3), global MAE, test 2025 (Holm family)
+  source: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  rq: RQ3
+  p_DM_HLN: 0.41931614092548164
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.07132856923061447
+  - 0.025100564334623696
+- key: secondary.LightGBM_minus_LSTM
+  value: -0.029868750876516748
+  unit: °C
+  description: LightGBM - LSTM, global MAE, test 2025 (Holm family)
+  source: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  rq: RQ3
+  p_DM_HLN: 0.1985060691819019
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.07587929331255379
+  - 0.004074738055394545
+- key: secondary.LightGBM_minus_XGBoost
+  value: -0.00561786942553999
+  unit: °C
+  description: LightGBM - XGBoost, global MAE, test 2025 (Holm family)
+  source: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  rq: RQ3
+  p_DM_HLN: 0.20248654746612563
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.01366033153493657
+  - 0.0016600744128160473
+- key: secondary.LightGBM_minus_CatBoost
+  value: -0.009744037359627145
+  unit: °C
+  description: LightGBM - CatBoost, global MAE, test 2025 (Holm family)
+  source: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  rq: RQ3
+  p_DM_HLN: 0.12364168528409905
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.021489153623271258
+  - 0.0003889681693299495
+- key: secondary.LightGBM_minus_Random Forest
+  value: -0.026144092029094068
+  unit: °C
+  description: LightGBM - Random Forest, global MAE, test 2025 (Holm family)
+  source: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  rq: RQ3
+  p_DM_HLN: 0.09011580290441244
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.05578623639751018
+  - -0.003821359100491096
+- key: secondary.LightGBM_minus_Climatología
+  value: -0.03021301393369491
+  unit: °C
+  description: LightGBM - Climatología, global MAE, test 2025 (Holm family)
+  source: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  rq: RQ3
+  p_DM_HLN: 0.12695065663638844
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.06755562264419752
+  - -0.0010130245208311592
+- key: secondary.XGBoost_minus_Climatología
+  value: -0.02459514450815492
+  unit: °C
+  description: XGBoost - Climatología, global MAE, test 2025 (Holm family)
+  source: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  rq: RQ3
+  p_DM_HLN: 0.15207524435800712
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.058755143070874365
+  - 0.0013521973531153309
+- key: secondary.CatBoost_minus_Climatología
+  value: -0.020468976574067765
+  unit: °C
+  description: CatBoost - Climatología, global MAE, test 2025 (Holm family)
+  source: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  rq: RQ3
+  p_DM_HLN: 0.24417247038065984
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.05679784062032692
+  - 0.006098062855852915
+- key: secondary.Random Forest_minus_Climatología
+  value: -0.004068921904600842
+  unit: °C
+  description: Random Forest - Climatología, global MAE, test 2025 (Holm family)
+  source: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  rq: RQ3
+  p_DM_HLN: 0.8541292815780078
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.043294764014332146
+  - 0.037882485872088
+- key: secondary.LSTM_minus_Climatología
+  value: -0.0003442630571781624
+  unit: °C
+  description: LSTM - Climatología, global MAE, test 2025 (Holm family)
+  source: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  rq: RQ3
+  p_DM_HLN: 0.9611458350988094
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.01947549595514072
+  - 0.01558088047908493
+- key: secondary.TFT_minus_Climatología
+  value: 0.03580183988677077
+  unit: °C
+  description: TFT - Climatología, global MAE, test 2025 (Holm family)
+  source: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  rq: RQ3
+  p_DM_HLN: 0.20101986522522314
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.014130294052243182
+  - 0.08491912569993186
+- key: secondary.TFT (lr 1e-3)_minus_Climatología
+  value: -0.008340160193407664
+  unit: °C
+  description: TFT (lr 1e-3) - Climatología, global MAE, test 2025 (Holm family)
+  source: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  rq: RQ3
+  p_DM_HLN: 0.7419355028923504
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.05489583685869459
+  - 0.03475428021012007
+- key: rainfall.P0_minus_P2
+  value: -0.0008154435414970962
+  unit: °C
+  description: LightGBM P0 - P2, global MAE, test 2025
+  source: steps/15_statistical_inference/tables/T6_precipitation_CI.csv
+  rq: RQ5
+  p_Holm: 0.7837162470431238
+  ci95_windows:
+  - -0.005709439829789763
+  - 0.00511537694733431
+- key: rainfall.P1_minus_P2
+  value: 0.0017861093767588265
+  unit: °C
+  description: LightGBM P1 - P2, global MAE, test 2025
+  source: steps/15_statistical_inference/tables/T6_precipitation_CI.csv
+  rq: RQ5
+  p_Holm: 0.696822372939855
+  ci95_windows:
+  - -0.0014313771385502658
+  - 0.0054001189969746
+- key: ablation.A_viento.global
+  value: -8.892332175280959e-05
+  unit: °C
+  description: factorial effect A_viento, band global, test 2025 (negative = the '+' level helps)
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  rq: RQ2
+  p_HLN: 0.9593043579622402
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.0026936125012283407
+  - 0.0025148547395366953
+  MDE_80: 0.0043849196190003156
+- key: ablation.B_Tdep.global
+  value: -0.00036934154983137013
+  unit: °C
+  description: factorial effect B_Tdep, band global, test 2025 (negative = the '+' level helps)
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  rq: RQ2
+  p_HLN: 0.829732463273069
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.0035043759861970295
+  - 0.0028716310013839727
+  MDE_80: 0.0052102628181760115
+- key: ablation.C_anomalia.global
+  value: -0.005457318013499746
+  unit: °C
+  description: factorial effect C_anomalia, band global, test 2025 (negative = the '+' level helps)
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  rq: RQ1
+  p_HLN: 0.43784152474650817
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.018570068879900477
+  - 0.007231225197219969
+  MDE_80: 0.02107408481864499
+- key: ablation.A_viento.001-024
+  value: 0.008505321680325695
+  unit: °C
+  description: factorial effect A_viento, band 001-024, test 2025 (negative = the '+' level helps)
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  rq: RQ2
+  p_HLN: 0.3720578012517294
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.007271664547070395
+  - 0.027185353281009336
+  MDE_80: 0.027872767629292746
+- key: ablation.B_Tdep.001-024
+  value: -0.010492791127983736
+  unit: °C
+  description: factorial effect B_Tdep, band 001-024, test 2025 (negative = the '+' level helps)
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  rq: RQ2
+  p_HLN: 0.2361992284789504
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.027834582930313437
+  - 0.004736906603959714
+  MDE_80: 0.02594862582479585
+- key: ablation.C_anomalia.001-024
+  value: -0.0234078530690911
+  unit: °C
+  description: factorial effect C_anomalia, band 001-024, test 2025 (negative = the '+' level helps)
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  rq: RQ1
+  p_HLN: 0.7230605978021906
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.11040733526990962
+  - 0.11452722897326933
+  MDE_80: 0.1940147575446258
+- key: ablation.A_viento.025-072
+  value: -0.0034859384846554486
+  unit: °C
+  description: factorial effect A_viento, band 025-072, test 2025 (negative = the '+' level helps)
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  rq: RQ2
+  p_HLN: 0.6514654459818687
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.01705929202757208
+  - 0.011075437963848878
+  MDE_80: 0.023434223022509103
+- key: ablation.B_Tdep.025-072
+  value: 0.0061745720646458335
+  unit: °C
+  description: factorial effect B_Tdep, band 025-072, test 2025 (negative = the '+' level helps)
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  rq: RQ2
+  p_HLN: 0.24007881167891515
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.0031673303468817025
+  - 0.01574441039038829
+  MDE_80: 0.015424455353772534
+- key: ablation.C_anomalia.025-072
+  value: 0.033937802752250834
+  unit: °C
+  description: factorial effect C_anomalia, band 025-072, test 2025 (negative = the '+' level helps)
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  rq: RQ1
+  p_HLN: 0.14277618103906353
+  p_Holm: 0.8566570862343812
+  ci95_windows:
+  - -0.001589010783528977
+  - 0.07715876382134969
+  MDE_80: 0.06600307218782853
+- key: ablation.A_viento.073-168
+  value: -0.006003202897532811
+  unit: °C
+  description: factorial effect A_viento, band 073-168, test 2025 (negative = the '+' level helps)
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  rq: RQ2
+  p_HLN: 0.21389308751749225
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.014792153183443376
+  - 0.002931657332223832
+  MDE_80: 0.01447714424825991
+- key: ablation.B_Tdep.073-168
+  value: 0.0012215871736855344
+  unit: °C
+  description: factorial effect B_Tdep, band 073-168, test 2025 (negative = the '+' level helps)
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  rq: RQ2
+  p_HLN: 0.7626123992750666
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.006729663973761298
+  - 0.00851044327768188
+  MDE_80: 0.012271528667759225
+- key: ablation.C_anomalia.073-168
+  value: -0.0026863457564359483
+  unit: °C
+  description: factorial effect C_anomalia, band 073-168, test 2025 (negative = the '+' level helps)
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  rq: RQ1
+  p_HLN: 0.8238597338697441
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.021199462262613055
+  - 0.017558273328712067
+  MDE_80: 0.03204001371812488
+- key: ablation.A_viento.169-336
+  value: -0.0011106666525608766
+  unit: °C
+  description: factorial effect A_viento, band 169-336, test 2025 (negative = the '+' level helps)
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  rq: RQ2
+  p_HLN: 0.8591384872081551
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.012437524559188562
+  - 0.010470467870015432
+  MDE_80: 0.018821689458069973
+- key: ablation.B_Tdep.169-336
+  value: -0.002500984153423147
+  unit: °C
+  description: factorial effect B_Tdep, band 169-336, test 2025 (negative = the '+' level helps)
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  rq: RQ2
+  p_HLN: 0.6494903667830039
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.013041075078368264
+  - 0.006767338773333147
+  MDE_80: 0.016405808177332164
+- key: ablation.C_anomalia.169-336
+  value: -0.007891891038006194
+  unit: °C
+  description: factorial effect C_anomalia, band 169-336, test 2025 (negative = the '+' level helps)
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  rq: RQ1
+  p_HLN: 0.4459682356324568
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.025749297938971686
+  - 0.01095289819956658
+  MDE_80: 0.030649372494139723
+- key: ablation.A_viento.337-720
+  value: 0.0017100018541119644
+  unit: °C
+  description: factorial effect A_viento, band 337-720, test 2025 (negative = the '+' level helps)
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  rq: RQ2
+  p_HLN: 0.5900321409071945
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.003786485818062639
+  - 0.007809713195991493
+  MDE_80: 0.00946123100887029
+- key: ablation.B_Tdep.337-720
+  value: -1.335407665170596e-05
+  unit: °C
+  description: factorial effect B_Tdep, band 337-720, test 2025 (negative = the '+' level helps)
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  rq: RQ2
+  p_HLN: 0.9780674232136403
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.00288634631011296
+  - 0.002779396466955449
+  MDE_80: 0.004814260658746173
+- key: ablation.C_anomalia.337-720
+  value: -0.00889559611363272
+  unit: °C
+  description: factorial effect C_anomalia, band 337-720, test 2025 (negative = the '+' level helps)
+  source: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  rq: RQ1
+  p_HLN: 0.27228967704847706
+  p_Holm: 1.0
+  ci95_windows:
+  - -0.023265378148131545
+  - 0.004879829756876281
+  MDE_80: 0.023566533494141683
+notes: []
+artifacts:
+- path: steps/15_statistical_inference/tables/T1_point_metrics_CI.csv
+  description: MAE, RMSE, MBE, MASE with 95 % window-bootstrap CI, every model, set and band
+  bytes: 52444
+  sha256: a46aabd8d1c0b3612c3070bf7cc8477f18134e4d9380344a34984a9bb5b2b9de
+  rows: 180
+  columns:
+  - conjunto
+  - modelo
+  - modelo_nombre
+  - tramo
+  - n
+  - MAE
+  - MAE_IC_inf
+  - MAE_IC_sup
+  - RMSE
+  - RMSE_IC_inf
+  - RMSE_IC_sup
+  - MBE
+  - MBE_IC_inf
+  - MBE_IC_sup
+  - MASE
+  - MASE_IC_inf
+  - MASE_IC_sup
+- path: steps/15_statistical_inference/tables/T2_TFT_probabilistic_CI.csv
+  description: TFT PICP, MPIW, tails and quantile loss with 95 % CI
+  bytes: 18903
+  sha256: e1aee9b46613101802ac0e7f584e97a13ed6555a4655ae64738eaa034335f5c2
+  rows: 36
+  columns:
+  - conjunto
+  - modelo
+  - modelo_nombre
+  - tramo
+  - n
+  - nominal_PICP
+  - PICP
+  - PICP_IC_inf
+  - PICP_IC_sup
+  - MPIW
+  - MPIW_IC_inf
+  - MPIW_IC_sup
+  - frac_bajo_P10
+  - frac_bajo_P10_IC_inf
+  - frac_bajo_P10_IC_sup
+  - frac_sobre_P90
+  - frac_sobre_P90_IC_inf
+  - frac_sobre_P90_IC_sup
+  - QL_q10
+  - QL_q10_IC_inf
+  - QL_q10_IC_sup
+  - QL_q50
+  - QL_q50_IC_inf
+  - QL_q50_IC_sup
+  - QL_q90
+  - QL_q90_IC_inf
+  - QL_q90_IC_sup
+  - QL_media
+  - QL_media_IC_inf
+  - QL_media_IC_sup
+  - nominal_dentro_IC
+- path: steps/15_statistical_inference/tables/T3_main_comparison.csv
+  description: 'LightGBM vs TFT (and TFT lr 1e-3): DM-HLN, Wilcoxon, window and block bootstrap'
+  bytes: 26320
+  sha256: 4f89c1595ff2c43a141531273435fd80dc8ae78fef9647fd28af606b2226bafd
+  rows: 36
+  columns:
+  - conjunto
+  - tramo
+  - A
+  - B
+  - A_nombre
+  - B_nombre
+  - n_horas
+  - MAE_A
+  - MAE_B
+  - dMAE
+  - dMAE_pct
+  - K
+  - media_ventanas
+  - DM
+  - DM_HLN
+  - p_DM_HLN
+  - IC_t_inf
+  - IC_t_sup
+  - MDE_80
+  - W
+  - p_Wilcoxon
+  - n_ventanas_A_mejor
+  - n_ventanas_B_mejor
+  - IC_cluster_inf
+  - IC_cluster_sup
+  - IC_ratio_cluster_inf
+  - IC_ratio_cluster_sup
+  - IC_cluster_excluye_0
+  - IC_MBB24_inf
+  - IC_MBB24_sup
+  - IC_MBB24_excluye_0
+  - IC_MBB72_inf
+  - IC_MBB72_sup
+  - IC_MBB72_excluye_0
+  - IC_MBB168_inf
+  - IC_MBB168_sup
+  - IC_MBB168_excluye_0
+  - familia
+  - interpretacion
+- path: steps/15_statistical_inference/tables/T4_secondary_comparisons.csv
+  description: Secondary pairwise comparisons with Holm-adjusted p-values
+  bytes: 149131
+  sha256: c558ea8c6caefd5a0284826327a76fb7108ebe6a0ca3a208adb5be6b713b7e3d
+  rows: 216
+  columns:
+  - conjunto
+  - tramo
+  - A
+  - B
+  - A_nombre
+  - B_nombre
+  - n_horas
+  - MAE_A
+  - MAE_B
+  - dMAE
+  - dMAE_pct
+  - K
+  - media_ventanas
+  - DM
+  - DM_HLN
+  - p_DM_HLN
+  - IC_t_inf
+  - IC_t_sup
+  - MDE_80
+  - W
+  - p_Wilcoxon
+  - n_ventanas_A_mejor
+  - n_ventanas_B_mejor
+  - IC_cluster_inf
+  - IC_cluster_sup
+  - IC_ratio_cluster_inf
+  - IC_ratio_cluster_sup
+  - IC_cluster_excluye_0
+  - IC_MBB24_inf
+  - IC_MBB24_sup
+  - IC_MBB24_excluye_0
+  - IC_MBB72_inf
+  - IC_MBB72_sup
+  - IC_MBB72_excluye_0
+  - IC_MBB168_inf
+  - IC_MBB168_sup
+  - IC_MBB168_excluye_0
+  - familia
+  - p_Holm
+  - inferencia
+  - interpretacion
+- path: steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv
+  description: 2x2x2 ablation effects with 95 % CI, HLN test, Holm and MDE
+  bytes: 20569
+  sha256: 1b87a5b0e98cd4ae243c6cc791f7a02b15709a1032ff2dd0d3617f65754167cd
+  rows: 126
+  columns:
+  - conjunto
+  - tramo
+  - efecto
+  - estimacion
+  - IC_inf
+  - IC_sup
+  - t_HLN
+  - p_HLN
+  - MDE_80
+  - p_Holm
+- path: steps/15_statistical_inference/tables/T6_precipitation_CI.csv
+  description: Rainfall policy P0/P1 minus P2 with CI and Holm
+  bytes: 25486
+  sha256: 40c06dbeca52881188bdc49c8e4616bd3fed68b35e04d9ee3e132a666d1854c5
+  rows: 36
+  columns:
+  - conjunto
+  - tramo
+  - A
+  - B
+  - A_nombre
+  - B_nombre
+  - n_horas
+  - MAE_A
+  - MAE_B
+  - dMAE
+  - dMAE_pct
+  - K
+  - media_ventanas
+  - DM
+  - DM_HLN
+  - p_DM_HLN
+  - IC_t_inf
+  - IC_t_sup
+  - MDE_80
+  - W
+  - p_Wilcoxon
+  - n_ventanas_A_mejor
+  - n_ventanas_B_mejor
+  - IC_cluster_inf
+  - IC_cluster_sup
+  - IC_ratio_cluster_inf
+  - IC_ratio_cluster_sup
+  - IC_cluster_excluye_0
+  - IC_MBB24_inf
+  - IC_MBB24_sup
+  - IC_MBB24_excluye_0
+  - IC_MBB72_inf
+  - IC_MBB72_sup
+  - IC_MBB72_excluye_0
+  - IC_MBB168_inf
+  - IC_MBB168_sup
+  - IC_MBB168_excluye_0
+  - politica
+  - p_Holm
+  - interpretacion
+- path: steps/15_statistical_inference/tables/T7_DM_HAC_bandwidth.csv
+  description: Hourly DM statistic vs HAC bandwidth (why hourly tests overstate significance)
+  bytes: 74311
+  sha256: 9cb9f24fab916b75391b5d35dcf39969096690bb4c5419c76d155ee700879bda
+  rows: 1440
+  columns:
+  - L
+  - z_DM_HAC
+  - p
+  - B
+- path: steps/15_statistical_inference/tables/T8_reconciliation.csv
+  description: MAE on the original calendar vs the earlier figures
+  bytes: 3682
+  sha256: 7fc97abcd903462edc19eef821db8c2e53c96c4a2b96e21b963aa08b765e8cb2
+  rows: 10
+  columns:
+  - conjunto
+  - modelo
+  - modelo_nombre
+  - tramo
+  - n
+  - MAE
+  - MAE_IC_inf
+  - MAE_IC_sup
+  - RMSE
+  - RMSE_IC_inf
+  - RMSE_IC_sup
+  - MBE
+  - MBE_IC_inf
+  - MBE_IC_sup
+  - MASE
+  - MASE_IC_inf
+  - MASE_IC_sup
+  - dif_vs_1.1680
+  - dif_vs_1.4255
+  - dif_vs_1.2935
+- path: steps/15_statistical_inference/tables/T00_index.csv
+  description: Index of the inference tables
+  bytes: 952
+  sha256: 7cbf3d4d8596e7eb2514c6d1e62bfeed29d3202488e29004b101a646233eabd8
+  rows: 8
+  columns:
+  - tabla
+  - filas
+  - archivo_csv
+  - descripcion
+- path: steps/15_statistical_inference/tables/T1_MAE_by_band_CI.tex
+  description: LaTeX (booktabs) version of T1_MAE_by_band_CI
+  bytes: 2086
+  sha256: ffd24602d8c8f5eb3866f5d6f7c7a712b4668eefd3787bcb379397a3ff976ee0
+- path: steps/15_statistical_inference/tables/T1b_RMSE_MBE_MASE.tex
+  description: LaTeX (booktabs) version of T1b_RMSE_MBE_MASE
+  bytes: 917
+  sha256: 98547b147f38f33a70235f990f43fa106fd6236b0ff2643387ecb2908feef77b
+- path: steps/15_statistical_inference/tables/T2_TFT_probabilistic.tex
+  description: LaTeX (booktabs) version of T2_TFT_probabilistic
+  bytes: 1850
+  sha256: 218072eec2c717e74bb2c350d874eba1425e0ed6c61403d8a678e4b5f6ae6a1f
+- path: steps/15_statistical_inference/tables/T3_LightGBM_vs_TFT.tex
+  description: LaTeX (booktabs) version of T3_LightGBM_vs_TFT
+  bytes: 1689
+  sha256: f07ea6d7d2638fd585555325566d0404269eaa2d71f3379e43dcca757444fe95
+- path: steps/15_statistical_inference/tables/T3b_LightGBM_vs_TFT_by_band.tex
+  description: LaTeX (booktabs) version of T3b_LightGBM_vs_TFT_by_band
+  bytes: 1545
+  sha256: 6e59baaddd58497c9a7a9c041fa47f336477ccd02d59b9d19ef189286acd48fa
+- path: steps/15_statistical_inference/tables/T4_secondary_comparisons.tex
+  description: LaTeX (booktabs) version of T4_secondary_comparisons
+  bytes: 1560
+  sha256: 505a68a16f9c3ef94cff8d73a2f9c1bafc4d5553400d174543b925185d3b816b
+- path: steps/15_statistical_inference/tables/T5_ablation_effects.tex
+  description: LaTeX (booktabs) version of T5_ablation_effects
+  bytes: 1148
+  sha256: 1226fadf3601b1de0fd882aafb20d92d4ac524811a3f0d07e7de2c8bf5ed31e3
+- path: steps/15_statistical_inference/tables/T6_precipitation.tex
+  description: LaTeX (booktabs) version of T6_precipitation
+  bytes: 923
+  sha256: 338875801e20360d4db97c644656663073e171eafbc04ce98f8a6b9c30bed264
+- path: steps/15_statistical_inference/tables/T7_DM_hourly_bandwidth.tex
+  description: LaTeX (booktabs) version of T7_DM_hourly_bandwidth
+  bytes: 783
+  sha256: 33a9ed5fb73fc2d0190a4d91eb1c62c71974a8c2c3be2f04af8b9e594db103fd
+- path: steps/15_statistical_inference/tables/T8_reconciliation.tex
+  description: LaTeX (booktabs) version of T8_reconciliation
+  bytes: 928
+  sha256: eb28b8c2e8dadc2880ebba10caee103e6f4ca78a8a967c924daf3ff0e63b46f2
+- path: steps/15_statistical_inference/inferencia_meta.json
+  description: Bootstrap replicates, block lengths, Newey-West bandwidth, MASE scale
+  bytes: 169
+  sha256: db4839a5e903aea98a51709dc1a2e610bda5fa91217d482cceccb5b47ee8b075
+error: null

@@ -1,0 +1,36 @@
+SHAP value: Contribution (°C of anomaly) of one input to the gap between a forecast and the model's average
+  forecast; values of all inputs add up to that gap (Lundberg & Lee, 2017).
+TreeSHAP: Exact SHAP values for tree ensembles (Lundberg et al., 2020); used for the four tree families.
+expected gradients: SHAP estimator for neural networks (Erion et al., 2021; shap.GradientExplainer) against
+  a baseline of training-period origins; used for LSTM and TFT.
+dense origins: 'Stage 14: every day of 2025 at 00:00 whose 720 lead hours fit in 2025 (336 origins).'
+moving-block bootstrap: Resampling blocks of 30 consecutive daily origins (one window length), drawn only
+  inside runs of consecutive origins, so overlapping windows stay together (Kunsch, 1989); p-values use
+  (k + 1)/(B + 1) and are never 0.
+C0: 'Operational scenario: only observations up to t0 - 1 h, the calendar and the training climatology.'
+C1: 'Diagnostic scenario (NOT operational): C0 plus humidity, wind and T_dep observed at the valid time.'
+P0/P1/P2: 'Rainfall policies: P0 no rainfall; P1 missing hours = 0 + missing fraction; P2 missing hours
+  = training month-hour climatology + missing fraction (main).'
+T_dep: Dew-point depression TT - Td (Magnus formula), a causal humidity predictor.
+anomaly target: TT minus the 2018-2023 month-hour climatology; the forecast adds the climatology back.
+lead-time band: 'Groups of lead times h: 1-24, 25-72, 73-168, 169-336, 337-720 h.'
+window: One forecast origin t0 and its 720 hourly lead times; 12 windows per evaluation set.
+validacion_corregido: 12 origins every 30 days from 2024-01-01; used only to select network epochs and
+  to fit residual quantiles (stage 12).
+prueba_corregido: 12 origins every 30 days from 2025-01-01; the test set of every claim.
+prueba_original: First-of-month origins of the earlier submission; kept only to reconcile figures.
+MAE/RMSE/MBE: Mean absolute / root-mean-square / mean (forecast - observation) error in °C.
+MASE: MAE divided by the in-sample MAE of the 24-h seasonal naive forecast over 2018-2023.
+skill vs climatology: 1 - MAE(model) / MAE(month-hour climatology); positive = better than climatology.
+PICP: Share of observations inside the P10-P90 interval (nominal 0.80).
+MPIW: Mean width of the P10-P90 interval (°C).
+QL: Quantile (pinball) loss, averaged over P10, P50 and P90; lower is better.
+DM-HLN: Diebold-Mariano test with the Harvey-Leybourne-Newbold correction on the 12 window means (equivalent
+  to a one-sample t test with 11 df).
+window bootstrap: Resampling the 12 origins with replacement (B = 5000) for 95 % percentile intervals.
+MBB: Moving-block bootstrap inside windows (blocks of 24, 72, 168 h); blocks never cross windows.
+Holm: Holm step-down adjustment of p-values within a family of tests.
+MDE_80: Minimum detectable effect with power 0.80 at alpha 0.05 given the window-level variability.
+residual quantiles: 'Stage 12 (new): P_q = yhat + quantile_q(y - yhat) per band, fitted on 2024 validation.'
+anti-leakage test: Replacing every raw observation at or after t0 (5 ways) must leave the forecast bitwise
+  identical; deliberate leaks (controls) must be detected.

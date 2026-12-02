@@ -1,0 +1,10 @@
+{
+  "stage": "17_rq_synthesis",
+  "scheme": 3,
+  "key": "f94d15466ae4d9a231845fea584cf30e7580f7a4df41acf9fa17336a19bcdc2c",
+  "mode": "full",
+  "results_version": 1,
+  "code_sha": "d08bde3482bd7a839a879d045d85a28ffb59f15a0a28b9be83a7c17c09790c46",
+  "elapsed_s": 1.29,
+  "finished": "2026-11-21T03:50:33+00:00"
+}

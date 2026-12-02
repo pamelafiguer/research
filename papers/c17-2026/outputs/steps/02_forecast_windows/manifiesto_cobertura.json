@@ -1,0 +1,56 @@
+{
+  "validacion_corregido": {
+    "horas_totales": 8640,
+    "horas_unicas": 8640,
+    "horas_solapadas": 0,
+    "fecha_valida_min": "2024-01-01 00:00:00",
+    "fecha_valida_max": "2024-12-25 23:00:00",
+    "horas_del_anio_no_cubiertas": 144,
+    "dias_no_cubiertos": [
+      "2024-12-26",
+      "2024-12-27",
+      "2024-12-28",
+      "2024-12-29",
+      "2024-12-30",
+      "2024-12-31"
+    ],
+    "n_objetivo_valido": 8569,
+    "n_objetivo_faltante": 71
+  },
+  "prueba_corregido": {
+    "horas_totales": 8640,
+    "horas_unicas": 8640,
+    "horas_solapadas": 0,
+    "fecha_valida_min": "2025-01-01 00:00:00",
+    "fecha_valida_max": "2025-12-26 23:00:00",
+    "horas_del_anio_no_cubiertas": 120,
+    "dias_no_cubiertos": [
+      "2025-12-27",
+      "2025-12-28",
+      "2025-12-29",
+      "2025-12-30",
+      "2025-12-31"
+    ],
+    "n_objetivo_valido": 8585,
+    "n_objetivo_faltante": 55
+  },
+  "prueba_original": {
+    "horas_totales": 8640,
+    "horas_unicas": 8592,
+    "horas_solapadas": 48,
+    "fecha_valida_min": "2025-01-01 00:00:00",
+    "fecha_valida_max": "2025-12-30 23:00:00",
+    "horas_del_anio_no_cubiertas": 168,
+    "dias_no_cubiertos": [
+      "2025-01-31",
+      "2025-03-31",
+      "2025-05-31",
+      "2025-07-31",
+      "2025-08-31",
+      "2025-10-31",
+      "2025-12-31"
+    ],
+    "n_objetivo_valido": 8587,
+    "n_objetivo_faltante": 53
+  }
+}

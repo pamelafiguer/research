@@ -1,0 +1,3006 @@
+{
+  "paper": "c17-2026",
+  "generated_utc": "2026-11-21T03:50:33+00:00",
+  "mode": "full",
+  "modes_of_inputs": [
+    "full"
+  ],
+  "research_question": "How much forecast skill over local climatology do gradient-boosting ensembles, an LSTM and a Temporal Fusion Transformer provide for hourly air temperature at Huayao (Central Andes) at lead times of 1-720 h under a leakage-free operational protocol, and how do this skill and the calibration of their prediction intervals vary with lead time?",
+  "research_question_es": "¿Cuánta habilidad predictiva aportan, por encima de la climatología local, los ensamblados de gradient boosting, una red LSTM y un Temporal Fusion Transformer al pronosticar la temperatura horaria del aire en Huayao (Andes Centrales) entre 1 y 720 h de anticipación bajo un protocolo operativo sin fuga de información, y cómo varían esa habilidad y la calibración de sus intervalos según el horizonte?",
+  "decision_rule": "supported = Holm-adjusted p < 0.05 (DM-HLN p for the single main comparison); not_detected = otherwise, reported with its 95 % window CI and MDE, never as equivalence; descriptive = no test; new_analysis = stage 12 (not in the original submission).",
+  "how_to_use": "Start at rq_answers.yaml (answers) or claims.yaml (citable numbers); every claim names its source file, which is listed below with its description and columns. Stage records (steps/<stage>/summary.json) hold checks, key results, timings and errors.",
+  "stages": [
+    {
+      "stage": "01_data_qc",
+      "title": "Ingestion, quality control and derived variables",
+      "rq": [
+        "RQ0"
+      ],
+      "status": "ok",
+      "mode": "full",
+      "elapsed_s": 2.4,
+      "checks": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "depends_on": [],
+      "summary": "steps/01_data_qc/summary.json"
+    },
+    {
+      "stage": "02_forecast_windows",
+      "title": "Forecast-origin manifests of the evaluation calendars",
+      "rq": [
+        "RQ0"
+      ],
+      "status": "ok",
+      "mode": "full",
+      "elapsed_s": 0.9,
+      "checks": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      },
+      "depends_on": [
+        {
+          "stage": "01_data_qc",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T02:46:29+00:00",
+          "results_version": 1
+        }
+      ],
+      "summary": "steps/02_forecast_windows/summary.json"
+    },
+    {
+      "stage": "03_training_artifacts",
+      "title": "Training-only climatology (anomaly baseline) and MASE scale",
+      "rq": [
+        "RQ0",
+        "RQ1"
+      ],
+      "status": "ok",
+      "mode": "full",
+      "elapsed_s": 1.6,
+      "checks": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "depends_on": [
+        {
+          "stage": "01_data_qc",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T02:46:29+00:00",
+          "results_version": 1
+        }
+      ],
+      "summary": "steps/03_training_artifacts/summary.json"
+    },
+    {
+      "stage": "04_operational_audit",
+      "title": "Causal context, reference forecasts and anti-leakage test with negative controls",
+      "rq": [
+        "RQ0",
+        "RQ3"
+      ],
+      "status": "ok",
+      "mode": "full",
+      "elapsed_s": 58.4,
+      "checks": {
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "depends_on": [
+        {
+          "stage": "02_forecast_windows",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T02:46:31+00:00",
+          "results_version": 1
+        },
+        {
+          "stage": "03_training_artifacts",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T02:46:33+00:00",
+          "results_version": 1
+        }
+      ],
+      "summary": "steps/04_operational_audit/summary.json"
+    },
+    {
+      "stage": "05_trees_benchmark",
+      "title": "Direct multi-horizon tree ensembles (LightGBM, XGBoost, CatBoost, Random Forest), main configuration",
+      "rq": [
+        "RQ3"
+      ],
+      "status": "ok",
+      "mode": "full",
+      "elapsed_s": 695.7,
+      "checks": {
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "depends_on": [
+        {
+          "stage": "04_operational_audit",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T02:47:33+00:00",
+          "results_version": 1
+        }
+      ],
+      "summary": "steps/05_trees_benchmark/summary.json"
+    },
+    {
+      "stage": "06_ablation_anomaly_tdep",
+      "title": "2x2x2 factorial ablation (wind, T_dep, anomaly target) with LightGBM",
+      "rq": [
+        "RQ1",
+        "RQ2"
+      ],
+      "status": "ok",
+      "mode": "full",
+      "elapsed_s": 512.1,
+      "checks": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "depends_on": [
+        {
+          "stage": "05_trees_benchmark",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T02:59:09+00:00",
+          "results_version": 1
+        }
+      ],
+      "summary": "steps/06_ablation_anomaly_tdep/summary.json"
+    },
+    {
+      "stage": "07_exogenous_availability",
+      "title": "Exogenous-predictor availability (precipitation policies P0/P1/P2, C1 oracle)",
+      "rq": [
+        "RQ5"
+      ],
+      "status": "ok",
+      "mode": "full",
+      "elapsed_s": 274.3,
+      "checks": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "depends_on": [
+        {
+          "stage": "06_ablation_anomaly_tdep",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T03:07:44+00:00",
+          "results_version": 1
+        }
+      ],
+      "summary": "steps/07_exogenous_availability/summary.json"
+    },
+    {
+      "stage": "08_lstm",
+      "title": "LSTM (direct 720-h output), epoch selected on validation 2024",
+      "rq": [
+        "RQ3"
+      ],
+      "status": "ok",
+      "mode": "full",
+      "elapsed_s": 41.0,
+      "checks": {
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "depends_on": [
+        {
+          "stage": "05_trees_benchmark",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T02:59:09+00:00",
+          "results_version": 1
+        }
+      ],
+      "summary": "steps/08_lstm/summary.json"
+    },
+    {
+      "stage": "09_tft",
+      "title": "Temporal Fusion Transformer (P10/P50/P90) and its learning-rate sensitivity run",
+      "rq": [
+        "RQ3",
+        "RQ4"
+      ],
+      "status": "ok",
+      "mode": "full",
+      "elapsed_s": 182.1,
+      "checks": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "depends_on": [
+        {
+          "stage": "08_lstm",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T03:13:03+00:00",
+          "results_version": 1
+        }
+      ],
+      "summary": "steps/09_tft/summary.json"
+    },
+    {
+      "stage": "10_leakage_audit_models",
+      "title": "Anti-leakage test of every learned model (full raw-to-forecast chain)",
+      "rq": [
+        "RQ0"
+      ],
+      "status": "ok",
+      "mode": "full",
+      "elapsed_s": 139.3,
+      "checks": {
+        "passed": 8,
+        "failed": 0,
+        "skipped": 0
+      },
+      "depends_on": [
+        {
+          "stage": "05_trees_benchmark",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T02:59:09+00:00",
+          "results_version": 1
+        },
+        {
+          "stage": "07_exogenous_availability",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T03:12:20+00:00",
+          "results_version": 1
+        },
+        {
+          "stage": "08_lstm",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T03:13:03+00:00",
+          "results_version": 1
+        },
+        {
+          "stage": "09_tft",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T03:16:07+00:00",
+          "results_version": 1
+        }
+      ],
+      "summary": "steps/10_leakage_audit_models/summary.json"
+    },
+    {
+      "stage": "11_evaluation",
+      "title": "Combined forecasts, point metrics by lead-time band, skill vs climatology, hierarchy",
+      "rq": [
+        "RQ1",
+        "RQ2",
+        "RQ3",
+        "RQ4",
+        "RQ5"
+      ],
+      "status": "ok",
+      "mode": "full",
+      "elapsed_s": 2.9,
+      "checks": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0
+      },
+      "depends_on": [
+        {
+          "stage": "04_operational_audit",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T02:47:33+00:00",
+          "results_version": 1
+        },
+        {
+          "stage": "05_trees_benchmark",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T02:59:09+00:00",
+          "results_version": 1
+        },
+        {
+          "stage": "06_ablation_anomaly_tdep",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T03:07:44+00:00",
+          "results_version": 1
+        },
+        {
+          "stage": "07_exogenous_availability",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T03:12:20+00:00",
+          "results_version": 1
+        },
+        {
+          "stage": "08_lstm",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T03:13:03+00:00",
+          "results_version": 1
+        },
+        {
+          "stage": "09_tft",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T03:16:07+00:00",
+          "results_version": 1
+        }
+      ],
+      "summary": "steps/11_evaluation/summary.json"
+    },
+    {
+      "stage": "12_calibration",
+      "title": "Residual-quantile recalibration of point forecasts (fit 2024, score 2025)",
+      "rq": [
+        "RQ4"
+      ],
+      "status": "ok",
+      "mode": "full",
+      "elapsed_s": 3.6,
+      "checks": {
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      },
+      "depends_on": [
+        {
+          "stage": "11_evaluation",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T03:18:33+00:00",
+          "results_version": 1
+        }
+      ],
+      "summary": "steps/12_calibration/summary.json"
+    },
+    {
+      "stage": "13_explainability",
+      "title": "SHAP explanations - TreeSHAP for trees, expected gradients for LSTM and TFT",
+      "rq": [
+        "RQ1",
+        "RQ2",
+        "RQ6"
+      ],
+      "status": "ok",
+      "mode": "full",
+      "elapsed_s": 484.0,
+      "checks": {
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "depends_on": [
+        {
+          "stage": "05_trees_benchmark",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T02:59:09+00:00",
+          "results_version": 1
+        },
+        {
+          "stage": "08_lstm",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T03:13:03+00:00",
+          "results_version": 1
+        },
+        {
+          "stage": "09_tft",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T03:16:07+00:00",
+          "results_version": 1
+        }
+      ],
+      "summary": "steps/13_explainability/summary.json"
+    },
+    {
+      "stage": "14_robustness",
+      "title": "Robustness - daily origins in 2025, wet/dry season, random seeds",
+      "rq": [
+        "RQ3",
+        "RQ4"
+      ],
+      "status": "ok",
+      "mode": "full",
+      "elapsed_s": 1321.6,
+      "checks": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      },
+      "depends_on": [
+        {
+          "stage": "05_trees_benchmark",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T02:59:09+00:00",
+          "results_version": 1
+        },
+        {
+          "stage": "08_lstm",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T03:13:03+00:00",
+          "results_version": 1
+        },
+        {
+          "stage": "09_tft",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T03:16:07+00:00",
+          "results_version": 1
+        },
+        {
+          "stage": "11_evaluation",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T03:18:33+00:00",
+          "results_version": 1
+        },
+        {
+          "stage": "12_calibration",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T03:18:37+00:00",
+          "results_version": 1
+        }
+      ],
+      "summary": "steps/14_robustness/summary.json"
+    },
+    {
+      "stage": "15_statistical_inference",
+      "title": "Paired inference with the origin as unit (DM-HLN, Wilcoxon, bootstrap, HAC, Holm)",
+      "rq": [
+        "RQ1",
+        "RQ2",
+        "RQ3",
+        "RQ4",
+        "RQ5"
+      ],
+      "status": "ok",
+      "mode": "full",
+      "elapsed_s": 51.2,
+      "checks": {
+        "passed": 7,
+        "failed": 0,
+        "skipped": 0
+      },
+      "depends_on": [
+        {
+          "stage": "03_training_artifacts",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T02:46:33+00:00",
+          "results_version": 1
+        },
+        {
+          "stage": "11_evaluation",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T03:18:33+00:00",
+          "results_version": 1
+        }
+      ],
+      "summary": "steps/15_statistical_inference/summary.json"
+    },
+    {
+      "stage": "16_figures",
+      "title": "Publication figures (Fig01-Fig28, PNG + PDF + plotted data)",
+      "rq": [
+        "RQ0",
+        "RQ1",
+        "RQ2",
+        "RQ3",
+        "RQ4",
+        "RQ5",
+        "RQ6"
+      ],
+      "status": "ok",
+      "mode": "full",
+      "elapsed_s": 49.6,
+      "checks": {
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "depends_on": [
+        {
+          "stage": "10_leakage_audit_models",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T03:18:28+00:00",
+          "results_version": 1
+        },
+        {
+          "stage": "12_calibration",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T03:18:37+00:00",
+          "results_version": 1
+        },
+        {
+          "stage": "13_explainability",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T03:26:43+00:00",
+          "results_version": 1
+        },
+        {
+          "stage": "14_robustness",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T03:48:46+00:00",
+          "results_version": 1
+        },
+        {
+          "stage": "15_statistical_inference",
+          "status": "ok",
+          "mode": "full",
+          "finished": "2026-11-21T03:49:40+00:00",
+          "results_version": 1
+        }
+      ],
+      "summary": "steps/16_figures/summary.json"
+    }
+  ],
+  "files": [
+    {
+      "stage": "01_data_qc",
+      "path": "steps/01_data_qc/serie_procesada.parquet",
+      "description": "Processed hourly series (QC applied, u, v, Td, Tdep, missing masks) with split label; the only source of the series for every later stage",
+      "bytes": 5675489,
+      "sha256": "46902c042cd619cef9f7518b3606d9db021473b9c45b0e64309455b279accc27",
+      "rows": 70128,
+      "columns": [
+        "ts",
+        "split",
+        "TT",
+        "HR",
+        "RR",
+        "PP",
+        "FF",
+        "DD",
+        "u",
+        "v",
+        "Td",
+        "Tdep",
+        "falta_TT",
+        "falta_HR",
+        "falta_RR",
+        "falta_PP",
+        "falta_FF",
+        "falta_DD"
+      ]
+    },
+    {
+      "stage": "01_data_qc",
+      "path": "steps/01_data_qc/serie_meta.json",
+      "description": "Content hash of the processed series, verified by every stage that reads it",
+      "bytes": 372,
+      "sha256": "626cd6c2146805012caf70ab9241f8b16f07325df9208ea5642bfa6b653e52f3"
+    },
+    {
+      "stage": "01_data_qc",
+      "path": "steps/01_data_qc/qc_banderas_horarias.csv.gz",
+      "description": "Hourly QC flags (informative except out-of-range values, which become NaN)",
+      "bytes": 197541,
+      "sha256": "5f852929c4332968c08e99cdee5d592d7ebe52a1d8a511c80d43cc76e013184a",
+      "rows": 70128,
+      "columns": [
+        "ts",
+        "ts_insertada",
+        "apagon_registrador",
+        "fuera_limite_TT",
+        "fuera_limite_HR",
+        "fuera_limite_RR",
+        "fuera_limite_PP",
+        "fuera_limite_FF",
+        "fuera_limite_DD",
+        "paso_TT",
+        "paso_TT_con_lluvia",
+        "pico_TT_bilateral",
+        "plano_TT",
+        "HR_muy_baja",
+        "RR_extrema",
+        "RR_resolucion_atipica",
+        "calma"
+      ]
+    },
+    {
+      "stage": "01_data_qc",
+      "path": "steps/01_data_qc/qc_huecos_TT.csv",
+      "description": "Runs of missing TT: start, end, hours",
+      "bytes": 4360,
+      "sha256": "c02d8c64b348a37a8911016431e1985fe673168e307302c10da7b4646416dde2",
+      "rows": 103,
+      "columns": [
+        "inicio",
+        "fin",
+        "horas"
+      ]
+    },
+    {
+      "stage": "01_data_qc",
+      "path": "steps/01_data_qc/qc_resumen.json",
+      "description": "Raw-grid audit, flag counts by year, time-zone check",
+      "bytes": 5353,
+      "sha256": "89045fce6183b1d566a503c7ca95ffac6c8b5ddaf736893e899050b89a8f5717"
+    },
+    {
+      "stage": "02_forecast_windows",
+      "path": "steps/02_forecast_windows/manifiesto_ventanas_validacion_corregido.csv",
+      "description": "Forecast windows of validacion_corregido: origin, last admissible observation, valid targets",
+      "bytes": 1686,
+      "sha256": "4c6b768f46a1cb99d9612ef78bb3f71eab303aaa4cc800a2d56c07d017e7e4e7",
+      "rows": 12,
+      "columns": [
+        "calendario",
+        "split",
+        "ventana_k",
+        "id_ventana",
+        "origen_t0",
+        "ultima_obs_permitida",
+        "fecha_valida_h1",
+        "fecha_valida_hH",
+        "n_horas",
+        "n_objetivo_valido",
+        "n_objetivo_faltante",
+        "contexto_inicio",
+        "n_contexto_faltante_TT",
+        "solape_con_ventanas_previas_h"
+      ]
+    },
+    {
+      "stage": "02_forecast_windows",
+      "path": "steps/02_forecast_windows/manifiesto_horizontes_validacion_corregido.csv.gz",
+      "description": "One row per (window, lead time) of validacion_corregido, with lead-time band",
+      "bytes": 42085,
+      "sha256": "bd9c213ebaa9a5a9b6102254b80dd94f41b7d7c06a6da8251e0699f9577b118a",
+      "rows": 8640,
+      "columns": [
+        "calendario",
+        "split",
+        "ventana_k",
+        "origen_t0",
+        "h",
+        "fecha_valida",
+        "tramo",
+        "y_disponible"
+      ]
+    },
+    {
+      "stage": "02_forecast_windows",
+      "path": "steps/02_forecast_windows/manifiesto_ventanas_prueba_corregido.csv",
+      "description": "Forecast windows of prueba_corregido: origin, last admissible observation, valid targets",
+      "bytes": 1637,
+      "sha256": "52fd78c7eba9c03bcda98d4c1d6c84726457ae1fc3d6b8718307f0bfe809c84f",
+      "rows": 12,
+      "columns": [
+        "calendario",
+        "split",
+        "ventana_k",
+        "id_ventana",
+        "origen_t0",
+        "ultima_obs_permitida",
+        "fecha_valida_h1",
+        "fecha_valida_hH",
+        "n_horas",
+        "n_objetivo_valido",
+        "n_objetivo_faltante",
+        "contexto_inicio",
+        "n_contexto_faltante_TT",
+        "solape_con_ventanas_previas_h"
+      ]
+    },
+    {
+      "stage": "02_forecast_windows",
+      "path": "steps/02_forecast_windows/manifiesto_horizontes_prueba_corregido.csv.gz",
+      "description": "One row per (window, lead time) of prueba_corregido, with lead-time band",
+      "bytes": 41592,
+      "sha256": "1184c352764e04d5c1416b6ec6b66dca2f04ee55703bc2de28f7d1be616daf2e",
+      "rows": 8640,
+      "columns": [
+        "calendario",
+        "split",
+        "ventana_k",
+        "origen_t0",
+        "h",
+        "fecha_valida",
+        "tramo",
+        "y_disponible"
+      ]
+    },
+    {
+      "stage": "02_forecast_windows",
+      "path": "steps/02_forecast_windows/manifiesto_ventanas_prueba_original.csv",
+      "description": "Forecast windows of prueba_original: origin, last admissible observation, valid targets",
+      "bytes": 1626,
+      "sha256": "34fe5abb33a730a5a2a58682c7bd2ae8613709b05a8b21853e3de776e2f770bb",
+      "rows": 12,
+      "columns": [
+        "calendario",
+        "split",
+        "ventana_k",
+        "id_ventana",
+        "origen_t0",
+        "ultima_obs_permitida",
+        "fecha_valida_h1",
+        "fecha_valida_hH",
+        "n_horas",
+        "n_objetivo_valido",
+        "n_objetivo_faltante",
+        "contexto_inicio",
+        "n_contexto_faltante_TT",
+        "solape_con_ventanas_previas_h"
+      ]
+    },
+    {
+      "stage": "02_forecast_windows",
+      "path": "steps/02_forecast_windows/manifiesto_horizontes_prueba_original.csv.gz",
+      "description": "One row per (window, lead time) of prueba_original, with lead-time band",
+      "bytes": 42020,
+      "sha256": "f901bea90789a9aff4be0f6d5649f1cc74baf1872c2e2ccd4549bb46038c221e",
+      "rows": 8640,
+      "columns": [
+        "calendario",
+        "split",
+        "ventana_k",
+        "origen_t0",
+        "h",
+        "fecha_valida",
+        "tramo",
+        "y_disponible"
+      ]
+    },
+    {
+      "stage": "02_forecast_windows",
+      "path": "steps/02_forecast_windows/manifiesto_cobertura.json",
+      "description": "Coverage of each calendar",
+      "bytes": 1375,
+      "sha256": "630e04468781059de2e1fb5179a098cac0e6720f2a8c569d019ae92886b471d4"
+    },
+    {
+      "stage": "02_forecast_windows",
+      "path": "steps/02_forecast_windows/manifiesto_hashes.json",
+      "description": "Content hashes of the manifests; later stages rebuild and verify them",
+      "bytes": 600,
+      "sha256": "649154e0b9f92ebf685835e4eed29c3025350e5b85c4ab0858715af9259a3565"
+    },
+    {
+      "stage": "03_training_artifacts",
+      "path": "steps/03_training_artifacts/artefactos_entrenamiento.json",
+      "description": "Training-only month-hour climatologies, counts, MASE scale and their hash",
+      "bytes": 67254,
+      "sha256": "bbf398f3accac2b70e5bee4bda978e929e6318f056db1e1b9a3b01a1ae0baae1"
+    },
+    {
+      "stage": "03_training_artifacts",
+      "path": "steps/03_training_artifacts/climatologia_mes_hora.csv",
+      "description": "Month-hour climatology of each variable (training block), long format",
+      "bytes": 61322,
+      "sha256": "72213edde3dcf5ad09c297aee56ffc026b4a93cd738206eb2e7b52d23fad6c83",
+      "rows": 2016,
+      "columns": [
+        "variable",
+        "mes",
+        "hora",
+        "climatologia",
+        "n"
+      ]
+    },
+    {
+      "stage": "04_operational_audit",
+      "path": "steps/04_operational_audit/predicciones_referencias.parquet",
+      "description": "Reference forecasts (month-hour climatology, daily persistence): one row per model, set, window and lead time, with observation y and forecast yhat",
+      "bytes": 442487,
+      "sha256": "e38d404e2757954f38d143fd73cf0468e74e4db0bee0f6ed06c8f0fae50a88fc",
+      "rows": 51840,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "calendario",
+        "split",
+        "ventana_k",
+        "origen_t0",
+        "h",
+        "tramo",
+        "fecha_valida",
+        "y",
+        "yhat"
+      ]
+    },
+    {
+      "stage": "04_operational_audit",
+      "path": "steps/04_operational_audit/metricas_referencias.csv",
+      "description": "Reference metrics by set and lead-time band",
+      "bytes": 4606,
+      "sha256": "5cffeef73a63feb5ee6c397de9846c4db1594b79053ed7bcba031b2b05049082",
+      "rows": 36,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "tramo",
+        "n",
+        "MAE",
+        "RMSE",
+        "MBE",
+        "MASE"
+      ]
+    },
+    {
+      "stage": "04_operational_audit",
+      "path": "steps/04_operational_audit/test_antifuga_referencias.csv",
+      "description": "Anti-leakage test detail: model, context mode, origin, corruption, identical?, max |Δ|",
+      "bytes": 61707,
+      "sha256": "dc303f14d9e2ae6921bcdf1ffc0af3feaac02e4873256f8b560bd7b53e58db61",
+      "rows": 660,
+      "columns": [
+        "modelo",
+        "modo_contexto",
+        "split",
+        "origen_t0",
+        "corrupcion",
+        "predicciones_identicas",
+        "max_abs_dif",
+        "n_h_distintas",
+        "prefijo_procesado_identico",
+        "n_pred_nan"
+      ]
+    },
+    {
+      "stage": "05_trees_benchmark",
+      "path": "steps/05_trees_benchmark/predicciones_arboles.parquet",
+      "description": "Tree forecasts, main configuration: model, set, window, lead time, y, yhat",
+      "bytes": 1311576,
+      "sha256": "799cd2863ce093d7c988f5399d7dfc5e897f4a90c62942ba2e935554837bb74b",
+      "rows": 103680,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "calendario",
+        "split",
+        "ventana_k",
+        "origen_t0",
+        "h",
+        "tramo",
+        "fecha_valida",
+        "y",
+        "yhat"
+      ]
+    },
+    {
+      "stage": "05_trees_benchmark",
+      "path": "steps/05_trees_benchmark/metricas_arboles.csv",
+      "description": "Tree-model metrics by set and lead-time band",
+      "bytes": 9654,
+      "sha256": "9b1e2909fb24cf67b4e2430696177fda1363c3155d8696de130feaee9432aef4",
+      "rows": 72,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "tramo",
+        "n",
+        "MAE",
+        "RMSE",
+        "MBE",
+        "MASE"
+      ]
+    },
+    {
+      "stage": "05_trees_benchmark",
+      "path": "steps/05_trees_benchmark/resumen_matriz_entrenamiento.json",
+      "description": "Training-matrix summary: origins, rows, last valid time (input of the model cache key)",
+      "bytes": 382,
+      "sha256": "fe6aef1559bf0e8f0d9c003dcc0dd850a17319f3ab86cd9a84c9d533ec98de30"
+    },
+    {
+      "stage": "05_trees_benchmark",
+      "path": "steps/05_trees_benchmark/modelos_entrenados.csv",
+      "description": "Trained or cached tree models and their checks",
+      "bytes": 1115,
+      "sha256": "4138f82dcd5c15ced487004c69d550cd79d5aa3e0d2b100dd035d7f994bf58c4",
+      "rows": 4,
+      "columns": [
+        "modelo",
+        "familia",
+        "clave_cache",
+        "n_columnas",
+        "n_filas",
+        "origen",
+        "segundos_entrenamiento",
+        "roundtrip_identico",
+        "hiperparametros"
+      ]
+    },
+    {
+      "stage": "05_trees_benchmark",
+      "path": "steps/05_trees_benchmark/importancia_LightGBM_principal.csv",
+      "description": "LightGBM gain and split importance (descriptive)",
+      "bytes": 5612,
+      "sha256": "33d20993e5ca6b6db5196dd899755e68e43c7060e7ad29321da999e2e4c7585b",
+      "rows": 75,
+      "columns": [
+        "variable",
+        "ganancia",
+        "divisiones",
+        "ganancia_rel",
+        "tipo",
+        "factor"
+      ]
+    },
+    {
+      "stage": "05_trees_benchmark",
+      "path": "steps/05_trees_benchmark/hiperparametros.csv",
+      "description": "Hyperparameters and their source",
+      "bytes": 1098,
+      "sha256": "fbeba48ef0fbd78774366e2c6654e86eeadac6cd1310943462a999c6eff8d5bb",
+      "rows": 23,
+      "columns": [
+        "familia",
+        "parametro",
+        "valor",
+        "fuente"
+      ]
+    },
+    {
+      "stage": "05_trees_benchmark",
+      "path": "steps/05_trees_benchmark/diccionario_variables.csv",
+      "description": "Every predictor: type, factor, in the main configuration?",
+      "bytes": 6999,
+      "sha256": "2cea4a9df7d68d67e9beb94fe0c85a8125bebfc3647a8f62b214cc9eca959c0c",
+      "rows": 95,
+      "columns": [
+        "columna",
+        "variable",
+        "tipo",
+        "referencia",
+        "ventana_h",
+        "factor",
+        "causal_C0",
+        "en_config_principal"
+      ]
+    },
+    {
+      "stage": "06_ablation_anomaly_tdep",
+      "path": "steps/06_ablation_anomaly_tdep/predicciones_ablacion.parquet",
+      "description": "Forecasts of the eight ablation configurations",
+      "bytes": 2149688,
+      "sha256": "fb7e553fe9e8346369a4d008567383a9a22e3c1b55cfe8862b7e88ed5e2c5b28",
+      "rows": 207360,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "calendario",
+        "split",
+        "ventana_k",
+        "origen_t0",
+        "h",
+        "tramo",
+        "fecha_valida",
+        "y",
+        "yhat"
+      ]
+    },
+    {
+      "stage": "06_ablation_anomaly_tdep",
+      "path": "steps/06_ablation_anomaly_tdep/metricas_ablacion.csv",
+      "description": "Ablation metrics by set and lead-time band",
+      "bytes": 19084,
+      "sha256": "dd058d8b98daa12a4159a87685e232fdd6265c20ceddd24769d3881bcf669ef0",
+      "rows": 144,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "tramo",
+        "n",
+        "MAE",
+        "RMSE",
+        "MBE",
+        "MASE"
+      ]
+    },
+    {
+      "stage": "06_ablation_anomaly_tdep",
+      "path": "steps/06_ablation_anomaly_tdep/ablacion_2x2x2_mae.csv",
+      "description": "MAE of each configuration (rows: wind, T_dep, target) by set|band (columns)",
+      "bytes": 3551,
+      "sha256": "11afe4f8da15459274bf24b3e89be3874e4e7e3d3f61a12aa745c3dc226e6730",
+      "rows": 8,
+      "columns": [
+        "viento",
+        "Tdep",
+        "objetivo",
+        "modelo",
+        "validacion_corregido|global",
+        "validacion_corregido|001-024",
+        "validacion_corregido|025-072",
+        "validacion_corregido|073-168",
+        "validacion_corregido|169-336",
+        "validacion_corregido|337-720",
+        "prueba_corregido|global",
+        "prueba_corregido|001-024",
+        "prueba_corregido|025-072",
+        "prueba_corregido|073-168",
+        "prueba_corregido|169-336",
+        "prueba_corregido|337-720",
+        "prueba_original|global",
+        "prueba_original|001-024",
+        "prueba_original|025-072",
+        "prueba_original|073-168",
+        "prueba_original|169-336",
+        "prueba_original|337-720"
+      ]
+    },
+    {
+      "stage": "06_ablation_anomaly_tdep",
+      "path": "steps/06_ablation_anomaly_tdep/ablacion_efectos_factoriales.csv",
+      "description": "Yates effects A (wind), B (T_dep), C (anomaly) and interactions, by set and band; effect = mean MAE at '+' minus mean MAE at '-'",
+      "bytes": 3638,
+      "sha256": "97a7c7dfa102c2bae4efa948d8a93e26e2b3b12fcdc488cd14128770e8a69547",
+      "rows": 18,
+      "columns": [
+        "conjunto",
+        "tramo",
+        "MAE_medio",
+        "A_viento",
+        "B_Tdep",
+        "C_anomalia",
+        "AB",
+        "AC",
+        "BC",
+        "ABC"
+      ]
+    },
+    {
+      "stage": "06_ablation_anomaly_tdep",
+      "path": "steps/06_ablation_anomaly_tdep/modelos_entrenados.csv",
+      "description": "Trained or cached ablation models and their checks",
+      "bytes": 2367,
+      "sha256": "aa0b52a02d700d882dd92c0b89d63122f231604d5df8d77a90e9f9cdd62426e2",
+      "rows": 8,
+      "columns": [
+        "modelo",
+        "familia",
+        "clave_cache",
+        "n_columnas",
+        "n_filas",
+        "origen",
+        "segundos_entrenamiento",
+        "roundtrip_identico",
+        "hiperparametros"
+      ]
+    },
+    {
+      "stage": "07_exogenous_availability",
+      "path": "steps/07_exogenous_availability/predicciones_exogenas.parquet",
+      "description": "Forecasts of P0, P1 (operational) and C1 (exogenous oracle, NOT operational)",
+      "bytes": 1056772,
+      "sha256": "ce1a338481423e384e9faf75bd9faff39678f494da19aef9046b860e24b29ff8",
+      "rows": 77760,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "calendario",
+        "split",
+        "ventana_k",
+        "origen_t0",
+        "h",
+        "tramo",
+        "fecha_valida",
+        "y",
+        "yhat"
+      ]
+    },
+    {
+      "stage": "07_exogenous_availability",
+      "path": "steps/07_exogenous_availability/metricas_exogenas.csv",
+      "description": "Metrics of P0, P1, P2 (main) and C1 by set and band",
+      "bytes": 9600,
+      "sha256": "1c3df75ccc714c2dab52b59d2053b6317d1213527ca4856b9d62539c890307ca",
+      "rows": 72,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "tramo",
+        "n",
+        "MAE",
+        "RMSE",
+        "MBE",
+        "MASE"
+      ]
+    },
+    {
+      "stage": "07_exogenous_availability",
+      "path": "steps/07_exogenous_availability/precipitacion_P0_P1_P2.csv",
+      "description": "Rainfall-policy MAE and ΔMAE vs P2 by set and band",
+      "bytes": 8249,
+      "sha256": "e27f14608146635d9ceee163364e49eef52534eb4a3ed87b548d5345d1aeffc3",
+      "rows": 54,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "tramo",
+        "n",
+        "MAE",
+        "RMSE",
+        "MBE",
+        "MASE",
+        "politica_rr",
+        "delta_MAE_vs_P2"
+      ]
+    },
+    {
+      "stage": "07_exogenous_availability",
+      "path": "steps/07_exogenous_availability/precipitacion_ventanas_con_RR_faltante.csv",
+      "description": "Missing rainfall hours in the 720-h look-back of every window",
+      "bytes": 1260,
+      "sha256": "c761b7999646538dcb8898d66b6f4093238aa78bc0dc3f799a79d1eb0efc7078",
+      "rows": 36,
+      "columns": [
+        "conjunto",
+        "ventana_k",
+        "origen_t0",
+        "horas_RR_faltante_en_lookback"
+      ]
+    },
+    {
+      "stage": "07_exogenous_availability",
+      "path": "steps/07_exogenous_availability/modelos_entrenados.csv",
+      "description": "Trained or cached models of this stage and their checks",
+      "bytes": 1240,
+      "sha256": "2579005b808e2a1a59d84512214c7bc7ba02b114ec2a5268f328d955c5f2d6c3",
+      "rows": 4,
+      "columns": [
+        "modelo",
+        "familia",
+        "clave_cache",
+        "n_columnas",
+        "n_filas",
+        "origen",
+        "segundos_entrenamiento",
+        "roundtrip_identico",
+        "hiperparametros"
+      ]
+    },
+    {
+      "stage": "08_lstm",
+      "path": "steps/08_lstm/predicciones_lstm.parquet",
+      "description": "LSTM forecasts (point; quantile columns empty)",
+      "bytes": 574316,
+      "sha256": "8544c3e6643cd70319843eb09e1ae3b32610e708f31f748e436b7fc45eaabe33",
+      "rows": 25920,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "calendario",
+        "split",
+        "ventana_k",
+        "origen_t0",
+        "h",
+        "tramo",
+        "fecha_valida",
+        "y",
+        "yhat",
+        "q10",
+        "q50",
+        "q90"
+      ]
+    },
+    {
+      "stage": "08_lstm",
+      "path": "steps/08_lstm/metricas_lstm.csv",
+      "description": "LSTM metrics by set and lead-time band",
+      "bytes": 2052,
+      "sha256": "bc78901bdef215b5162c5f28082c9dd4df61d9541d92e7531ade73712e97e7df",
+      "rows": 18,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "tramo",
+        "n",
+        "MAE",
+        "RMSE",
+        "MBE",
+        "MASE"
+      ]
+    },
+    {
+      "stage": "08_lstm",
+      "path": "steps/08_lstm/escalado_entrenamiento.json",
+      "description": "Training-only network scaler (means, standard deviations) and its hash",
+      "bytes": 1071,
+      "sha256": "60464435c492423038e7f9d113443ab4726b05d1d2b6bede05464360109d2be5"
+    },
+    {
+      "stage": "08_lstm",
+      "path": "steps/08_lstm/historial_entrenamiento.csv",
+      "description": "Training loss, validation loss and validation MAE per epoch",
+      "bytes": 2449,
+      "sha256": "fd94eea94b1a5f390a201b91ca3625f6fb471e8fa4c0c233feefb4f181318619",
+      "rows": 35,
+      "columns": [
+        "epoca",
+        "perdida_ent",
+        "perdida_val",
+        "MAE_val_C",
+        "segundos",
+        "modelo"
+      ]
+    },
+    {
+      "stage": "08_lstm",
+      "path": "steps/08_lstm/redes_entrenadas.csv",
+      "description": "Trained network: selected epoch, parameters, seconds, device, cache key",
+      "bytes": 269,
+      "sha256": "aad55945755f8d1c08f2e746e3b900d0565cbedfb7f23455a13bd345806108c9",
+      "rows": 1,
+      "columns": [
+        "modelo",
+        "rol",
+        "origen",
+        "mejor_epoca",
+        "mejor_perdida_val",
+        "n_parametros",
+        "segundos_entrenamiento",
+        "lr",
+        "epocas",
+        "lote",
+        "dispositivo",
+        "clave_cache"
+      ]
+    },
+    {
+      "stage": "09_tft",
+      "path": "steps/09_tft/predicciones_tft.parquet",
+      "description": "TFT forecasts: yhat = P50, plus q10, q50, q90",
+      "bytes": 2356548,
+      "sha256": "e95f1b3d8c380e53b2922bb2c2d841ca1a349277b90a2899be94a3f5d36ca9c0",
+      "rows": 51840,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "calendario",
+        "split",
+        "ventana_k",
+        "origen_t0",
+        "h",
+        "tramo",
+        "fecha_valida",
+        "y",
+        "yhat",
+        "q10",
+        "q50",
+        "q90"
+      ]
+    },
+    {
+      "stage": "09_tft",
+      "path": "steps/09_tft/metricas_tft.csv",
+      "description": "TFT point metrics (P50) by set and lead-time band",
+      "bytes": 4166,
+      "sha256": "9666d5ece15f5443f88f1500adca5ec6146631e36f5734d20c60eaaf562ec397",
+      "rows": 36,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "tramo",
+        "n",
+        "MAE",
+        "RMSE",
+        "MBE",
+        "MASE"
+      ]
+    },
+    {
+      "stage": "09_tft",
+      "path": "steps/09_tft/metricas_probabilisticas_TFT.csv",
+      "description": "PICP (nominal 0.80), MPIW, shares below P10 / above P90, quantile loss, by set and band",
+      "bytes": 7139,
+      "sha256": "797aa87a7df86752c5cb6711d97ed27bf27c5b7440ca247990ad7c6043302099",
+      "rows": 36,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "tramo",
+        "n",
+        "nominal_P10_P90",
+        "PICP",
+        "MPIW",
+        "frac_bajo_P10",
+        "frac_sobre_P90",
+        "QL_q10",
+        "QL_q50",
+        "QL_q90",
+        "QL_media"
+      ]
+    },
+    {
+      "stage": "09_tft",
+      "path": "steps/09_tft/historial_entrenamiento.csv",
+      "description": "Training loss, validation loss and validation MAE per epoch",
+      "bytes": 2250,
+      "sha256": "651c04d1aefb4cf24715c89a36506411a226bdc2d0fdbab6af5610325f485533",
+      "rows": 30,
+      "columns": [
+        "epoca",
+        "perdida_ent",
+        "perdida_val",
+        "MAE_val_C",
+        "segundos",
+        "modelo"
+      ]
+    },
+    {
+      "stage": "09_tft",
+      "path": "steps/09_tft/redes_entrenadas.csv",
+      "description": "Trained networks: selected epoch, parameters, seconds, device, cache key",
+      "bytes": 423,
+      "sha256": "07c588a8aa11a8763a1ba8ffb4ac7db41ad2649babed9034f355ced76cc6b737",
+      "rows": 2,
+      "columns": [
+        "modelo",
+        "rol",
+        "origen",
+        "mejor_epoca",
+        "mejor_perdida_val",
+        "n_parametros",
+        "segundos_entrenamiento",
+        "lr",
+        "epocas",
+        "lote",
+        "dispositivo",
+        "clave_cache"
+      ]
+    },
+    {
+      "stage": "09_tft",
+      "path": "steps/09_tft/tft_pesos_seleccion_variables.csv",
+      "description": "Mean variable-selection weights of the TFT encoder and decoder (descriptive)",
+      "bytes": 1598,
+      "sha256": "b84e79441ca94daa4ec9c4f45d3f3f90e819728667386aa1a2bf259042108f46",
+      "rows": 40,
+      "columns": [
+        "variable",
+        "peso_medio",
+        "bloque",
+        "modelo"
+      ]
+    },
+    {
+      "stage": "09_tft",
+      "path": "steps/09_tft/tft_atencion_por_rezago.csv",
+      "description": "Mean TFT attention by lag before the origin (descriptive)",
+      "bytes": 17683,
+      "sha256": "cc9734af5f9503c087e2a8df923b1bbfc2a4b2ad95dfb2bda53e447c6547203c",
+      "rows": 720,
+      "columns": [
+        "rezago_h",
+        "atencion_media",
+        "modelo"
+      ]
+    },
+    {
+      "stage": "10_leakage_audit_models",
+      "path": "steps/10_leakage_audit_models/test_antifuga_modelos.csv",
+      "description": "Anti-leakage detail: model, context mode, origin, corruption, identical?, max |Δ|",
+      "bytes": 115162,
+      "sha256": "cd014022f8a29171053b899942b0a2468f06263c0e1fdbbb5175f59d7942b6f6",
+      "rows": 1320,
+      "columns": [
+        "modelo",
+        "modo_contexto",
+        "split",
+        "origen_t0",
+        "corrupcion",
+        "predicciones_identicas",
+        "max_abs_dif",
+        "n_h_distintas",
+        "prefijo_procesado_identico",
+        "n_pred_nan"
+      ]
+    },
+    {
+      "stage": "10_leakage_audit_models",
+      "path": "steps/10_leakage_audit_models/resumen_antifuga.csv",
+      "description": "Anti-leakage verdict per model",
+      "bytes": 456,
+      "sha256": "ad5cbc252cd061016705d4b1a78da41cf1236269f1ece4847e7ac3897cf27950",
+      "rows": 8,
+      "columns": [
+        "modelo",
+        "modo_contexto",
+        "casos",
+        "identicos",
+        "esperado",
+        "veredicto"
+      ]
+    },
+    {
+      "stage": "11_evaluation",
+      "path": "steps/11_evaluation/predicciones_combinadas.parquet",
+      "description": "Every forecast: model, set, window, lead time, valid time, y, yhat, q10/q50/q90 (TFT only)",
+      "bytes": 6353197,
+      "sha256": "945982e4c0b2c8042f799125ceb0aa8b9822eb94e0e2e2aa8ffececd63645f92",
+      "rows": 492480,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "calendario",
+        "split",
+        "ventana_k",
+        "origen_t0",
+        "h",
+        "tramo",
+        "fecha_valida",
+        "y",
+        "yhat",
+        "q10",
+        "q50",
+        "q90"
+      ]
+    },
+    {
+      "stage": "11_evaluation",
+      "path": "steps/11_evaluation/metricas_puntuales_todas.csv",
+      "description": "MAE, RMSE, MBE, MASE by model, set and band",
+      "bytes": 44178,
+      "sha256": "bc703848aa766d950c251210f06dbce6e86509c0d914059c00fe7d5d06b33582",
+      "rows": 342,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "tramo",
+        "n",
+        "MAE",
+        "RMSE",
+        "MBE",
+        "MASE"
+      ]
+    },
+    {
+      "stage": "11_evaluation",
+      "path": "steps/11_evaluation/mae_por_ventana_todas.csv",
+      "description": "MAE per model and forecast window",
+      "bytes": 49456,
+      "sha256": "a5f17e9044e303905a03082e9a4ba4bf41d41c50594c8ca07f71420aca260522",
+      "rows": 684,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "ventana_k",
+        "origen_t0",
+        "MAE"
+      ]
+    },
+    {
+      "stage": "11_evaluation",
+      "path": "steps/11_evaluation/tabla_comparativa_modelos.csv",
+      "description": "Main comparison: references, tree families, networks; C1 flagged as NOT operational",
+      "bytes": 25785,
+      "sha256": "db596c6cf1d10a7606f52be759dd57b2e9225b0773803262ddd2ee6b4a0d70ed",
+      "rows": 180,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "tramo",
+        "n",
+        "MAE",
+        "RMSE",
+        "MBE",
+        "MASE",
+        "escenario"
+      ]
+    },
+    {
+      "stage": "11_evaluation",
+      "path": "steps/11_evaluation/jerarquia_por_tramo.csv",
+      "description": "Operational models ranked by MAE in each lead-time band, with skill vs climatology",
+      "bytes": 17732,
+      "sha256": "7dc13fd16875c66d217144a03f6eda0087cba3d7ce10f89368363a6ee2f98ea7",
+      "rows": 162,
+      "columns": [
+        "conjunto",
+        "tramo",
+        "modelo",
+        "rango_MAE",
+        "MAE",
+        "habilidad_vs_climatologia",
+        "MBE",
+        "n"
+      ]
+    },
+    {
+      "stage": "11_evaluation",
+      "path": "steps/11_evaluation/reconciliacion_cifras_previas.csv",
+      "description": "Global MAE per set and difference with the previously reported figures",
+      "bytes": 2481,
+      "sha256": "6edd2d877fff5b707aeb6c4ecdb45e144646088b53421e621c9e8a82535edab5",
+      "rows": 14,
+      "columns": [
+        "modelo",
+        "descripcion",
+        "prueba_corregido",
+        "prueba_original",
+        "validacion_corregido",
+        "Δ_vs_1.1680_prueba_original",
+        "Δ_vs_1.4255_prueba_original",
+        "Δ_vs_1.2935_prueba_original"
+      ]
+    },
+    {
+      "stage": "12_calibration",
+      "path": "steps/12_calibration/cuantiles_residuales_validacion.csv",
+      "description": "Empirical residual quantiles r_q = quantile(y - yhat) per model and band, 2024 validation",
+      "bytes": 4009,
+      "sha256": "25f62496330de30d4397c3f51b4a2321bbb7b6817018d9f253ae593f9a81489f",
+      "rows": 45,
+      "columns": [
+        "modelo",
+        "tramo",
+        "r_q10",
+        "r_q50",
+        "r_q90",
+        "n_horas_validacion"
+      ]
+    },
+    {
+      "stage": "12_calibration",
+      "path": "steps/12_calibration/calibracion_metricas.csv",
+      "description": "PICP, MPIW, shares below P10 / above P90, quantile loss, with window-bootstrap 95 % CI",
+      "bytes": 113040,
+      "sha256": "7fd7f33093574fe7e04a795d0b3b7f8b9a38f157b28717e4facd25e8177d9d59",
+      "rows": 198,
+      "columns": [
+        "conjunto",
+        "modelo",
+        "modelo_nombre",
+        "tramo",
+        "n",
+        "nominal_PICP",
+        "PICP",
+        "PICP_IC_inf",
+        "PICP_IC_sup",
+        "MPIW",
+        "MPIW_IC_inf",
+        "MPIW_IC_sup",
+        "frac_bajo_P10",
+        "frac_bajo_P10_IC_inf",
+        "frac_bajo_P10_IC_sup",
+        "frac_sobre_P90",
+        "frac_sobre_P90_IC_inf",
+        "frac_sobre_P90_IC_sup",
+        "QL_q10",
+        "QL_q10_IC_inf",
+        "QL_q10_IC_sup",
+        "QL_q50",
+        "QL_q50_IC_inf",
+        "QL_q50_IC_sup",
+        "QL_q90",
+        "QL_q90_IC_inf",
+        "QL_q90_IC_sup",
+        "QL_media",
+        "QL_media_IC_inf",
+        "QL_media_IC_sup",
+        "nominal_dentro_IC",
+        "tipo"
+      ]
+    },
+    {
+      "stage": "12_calibration",
+      "path": "steps/12_calibration/jerarquia_calibracion.csv",
+      "description": "Calibration hierarchy: rank by mean quantile loss and by |PICP - 0.80|, per set and band",
+      "bytes": 34166,
+      "sha256": "5f568e8725b661a2960303291ae474fea82b808d21af636b2a1c758432f36aab",
+      "rows": 132,
+      "columns": [
+        "conjunto",
+        "tramo",
+        "modelo",
+        "modelo_nombre",
+        "tipo",
+        "rango_QL",
+        "QL_media",
+        "QL_media_IC_inf",
+        "QL_media_IC_sup",
+        "rango_desvio_PICP",
+        "PICP",
+        "PICP_IC_inf",
+        "PICP_IC_sup",
+        "desvio_PICP",
+        "nominal_dentro_IC",
+        "MPIW"
+      ]
+    },
+    {
+      "stage": "13_explainability",
+      "path": "steps/13_explainability/atribucion_redes_estabilidad.csv",
+      "description": "Network attributions recomputed with other training baselines and more samples: change of each group's share, Spearman correlation of the shares, same top group, share of the last 24 h",
+      "bytes": 2102,
+      "sha256": "9890b4300e66408b9f959b96358f3986854c2cba2a5dfb70f41ec4ca90fc8675",
+      "rows": 18,
+      "columns": [
+        "modelo",
+        "tramo",
+        "max_abs_dif_proporcion",
+        "spearman",
+        "mismo_grupo_principal",
+        "grupo_principal",
+        "proporcion_ult24h_run1",
+        "proporcion_ult24h_run2"
+      ]
+    },
+    {
+      "stage": "13_explainability",
+      "path": "steps/13_explainability/shap_importancia_arboles.csv",
+      "description": "Mean |SHAP| and mean SHAP (°C of anomaly) per tree model, feature and lead-time band",
+      "bytes": 197879,
+      "sha256": "f83bab4f661856fa7a455901af0b8358b3bf7c63c54b5a819f71ad2d3af75019",
+      "rows": 1800,
+      "columns": [
+        "modelo",
+        "tramo",
+        "columna",
+        "variable",
+        "grupo",
+        "rezago",
+        "media_abs_shap",
+        "media_shap",
+        "n_filas"
+      ]
+    },
+    {
+      "stage": "13_explainability",
+      "path": "steps/13_explainability/shap_grupos_arboles.csv",
+      "description": "Mean |sum of SHAP within an input group| and its share, per tree model and band",
+      "bytes": 19316,
+      "sha256": "6b86471a224d525c9370234a6519a6dca5861f2eefdfb19708e6d696c39444d8",
+      "rows": 216,
+      "columns": [
+        "modelo",
+        "tramo",
+        "grupo",
+        "media_abs_shap",
+        "n_filas",
+        "proporcion"
+      ]
+    },
+    {
+      "stage": "13_explainability",
+      "path": "steps/13_explainability/shap_rezagos_arboles.csv",
+      "description": "Same by look-back of the history features (1 h ... 169-360 h; known future)",
+      "bytes": 12412,
+      "sha256": "e3db7867d54e9c3f712b03209a3d76db84d23d897dd0c9565ebdfa4c1ce6ecb8",
+      "rows": 144,
+      "columns": [
+        "modelo",
+        "tramo",
+        "rezago",
+        "media_abs_shap",
+        "proporcion"
+      ]
+    },
+    {
+      "stage": "13_explainability",
+      "path": "steps/13_explainability/shap_aditividad_arboles.csv",
+      "description": "TreeSHAP base value and additivity error per model",
+      "bytes": 486,
+      "sha256": "3cc0366d987d27edc42a9dab21431a520c7529de66cefffe1094b0bdd5defded",
+      "rows": 4,
+      "columns": [
+        "modelo",
+        "max_abs_error_aditividad",
+        "filas",
+        "escala_salida_sd",
+        "valor_base_anomalia",
+        "filas_explicadas"
+      ]
+    },
+    {
+      "stage": "13_explainability",
+      "path": "steps/13_explainability/shap_valores_LightGBM.parquet",
+      "description": "Per-row SHAP values and feature values of the top features of the main LightGBM (test 2025)",
+      "bytes": 766193,
+      "sha256": "233b0cf7e399ba621e6bdaedd64bddd2cd4aaceba8ef7a424f2b442e5ed57d13",
+      "rows": 8640,
+      "columns": [
+        "ventana_k",
+        "origen_t0",
+        "h",
+        "shap|doy_cos",
+        "valor|doy_cos",
+        "shap|PP_med360",
+        "valor|PP_med360",
+        "shap|TT_anom_med360",
+        "valor|TT_anom_med360",
+        "shap|doy_sin",
+        "valor|doy_sin",
+        "shap|clim_TT",
+        "valor|clim_TT",
+        "shap|TT_anom_perfil_med7",
+        "valor|TT_anom_perfil_med7",
+        "shap|Tdep_med360",
+        "valor|Tdep_med360",
+        "shap|TT_anom_perfil_ult",
+        "valor|TT_anom_perfil_ult",
+        "shap|HR_med360",
+        "valor|HR_med360",
+        "shap|mes",
+        "valor|mes",
+        "shap|PP_med168",
+        "valor|PP_med168",
+        "shap|RR_P2_sum360",
+        "valor|RR_P2_sum360",
+        "shap|v_med360",
+        "valor|v_med360",
+        "shap|u_med360",
+        "valor|u_med360",
+        "shap|Tdep_med168",
+        "valor|Tdep_med168",
+        "shap|h",
+        "valor|h",
+        "shap|v_med168",
+        "valor|v_med168",
+        "shap|falta_RR_frac360",
+        "valor|falta_RR_frac360",
+        "shap|HR_med168",
+        "valor|HR_med168",
+        "shap|TT_anom_lag1",
+        "valor|TT_anom_lag1"
+      ]
+    },
+    {
+      "stage": "13_explainability",
+      "path": "steps/13_explainability/atribucion_redes_variables.csv",
+      "description": "Networks: mean |attribution| (°C) per input variable (summed over time) and band",
+      "bytes": 32468,
+      "sha256": "4be8d2aad6c5d03b9e483c393b7dfa403237218c1ca7c1a01d801516dfe63207",
+      "rows": 396,
+      "columns": [
+        "modelo",
+        "tramo",
+        "entrada",
+        "variable",
+        "grupo",
+        "media_abs_atribucion",
+        "media_atribucion"
+      ]
+    },
+    {
+      "stage": "13_explainability",
+      "path": "steps/13_explainability/atribucion_redes_grupos.csv",
+      "description": "Networks: attribution by input group and band, with share",
+      "bytes": 11434,
+      "sha256": "058b7823b03e2c05554f41d2bab6c34b6d0a1ea39f8fe3c20b813e74aad22301",
+      "rows": 180,
+      "columns": [
+        "modelo",
+        "tramo",
+        "grupo",
+        "media_abs_atribucion",
+        "proporcion"
+      ]
+    },
+    {
+      "stage": "13_explainability",
+      "path": "steps/13_explainability/atribucion_redes_rezagos.csv",
+      "description": "Networks: mean |attribution| of the history at each lag 1..360 h before the origin, per band",
+      "bytes": 463373,
+      "sha256": "3540959d79478026432ba3a40ce9220fb5960d9f20f840e8ba12d00c0d92b31a",
+      "rows": 6480,
+      "columns": [
+        "modelo",
+        "tramo",
+        "rezago_h",
+        "media_abs_atribucion",
+        "proporcion",
+        "bloque_rezago"
+      ]
+    },
+    {
+      "stage": "13_explainability",
+      "path": "steps/13_explainability/completitud_redes.csv",
+      "description": "Expected-gradient completeness: sum of attributions vs f(x) - E[f(baseline)] per window and band",
+      "bytes": 12478,
+      "sha256": "9e84f3b92ade3e89a3a207ff7cd4d990bcba9a67b2c6d5146def3def4fb7e9b2",
+      "rows": 216,
+      "columns": [
+        "modelo",
+        "ventana_k",
+        "tramo",
+        "suma_atribuciones",
+        "f_x_menos_E_f_base"
+      ]
+    },
+    {
+      "stage": "14_robustness",
+      "path": "steps/14_robustness/predicciones_origenes_diarios.parquet",
+      "description": "Forecasts of every operational model from every dense 2025 origin (y, yhat, q10/q50/q90 TFT)",
+      "bytes": 29350151,
+      "sha256": "e9705df2008baf353dee3610b01ab2e38362ccaa0a40ab519b3af12298cfd6be",
+      "rows": 2177280,
+      "columns": [
+        "modelo",
+        "origen_t0",
+        "h",
+        "tramo",
+        "fecha_valida",
+        "y",
+        "yhat",
+        "q10",
+        "q50",
+        "q90"
+      ]
+    },
+    {
+      "stage": "14_robustness",
+      "path": "steps/14_robustness/habilidad_origenes_diarios.csv",
+      "description": "MAE and skill vs climatology with 95 % moving-block-bootstrap CI and Holm p, per model and band",
+      "bytes": 9870,
+      "sha256": "a6a4098d364dcfe606682b148aaa590d4080d1249cee9b7c5f12697ee40a8231",
+      "rows": 48,
+      "columns": [
+        "subconjunto",
+        "tramo",
+        "modelo",
+        "modelo_nombre",
+        "n_origenes",
+        "MAE",
+        "MAE_IC_inf",
+        "MAE_IC_sup",
+        "habilidad",
+        "habilidad_IC_inf",
+        "habilidad_IC_sup",
+        "bloque_origenes",
+        "p_boot_habilidad",
+        "p_Holm_habilidad"
+      ]
+    },
+    {
+      "stage": "14_robustness",
+      "path": "steps/14_robustness/diferencias_origenes_diarios.csv",
+      "description": "LightGBM minus each model: ΔMAE, 95 % CI, two-sided bootstrap p and Holm (within band)",
+      "bytes": 8545,
+      "sha256": "3d8373bafe9efade6e325a297f2e1b8022a33b38af56cc9fdc98e87c50dd69b6",
+      "rows": 48,
+      "columns": [
+        "tramo",
+        "A",
+        "B",
+        "A_nombre",
+        "B_nombre",
+        "dMAE",
+        "IC_inf",
+        "IC_sup",
+        "bloque_origenes",
+        "p_boot",
+        "p_Holm"
+      ]
+    },
+    {
+      "stage": "14_robustness",
+      "path": "steps/14_robustness/habilidad_por_estacion.csv",
+      "description": "Skill vs climatology by season (origin month) and band; block bootstrap inside each contiguous run of the season",
+      "bytes": 29437,
+      "sha256": "d79d029a85ecc91fb2e7467fafd2764667cd6e05e7d910f88fcdb8b1fe8363c2",
+      "rows": 144,
+      "columns": [
+        "subconjunto",
+        "tramo",
+        "modelo",
+        "modelo_nombre",
+        "n_origenes",
+        "MAE",
+        "MAE_IC_inf",
+        "MAE_IC_sup",
+        "habilidad",
+        "habilidad_IC_inf",
+        "habilidad_IC_sup",
+        "bloque_origenes",
+        "p_boot_habilidad",
+        "p_Holm_habilidad"
+      ]
+    },
+    {
+      "stage": "14_robustness",
+      "path": "steps/14_robustness/sensibilidad_bloque.csv",
+      "description": "LightGBM minus each model (and each model's skill) for every block length of the sensitivity analysis",
+      "bytes": 35980,
+      "sha256": "df279064bbe4d120dc4f393189d9d028be735706bd093a63b2cbaa163032eba1",
+      "rows": 144,
+      "columns": [
+        "tramo",
+        "A",
+        "B",
+        "A_nombre",
+        "B_nombre",
+        "dMAE",
+        "IC_inf",
+        "IC_sup",
+        "bloque_origenes",
+        "p_boot",
+        "p_Holm",
+        "subconjunto",
+        "habilidad",
+        "habilidad_IC_inf",
+        "habilidad_IC_sup",
+        "p_Holm_habilidad"
+      ]
+    },
+    {
+      "stage": "14_robustness",
+      "path": "steps/14_robustness/cobertura_origenes_diarios.csv",
+      "description": "P10-P90 coverage, quantile loss and width on the dense origins (TFT native; point models with the 2024 residual quantiles of stage 12)",
+      "bytes": 12931,
+      "sha256": "35770e73a8ac6dd3af8b60cce6b4ad73401a2b30c435ec5701eabec8c6754833",
+      "rows": 66,
+      "columns": [
+        "tramo",
+        "modelo",
+        "modelo_nombre",
+        "n_origenes",
+        "PICP",
+        "PICP_IC_inf",
+        "PICP_IC_sup",
+        "QL_media",
+        "QL_IC_inf",
+        "QL_IC_sup",
+        "MPIW"
+      ]
+    },
+    {
+      "stage": "14_robustness",
+      "path": "steps/14_robustness/semillas_metricas.csv",
+      "description": "Test MAE per model, seed and band (seed 42 = main run)",
+      "bytes": 5793,
+      "sha256": "a84771717ec73fe4dbd3b305f149822502e7dfb8fa641352f18bf58249da9577",
+      "rows": 102,
+      "columns": [
+        "modelo",
+        "semilla",
+        "tramo",
+        "MAE",
+        "modelo_nombre"
+      ]
+    },
+    {
+      "stage": "14_robustness",
+      "path": "steps/14_robustness/semillas_resumen.csv",
+      "description": "Spread of test MAE across seeds and LightGBM comparison",
+      "bytes": 4020,
+      "sha256": "d948a1ae8365a34d2ca907648a0b680dfa3372a911b79a6582fab28d00798eee",
+      "rows": 24,
+      "columns": [
+        "modelo",
+        "modelo_nombre",
+        "tramo",
+        "n_semillas",
+        "MAE_min",
+        "MAE_max",
+        "MAE_media",
+        "MAE_sd",
+        "rango",
+        "MAE_LightGBM",
+        "LightGBM_mejor_en_todas",
+        "LightGBM_mejor_en_ninguna"
+      ]
+    },
+    {
+      "stage": "15_statistical_inference",
+      "path": "steps/15_statistical_inference/tables/T1_point_metrics_CI.csv",
+      "description": "MAE, RMSE, MBE, MASE with 95 % window-bootstrap CI, every model, set and band",
+      "bytes": 52444,
+      "sha256": "a46aabd8d1c0b3612c3070bf7cc8477f18134e4d9380344a34984a9bb5b2b9de",
+      "rows": 180,
+      "columns": [
+        "conjunto",
+        "modelo",
+        "modelo_nombre",
+        "tramo",
+        "n",
+        "MAE",
+        "MAE_IC_inf",
+        "MAE_IC_sup",
+        "RMSE",
+        "RMSE_IC_inf",
+        "RMSE_IC_sup",
+        "MBE",
+        "MBE_IC_inf",
+        "MBE_IC_sup",
+        "MASE",
+        "MASE_IC_inf",
+        "MASE_IC_sup"
+      ]
+    },
+    {
+      "stage": "15_statistical_inference",
+      "path": "steps/15_statistical_inference/tables/T2_TFT_probabilistic_CI.csv",
+      "description": "TFT PICP, MPIW, tails and quantile loss with 95 % CI",
+      "bytes": 18903,
+      "sha256": "e1aee9b46613101802ac0e7f584e97a13ed6555a4655ae64738eaa034335f5c2",
+      "rows": 36,
+      "columns": [
+        "conjunto",
+        "modelo",
+        "modelo_nombre",
+        "tramo",
+        "n",
+        "nominal_PICP",
+        "PICP",
+        "PICP_IC_inf",
+        "PICP_IC_sup",
+        "MPIW",
+        "MPIW_IC_inf",
+        "MPIW_IC_sup",
+        "frac_bajo_P10",
+        "frac_bajo_P10_IC_inf",
+        "frac_bajo_P10_IC_sup",
+        "frac_sobre_P90",
+        "frac_sobre_P90_IC_inf",
+        "frac_sobre_P90_IC_sup",
+        "QL_q10",
+        "QL_q10_IC_inf",
+        "QL_q10_IC_sup",
+        "QL_q50",
+        "QL_q50_IC_inf",
+        "QL_q50_IC_sup",
+        "QL_q90",
+        "QL_q90_IC_inf",
+        "QL_q90_IC_sup",
+        "QL_media",
+        "QL_media_IC_inf",
+        "QL_media_IC_sup",
+        "nominal_dentro_IC"
+      ]
+    },
+    {
+      "stage": "15_statistical_inference",
+      "path": "steps/15_statistical_inference/tables/T3_main_comparison.csv",
+      "description": "LightGBM vs TFT (and TFT lr 1e-3): DM-HLN, Wilcoxon, window and block bootstrap",
+      "bytes": 26320,
+      "sha256": "4f89c1595ff2c43a141531273435fd80dc8ae78fef9647fd28af606b2226bafd",
+      "rows": 36,
+      "columns": [
+        "conjunto",
+        "tramo",
+        "A",
+        "B",
+        "A_nombre",
+        "B_nombre",
+        "n_horas",
+        "MAE_A",
+        "MAE_B",
+        "dMAE",
+        "dMAE_pct",
+        "K",
+        "media_ventanas",
+        "DM",
+        "DM_HLN",
+        "p_DM_HLN",
+        "IC_t_inf",
+        "IC_t_sup",
+        "MDE_80",
+        "W",
+        "p_Wilcoxon",
+        "n_ventanas_A_mejor",
+        "n_ventanas_B_mejor",
+        "IC_cluster_inf",
+        "IC_cluster_sup",
+        "IC_ratio_cluster_inf",
+        "IC_ratio_cluster_sup",
+        "IC_cluster_excluye_0",
+        "IC_MBB24_inf",
+        "IC_MBB24_sup",
+        "IC_MBB24_excluye_0",
+        "IC_MBB72_inf",
+        "IC_MBB72_sup",
+        "IC_MBB72_excluye_0",
+        "IC_MBB168_inf",
+        "IC_MBB168_sup",
+        "IC_MBB168_excluye_0",
+        "familia",
+        "interpretacion"
+      ]
+    },
+    {
+      "stage": "15_statistical_inference",
+      "path": "steps/15_statistical_inference/tables/T4_secondary_comparisons.csv",
+      "description": "Secondary pairwise comparisons with Holm-adjusted p-values",
+      "bytes": 149131,
+      "sha256": "c558ea8c6caefd5a0284826327a76fb7108ebe6a0ca3a208adb5be6b713b7e3d",
+      "rows": 216,
+      "columns": [
+        "conjunto",
+        "tramo",
+        "A",
+        "B",
+        "A_nombre",
+        "B_nombre",
+        "n_horas",
+        "MAE_A",
+        "MAE_B",
+        "dMAE",
+        "dMAE_pct",
+        "K",
+        "media_ventanas",
+        "DM",
+        "DM_HLN",
+        "p_DM_HLN",
+        "IC_t_inf",
+        "IC_t_sup",
+        "MDE_80",
+        "W",
+        "p_Wilcoxon",
+        "n_ventanas_A_mejor",
+        "n_ventanas_B_mejor",
+        "IC_cluster_inf",
+        "IC_cluster_sup",
+        "IC_ratio_cluster_inf",
+        "IC_ratio_cluster_sup",
+        "IC_cluster_excluye_0",
+        "IC_MBB24_inf",
+        "IC_MBB24_sup",
+        "IC_MBB24_excluye_0",
+        "IC_MBB72_inf",
+        "IC_MBB72_sup",
+        "IC_MBB72_excluye_0",
+        "IC_MBB168_inf",
+        "IC_MBB168_sup",
+        "IC_MBB168_excluye_0",
+        "familia",
+        "p_Holm",
+        "inferencia",
+        "interpretacion"
+      ]
+    },
+    {
+      "stage": "15_statistical_inference",
+      "path": "steps/15_statistical_inference/tables/T5_ablation_effects_CI.csv",
+      "description": "2x2x2 ablation effects with 95 % CI, HLN test, Holm and MDE",
+      "bytes": 20569,
+      "sha256": "1b87a5b0e98cd4ae243c6cc791f7a02b15709a1032ff2dd0d3617f65754167cd",
+      "rows": 126,
+      "columns": [
+        "conjunto",
+        "tramo",
+        "efecto",
+        "estimacion",
+        "IC_inf",
+        "IC_sup",
+        "t_HLN",
+        "p_HLN",
+        "MDE_80",
+        "p_Holm"
+      ]
+    },
+    {
+      "stage": "15_statistical_inference",
+      "path": "steps/15_statistical_inference/tables/T6_precipitation_CI.csv",
+      "description": "Rainfall policy P0/P1 minus P2 with CI and Holm",
+      "bytes": 25486,
+      "sha256": "40c06dbeca52881188bdc49c8e4616bd3fed68b35e04d9ee3e132a666d1854c5",
+      "rows": 36,
+      "columns": [
+        "conjunto",
+        "tramo",
+        "A",
+        "B",
+        "A_nombre",
+        "B_nombre",
+        "n_horas",
+        "MAE_A",
+        "MAE_B",
+        "dMAE",
+        "dMAE_pct",
+        "K",
+        "media_ventanas",
+        "DM",
+        "DM_HLN",
+        "p_DM_HLN",
+        "IC_t_inf",
+        "IC_t_sup",
+        "MDE_80",
+        "W",
+        "p_Wilcoxon",
+        "n_ventanas_A_mejor",
+        "n_ventanas_B_mejor",
+        "IC_cluster_inf",
+        "IC_cluster_sup",
+        "IC_ratio_cluster_inf",
+        "IC_ratio_cluster_sup",
+        "IC_cluster_excluye_0",
+        "IC_MBB24_inf",
+        "IC_MBB24_sup",
+        "IC_MBB24_excluye_0",
+        "IC_MBB72_inf",
+        "IC_MBB72_sup",
+        "IC_MBB72_excluye_0",
+        "IC_MBB168_inf",
+        "IC_MBB168_sup",
+        "IC_MBB168_excluye_0",
+        "politica",
+        "p_Holm",
+        "interpretacion"
+      ]
+    },
+    {
+      "stage": "15_statistical_inference",
+      "path": "steps/15_statistical_inference/tables/T7_DM_HAC_bandwidth.csv",
+      "description": "Hourly DM statistic vs HAC bandwidth (why hourly tests overstate significance)",
+      "bytes": 74311,
+      "sha256": "9cb9f24fab916b75391b5d35dcf39969096690bb4c5419c76d155ee700879bda",
+      "rows": 1440,
+      "columns": [
+        "L",
+        "z_DM_HAC",
+        "p",
+        "B"
+      ]
+    },
+    {
+      "stage": "15_statistical_inference",
+      "path": "steps/15_statistical_inference/tables/T8_reconciliation.csv",
+      "description": "MAE on the original calendar vs the earlier figures",
+      "bytes": 3682,
+      "sha256": "7fc97abcd903462edc19eef821db8c2e53c96c4a2b96e21b963aa08b765e8cb2",
+      "rows": 10,
+      "columns": [
+        "conjunto",
+        "modelo",
+        "modelo_nombre",
+        "tramo",
+        "n",
+        "MAE",
+        "MAE_IC_inf",
+        "MAE_IC_sup",
+        "RMSE",
+        "RMSE_IC_inf",
+        "RMSE_IC_sup",
+        "MBE",
+        "MBE_IC_inf",
+        "MBE_IC_sup",
+        "MASE",
+        "MASE_IC_inf",
+        "MASE_IC_sup",
+        "dif_vs_1.1680",
+        "dif_vs_1.4255",
+        "dif_vs_1.2935"
+      ]
+    },
+    {
+      "stage": "15_statistical_inference",
+      "path": "steps/15_statistical_inference/tables/T00_index.csv",
+      "description": "Index of the inference tables",
+      "bytes": 952,
+      "sha256": "7cbf3d4d8596e7eb2514c6d1e62bfeed29d3202488e29004b101a646233eabd8",
+      "rows": 8,
+      "columns": [
+        "tabla",
+        "filas",
+        "archivo_csv",
+        "descripcion"
+      ]
+    },
+    {
+      "stage": "15_statistical_inference",
+      "path": "steps/15_statistical_inference/tables/T1_MAE_by_band_CI.tex",
+      "description": "LaTeX (booktabs) version of T1_MAE_by_band_CI",
+      "bytes": 2086,
+      "sha256": "ffd24602d8c8f5eb3866f5d6f7c7a712b4668eefd3787bcb379397a3ff976ee0"
+    },
+    {
+      "stage": "15_statistical_inference",
+      "path": "steps/15_statistical_inference/tables/T1b_RMSE_MBE_MASE.tex",
+      "description": "LaTeX (booktabs) version of T1b_RMSE_MBE_MASE",
+      "bytes": 917,
+      "sha256": "98547b147f38f33a70235f990f43fa106fd6236b0ff2643387ecb2908feef77b"
+    },
+    {
+      "stage": "15_statistical_inference",
+      "path": "steps/15_statistical_inference/tables/T2_TFT_probabilistic.tex",
+      "description": "LaTeX (booktabs) version of T2_TFT_probabilistic",
+      "bytes": 1850,
+      "sha256": "218072eec2c717e74bb2c350d874eba1425e0ed6c61403d8a678e4b5f6ae6a1f"
+    },
+    {
+      "stage": "15_statistical_inference",
+      "path": "steps/15_statistical_inference/tables/T3_LightGBM_vs_TFT.tex",
+      "description": "LaTeX (booktabs) version of T3_LightGBM_vs_TFT",
+      "bytes": 1689,
+      "sha256": "f07ea6d7d2638fd585555325566d0404269eaa2d71f3379e43dcca757444fe95"
+    },
+    {
+      "stage": "15_statistical_inference",
+      "path": "steps/15_statistical_inference/tables/T3b_LightGBM_vs_TFT_by_band.tex",
+      "description": "LaTeX (booktabs) version of T3b_LightGBM_vs_TFT_by_band",
+      "bytes": 1545,
+      "sha256": "6e59baaddd58497c9a7a9c041fa47f336477ccd02d59b9d19ef189286acd48fa"
+    },
+    {
+      "stage": "15_statistical_inference",
+      "path": "steps/15_statistical_inference/tables/T4_secondary_comparisons.tex",
+      "description": "LaTeX (booktabs) version of T4_secondary_comparisons",
+      "bytes": 1560,
+      "sha256": "505a68a16f9c3ef94cff8d73a2f9c1bafc4d5553400d174543b925185d3b816b"
+    },
+    {
+      "stage": "15_statistical_inference",
+      "path": "steps/15_statistical_inference/tables/T5_ablation_effects.tex",
+      "description": "LaTeX (booktabs) version of T5_ablation_effects",
+      "bytes": 1148,
+      "sha256": "1226fadf3601b1de0fd882aafb20d92d4ac524811a3f0d07e7de2c8bf5ed31e3"
+    },
+    {
+      "stage": "15_statistical_inference",
+      "path": "steps/15_statistical_inference/tables/T6_precipitation.tex",
+      "description": "LaTeX (booktabs) version of T6_precipitation",
+      "bytes": 923,
+      "sha256": "338875801e20360d4db97c644656663073e171eafbc04ce98f8a6b9c30bed264"
+    },
+    {
+      "stage": "15_statistical_inference",
+      "path": "steps/15_statistical_inference/tables/T7_DM_hourly_bandwidth.tex",
+      "description": "LaTeX (booktabs) version of T7_DM_hourly_bandwidth",
+      "bytes": 783,
+      "sha256": "33a9ed5fb73fc2d0190a4d91eb1c62c71974a8c2c3be2f04af8b9e594db103fd"
+    },
+    {
+      "stage": "15_statistical_inference",
+      "path": "steps/15_statistical_inference/tables/T8_reconciliation.tex",
+      "description": "LaTeX (booktabs) version of T8_reconciliation",
+      "bytes": 928,
+      "sha256": "eb28b8c2e8dadc2880ebba10caee103e6f4ca78a8a967c924daf3ff0e63b46f2"
+    },
+    {
+      "stage": "15_statistical_inference",
+      "path": "steps/15_statistical_inference/inferencia_meta.json",
+      "description": "Bootstrap replicates, block lengths, Newey-West bandwidth, MASE scale",
+      "bytes": 169,
+      "sha256": "db4839a5e903aea98a51709dc1a2e610bda5fa91217d482cceccb5b47ee8b075"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig01_series_and_split.pdf",
+      "description": "Fig01_series_and_split: figure (vector PDF) or booklet",
+      "bytes": 102048,
+      "sha256": "221030f35b64fd2c216b11b46afca8fde27de560a4502a1194e51987ab69065d"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig01_series_and_split.png",
+      "description": "Fig01_series_and_split: figure (PNG 300 dpi)",
+      "bytes": 310591,
+      "sha256": "4989fc401d398858b35cf9c2d6231a5cb8728c415a9981f60655346cd03a4514"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig01_series_and_split_data.csv",
+      "description": "Fig01_series_and_split_data: numbers drawn in the figure",
+      "bytes": 132379,
+      "sha256": "efba5314fcd00a0bc37f61b5f00036c0bc81ef6e14493cd17fea5d01d6625657"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig02_month_hour_climatology.pdf",
+      "description": "Fig02_month_hour_climatology: figure (vector PDF) or booklet",
+      "bytes": 26959,
+      "sha256": "5cf4d9a07935a7fe8f5de79c35613c9a81445b511376dbae876eadd869e90e52"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig02_month_hour_climatology.png",
+      "description": "Fig02_month_hour_climatology: figure (PNG 300 dpi)",
+      "bytes": 68541,
+      "sha256": "db5b44b26a0d1c95862789b799d226414902810a3df90ce2e708000731ecc0e8"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig02_month_hour_climatology_data.csv",
+      "description": "Fig02_month_hour_climatology_data: numbers drawn in the figure",
+      "bytes": 5365,
+      "sha256": "545ddd1984f35e74ce63e7eedb76a35dfe3fe065df7f552d7f04ba10b3742cc8"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig03_window_design.pdf",
+      "description": "Fig03_window_design: figure (vector PDF) or booklet",
+      "bytes": 25546,
+      "sha256": "5cbafbc013d2063d2be389408b040ac749823c8810c2ea4d146ee850186734e2"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig03_window_design.png",
+      "description": "Fig03_window_design: figure (PNG 300 dpi)",
+      "bytes": 144567,
+      "sha256": "fa6420c1e901e032347eec4b22fee83e2f6061c46955aa412a9e6b2c9384ca59"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig03_window_design_data.csv",
+      "description": "Fig03_window_design_data: numbers drawn in the figure",
+      "bytes": 1831,
+      "sha256": "cdcdcd8cedb488667fa173bf035e1842fcdbd3ed56064af2b67b42e305eeafc0"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig04_anti_leakage_test.pdf",
+      "description": "Fig04_anti_leakage_test: figure (vector PDF) or booklet",
+      "bytes": 30245,
+      "sha256": "3bb511095531f9d730c51f331a52051b133d3354d17bcd7264bd61dbebc78305"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig04_anti_leakage_test.png",
+      "description": "Fig04_anti_leakage_test: figure (PNG 300 dpi)",
+      "bytes": 263266,
+      "sha256": "595a08488ab0f187a1dc5ea2ff458fb84cf5ba0b562fa9caf98539db6dae261d"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig04_anti_leakage_test_data.csv",
+      "description": "Fig04_anti_leakage_test_data: numbers drawn in the figure",
+      "bytes": 2851,
+      "sha256": "433e1a3bc1320b9128e5427c21196ace34534bd59301647238ce94a93fcf2be3"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig05_MAE_by_lead_day.pdf",
+      "description": "Fig05_MAE_by_lead_day: figure (vector PDF) or booklet",
+      "bytes": 33051,
+      "sha256": "189804b1f25b231eef4e39d4bf0038cc1986d7a0445a5b0f7d4db5a4400c6575"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig05_MAE_by_lead_day.png",
+      "description": "Fig05_MAE_by_lead_day: figure (PNG 300 dpi)",
+      "bytes": 325460,
+      "sha256": "31d6bd363ad9f63b766d232fb2efeadb860cc293e391c622c11a03b0fd716ed6"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig05_MAE_by_lead_day_data.csv",
+      "description": "Fig05_MAE_by_lead_day_data: numbers drawn in the figure",
+      "bytes": 14497,
+      "sha256": "696acb1b914b73ebbe436abfdcb7763cacba3cf82dca5df4f1afd67cd01012e6"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig06_skill_vs_climatology.pdf",
+      "description": "Fig06_skill_vs_climatology: figure (vector PDF) or booklet",
+      "bytes": 31342,
+      "sha256": "08418d24eeba8308d61443e542afcf52525e4cf220e0f42466ba26566ef8e99e"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig06_skill_vs_climatology.png",
+      "description": "Fig06_skill_vs_climatology: figure (PNG 300 dpi)",
+      "bytes": 200628,
+      "sha256": "ee2c9b7a4832f41d228de69e2fbb696d24ad075319e7637d55ae98675024a005"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig06_skill_vs_climatology_data.csv",
+      "description": "Fig06_skill_vs_climatology_data: numbers drawn in the figure",
+      "bytes": 9824,
+      "sha256": "a9c553865d86ad8812b6c31e58e9cf026e54b0d16b7fc963cf7ecece6ed1875e"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig07_factorial_ablation.pdf",
+      "description": "Fig07_factorial_ablation: figure (vector PDF) or booklet",
+      "bytes": 31444,
+      "sha256": "266fb7ccd3d657798aa491905df60230071480321eb706e4525a1ddcb4d6c908"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig07_factorial_ablation.png",
+      "description": "Fig07_factorial_ablation: figure (PNG 300 dpi)",
+      "bytes": 279336,
+      "sha256": "ba69e19196c9d45b17b6f6cf92674d259eb880bb4d2bfe0385f88bae2653c48b"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig07_factorial_ablation_data.csv",
+      "description": "Fig07_factorial_ablation_data: numbers drawn in the figure",
+      "bytes": 3809,
+      "sha256": "2153ab90a2ddcba6dc11b013f2c5a13a0b238b1ecfdbcf3082c07c183d5e15cb"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig08_reconciliation_previous_figures.pdf",
+      "description": "Fig08_reconciliation_previous_figures: figure (vector PDF) or booklet",
+      "bytes": 26944,
+      "sha256": "c9377a2d5e15cf8c4bdf360e0c6416d862aa5c1c06df5efda929d7d20e5cce1d"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig08_reconciliation_previous_figures.png",
+      "description": "Fig08_reconciliation_previous_figures: figure (PNG 300 dpi)",
+      "bytes": 140511,
+      "sha256": "033345ff2b8e35a68ee2fd0207cf5895946b29904c4ed9339d0c7c89b9d58149"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig08_reconciliation_previous_figures_data.csv",
+      "description": "Fig08_reconciliation_previous_figures_data: numbers drawn in the figure",
+      "bytes": 580,
+      "sha256": "1e91c3f33a23812e48ed544a4689d407b982df58c4c8620cd40ea19559dd4101"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig09_precipitation_sensitivity.pdf",
+      "description": "Fig09_precipitation_sensitivity: figure (vector PDF) or booklet",
+      "bytes": 24074,
+      "sha256": "d81e0137155c70e55b5a49152ca1f1d928d51a124136c0ef2faff3c41dc6bd6e"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig09_precipitation_sensitivity.png",
+      "description": "Fig09_precipitation_sensitivity: figure (PNG 300 dpi)",
+      "bytes": 133556,
+      "sha256": "82b05c6a2b3bcb78a081e049f6878d50f0cabad9bbfe8b8c8a6e421123cac647"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig09_precipitation_sensitivity_data.csv",
+      "description": "Fig09_precipitation_sensitivity_data: numbers drawn in the figure",
+      "bytes": 8114,
+      "sha256": "fc96ff8ba47a7f1d3e5e5da8e5b3b2ef3a612a2c081c6dbe95fc567975342108"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig10_forecast_examples.pdf",
+      "description": "Fig10_forecast_examples: figure (vector PDF) or booklet",
+      "bytes": 42501,
+      "sha256": "e3995d206202bc6e1e20d95ddc9dfa38823c3d35041574f56e097b9985bcb0f0"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig10_forecast_examples.png",
+      "description": "Fig10_forecast_examples: figure (PNG 300 dpi)",
+      "bytes": 398841,
+      "sha256": "fe35440350db8d8cb62e63eb66eb81659a63f83c0befdce84ad898179911cb31"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig10_forecast_examples_data.csv",
+      "description": "Fig10_forecast_examples_data: numbers drawn in the figure",
+      "bytes": 502103,
+      "sha256": "f49d55f69c15621500c26bea815773d41a273ae730afca5cbba910b7ad1b7a8b"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig11_TFT_calibration.pdf",
+      "description": "Fig11_TFT_calibration: figure (vector PDF) or booklet",
+      "bytes": 25977,
+      "sha256": "856b857a5001b029503fc4754a74091df0bfc9c003fd80226c871cabc26ef79a"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig11_TFT_calibration.png",
+      "description": "Fig11_TFT_calibration: figure (PNG 300 dpi)",
+      "bytes": 160932,
+      "sha256": "2d16a5b106c33953d2fbee1bea47a3e2d3a8845c970fe62d952b86ee188d319a"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig11_TFT_calibration_data.csv",
+      "description": "Fig11_TFT_calibration_data: numbers drawn in the figure",
+      "bytes": 2412,
+      "sha256": "74c27dee754002156cb7db0c245cfa986428bfdcee1fcd4b73195eb30f9ea8a8"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig12_training_curves.pdf",
+      "description": "Fig12_training_curves: figure (vector PDF) or booklet",
+      "bytes": 23738,
+      "sha256": "b07bcd2cec8b1d78e05e8f6516dca7af799af965e2cca9b70eea20891f58bff9"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig12_training_curves.png",
+      "description": "Fig12_training_curves: figure (PNG 300 dpi)",
+      "bytes": 192495,
+      "sha256": "b70d72e9c2e41326eb2c553fb7ef89d08cd78c4088dd393134086274f25b0cd3"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig12_training_curves_data.csv",
+      "description": "Fig12_training_curves_data: numbers drawn in the figure",
+      "bytes": 4597,
+      "sha256": "a4cafd024cd9e05c24a690b41102810d351342b110d89f1cbb87b5e763887966"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig13_interpretability.pdf",
+      "description": "Fig13_interpretability: figure (vector PDF) or booklet",
+      "bytes": 28759,
+      "sha256": "0458ed96f6b50ef2a667e2df3e4c8e64519633f08ee345e34aeb8fd4c63f32a9"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig13_interpretability.png",
+      "description": "Fig13_interpretability: figure (PNG 300 dpi)",
+      "bytes": 240980,
+      "sha256": "c7262095e20dfa2d1aa869bbf2f11b0c284f9f8aa73203c76e205fb310199b8d"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig13_interpretability_data.csv",
+      "description": "Fig13_interpretability_data: numbers drawn in the figure",
+      "bytes": 29049,
+      "sha256": "8b21564ae3e0e71f90ccda6b72ca142bde77fbd6dad35490afd55fb92b273159"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig14_MAE_per_window.pdf",
+      "description": "Fig14_MAE_per_window: figure (vector PDF) or booklet",
+      "bytes": 25179,
+      "sha256": "f9c876842042c5d7b3110d1349b22f2a58c22eec6ec1d304800ee56a74d92471"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig14_MAE_per_window.png",
+      "description": "Fig14_MAE_per_window: figure (PNG 300 dpi)",
+      "bytes": 109050,
+      "sha256": "fab8b92a3e09e3ea2bc01837b580aed46e0ef68d6bd068f9327c1e5653b2ee90"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig14_MAE_per_window_data.csv",
+      "description": "Fig14_MAE_per_window_data: numbers drawn in the figure",
+      "bytes": 3003,
+      "sha256": "39219ffddb70468b508b4e5c0a33aa8e8b82a7d50539cc5e6fe2c14a59e5225a"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig15_LightGBM_vs_TFT.pdf",
+      "description": "Fig15_LightGBM_vs_TFT: figure (vector PDF) or booklet",
+      "bytes": 28127,
+      "sha256": "ec471e2c3acf1ce76ec69c0cff2158120e87ff863967bec071e1dac6de21cda8"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig15_LightGBM_vs_TFT.png",
+      "description": "Fig15_LightGBM_vs_TFT: figure (PNG 300 dpi)",
+      "bytes": 172446,
+      "sha256": "d55eab6ef3d6aa212f2238d31387815caee5656be00eb95b8b66fffc91429616"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig15_LightGBM_vs_TFT_data.csv",
+      "description": "Fig15_LightGBM_vs_TFT_data: numbers drawn in the figure",
+      "bytes": 9012,
+      "sha256": "809722503aaf12064b76126d72528f8db2c984c20cbc307048ba04c6cdb826a6"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig16_secondary_comparisons.pdf",
+      "description": "Fig16_secondary_comparisons: figure (vector PDF) or booklet",
+      "bytes": 24191,
+      "sha256": "494874bc12c32beeee91f9cc68c41f7b0da84046c7755a106bd74ab9e17e05c9"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig16_secondary_comparisons.png",
+      "description": "Fig16_secondary_comparisons: figure (PNG 300 dpi)",
+      "bytes": 208420,
+      "sha256": "07d12c699b1a33b769d3858691aa246ca93fdefc5eaab69f68b5a4d52dfb2d1f"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig16_secondary_comparisons_data.csv",
+      "description": "Fig16_secondary_comparisons_data: numbers drawn in the figure",
+      "bytes": 8802,
+      "sha256": "001957a153b3f92812762661510237815e40dbc1210709b8744d4571a7ed6c4b"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig17_window_differences.pdf",
+      "description": "Fig17_window_differences: figure (vector PDF) or booklet",
+      "bytes": 24464,
+      "sha256": "ccdc0dcb8237750de89eff69a6571731df25319e51502ea725db17a55b945f16"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig17_window_differences.png",
+      "description": "Fig17_window_differences: figure (PNG 300 dpi)",
+      "bytes": 103541,
+      "sha256": "99ed2a36e9c0bb1bc48cf1454a2ee22a6cf93d88e059b32de10fbaf2b5dbf66b"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig17_window_differences_data.csv",
+      "description": "Fig17_window_differences_data: numbers drawn in the figure",
+      "bytes": 1054,
+      "sha256": "62731d8f555ab0da67b6b0cc7e9a431c50ba87ac4b8c6b9b2b5c7292038bcd24"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig18_MAE_bands_CI.pdf",
+      "description": "Fig18_MAE_bands_CI: figure (vector PDF) or booklet",
+      "bytes": 24749,
+      "sha256": "6e926f63c3f133ffbcb187fdc1f0e3951f840357785c11850eb800cafc6a55bf"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig18_MAE_bands_CI.png",
+      "description": "Fig18_MAE_bands_CI: figure (PNG 300 dpi)",
+      "bytes": 101244,
+      "sha256": "f564b825ba05c8a9565e18b4ad25f920527119460d395b1a213da8741d8a45d9"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig18_MAE_bands_CI_data.csv",
+      "description": "Fig18_MAE_bands_CI_data: numbers drawn in the figure",
+      "bytes": 8459,
+      "sha256": "ceae86c58c4e84063fe0510762dbe726e2c1e3cef0f9cb23c136b8bd57320f22"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig19_TFT_probabilistic_CI.pdf",
+      "description": "Fig19_TFT_probabilistic_CI: figure (vector PDF) or booklet",
+      "bytes": 22653,
+      "sha256": "4fd36975424f027e17568e9070c8c865e5354a3118fc190a09e2199d41ad9672"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig19_TFT_probabilistic_CI.png",
+      "description": "Fig19_TFT_probabilistic_CI: figure (PNG 300 dpi)",
+      "bytes": 117744,
+      "sha256": "562f65348a904de4a350bc125bc98059181a77b560820981e69b132f0ee17653"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig19_TFT_probabilistic_CI_data.csv",
+      "description": "Fig19_TFT_probabilistic_CI_data: numbers drawn in the figure",
+      "bytes": 6452,
+      "sha256": "8c3e523ae4ea7ca4ac66040c5e0976b2bb71724d52185e49d4ab1d7b67730d82"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig20_DM_bandwidth.pdf",
+      "description": "Fig20_DM_bandwidth: figure (vector PDF) or booklet",
+      "bytes": 24620,
+      "sha256": "304f981602839c84cf642d0a3ce48bb8181d81e1d693f8f03269d361f84d5194"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig20_DM_bandwidth.png",
+      "description": "Fig20_DM_bandwidth: figure (PNG 300 dpi)",
+      "bytes": 114610,
+      "sha256": "fca87c765827c5514e7f030fcf965a5f4b60b3949ef31f9e210af668cb79a6c5"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig20_DM_bandwidth_data.csv",
+      "description": "Fig20_DM_bandwidth_data: numbers drawn in the figure",
+      "bytes": 72447,
+      "sha256": "9e5f5394fdd7ddcbf752e782f64eae390a3c0005ad2d501a88f1fc52a2e800b2"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig21_ablation_precipitation_CI.pdf",
+      "description": "Fig21_ablation_precipitation_CI: figure (vector PDF) or booklet",
+      "bytes": 26442,
+      "sha256": "5e94c49b1e6d720c86dd5a1c6dc89c1ab27cbc1adde74bb6f2777aec75e58926"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig21_ablation_precipitation_CI.png",
+      "description": "Fig21_ablation_precipitation_CI: figure (PNG 300 dpi)",
+      "bytes": 138377,
+      "sha256": "fc352763e495760420ee05349c3bac528b7a1d7c640b8fb63aad9874991e5291"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig21_ablation_precipitation_CI_data.csv",
+      "description": "Fig21_ablation_precipitation_CI_data: numbers drawn in the figure",
+      "bytes": 10255,
+      "sha256": "6dda7edf3ead4258262e24eecdcda9d6b5e3770bf12ab89cee47d878d3e02656"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig22_calibration_hierarchy.pdf",
+      "description": "Fig22_calibration_hierarchy: figure (vector PDF) or booklet",
+      "bytes": 25980,
+      "sha256": "6fa7c004368ab484b198f1934a5b47d263c9690df1419eb88285013ea920f6d6"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig22_calibration_hierarchy.png",
+      "description": "Fig22_calibration_hierarchy: figure (PNG 300 dpi)",
+      "bytes": 311712,
+      "sha256": "473a3ed9346c70de24cba7c08efb1cd214263bee027d91c9747cece85bd6c68d"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig22_calibration_hierarchy_data.csv",
+      "description": "Fig22_calibration_hierarchy_data: numbers drawn in the figure",
+      "bytes": 17068,
+      "sha256": "a98067032448d380f3a66620b2b53f9d40b5284ab0e4b8256f84816051aea07c"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig23_shap_trees.pdf",
+      "description": "Fig23_shap_trees: figure (vector PDF) or booklet",
+      "bytes": 34058,
+      "sha256": "fd38d60bb2cc29f3a1239b396faaaf56c8d31588be6cdf0a67b18d835d03750d"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig23_shap_trees.png",
+      "description": "Fig23_shap_trees: figure (PNG 300 dpi)",
+      "bytes": 214288,
+      "sha256": "dd4578fa0dd73b7385621eb666b2ba784178384068e995f0367d6d43a8ef9a56"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig23_shap_trees_data.csv",
+      "description": "Fig23_shap_trees_data: numbers drawn in the figure",
+      "bytes": 18790,
+      "sha256": "6cb4551e05aab4565d42e3a5fac19ddfc330caf9bdd76ce778671f08d9e0e6b6"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig24_shap_lightgbm_summary.pdf",
+      "description": "Fig24_shap_lightgbm_summary: figure (vector PDF) or booklet",
+      "bytes": 282535,
+      "sha256": "fbb26c1b28268e594dbf3a4b529bed30225e6e1ebe1a3f6894a11081147b6b96"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig24_shap_lightgbm_summary.png",
+      "description": "Fig24_shap_lightgbm_summary: figure (PNG 300 dpi)",
+      "bytes": 394946,
+      "sha256": "8b56f783b209478133a4b0c24af8bb22f53b2033137f858d8999b1076497923c"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig24_shap_lightgbm_summary_data.csv",
+      "description": "Fig24_shap_lightgbm_summary_data: numbers drawn in the figure",
+      "bytes": 1133,
+      "sha256": "4c62d1c4e5de65dfdf81db8e69dc3410942cb8fd6625ab76f0cda48dbe2119bf"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig25_network_attribution.pdf",
+      "description": "Fig25_network_attribution: figure (vector PDF) or booklet",
+      "bytes": 36770,
+      "sha256": "2cb714d58b7fcef64691b6fd4f38685133891824f50b3a361d10a109c4d33346"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig25_network_attribution.png",
+      "description": "Fig25_network_attribution: figure (PNG 300 dpi)",
+      "bytes": 388738,
+      "sha256": "9d03061b6b0338c5c8637d0dd6f8700c0fe63b79d2217204537a0bc1effa804b"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig25_network_attribution_data.csv",
+      "description": "Fig25_network_attribution_data: numbers drawn in the figure",
+      "bytes": 504721,
+      "sha256": "22e56ef93951e3b6a703ec767be3bec5918f5f37d16fbf7ce717e123a09c6db4"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig26_dense_origins.pdf",
+      "description": "Fig26_dense_origins: figure (vector PDF) or booklet",
+      "bytes": 31062,
+      "sha256": "4b3098e1b07ff35d2a5d691316427d261a688928a7f952f4c9b03cc601210eb1"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig26_dense_origins.png",
+      "description": "Fig26_dense_origins: figure (PNG 300 dpi)",
+      "bytes": 257674,
+      "sha256": "10fcb403cb1d69c03d299a813cceb8a82a8938ff881031991ca3e5331b56b525"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig26_dense_origins_data.csv",
+      "description": "Fig26_dense_origins_data: numbers drawn in the figure",
+      "bytes": 35045,
+      "sha256": "9ef8017a347206317be092dc1661be640993c11cc7fe155ed8987ea03664dcfe"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig27_seasonal_skill.pdf",
+      "description": "Fig27_seasonal_skill: figure (vector PDF) or booklet",
+      "bytes": 32614,
+      "sha256": "b46f289d6494d7d8946f8eee8e2e7a952224215c62e0d9459f2713dadc893cab"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig27_seasonal_skill.png",
+      "description": "Fig27_seasonal_skill: figure (PNG 300 dpi)",
+      "bytes": 214098,
+      "sha256": "717c7a7fa31c6792454ee2391af56af8b5b8e2eaa39b2749c0745c8e9e8262ad"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig27_seasonal_skill_data.csv",
+      "description": "Fig27_seasonal_skill_data: numbers drawn in the figure",
+      "bytes": 28435,
+      "sha256": "79091fb2b2f818b4e503dfcc33173b7def8cb10690a1c92eb0291c8b7ee4a11b"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig28_seed_variability.pdf",
+      "description": "Fig28_seed_variability: figure (vector PDF) or booklet",
+      "bytes": 26224,
+      "sha256": "42b70c29aa8e9c19235eedb4e2b9e58dcea33af1320c5094fb007aed1501fe35"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig28_seed_variability.png",
+      "description": "Fig28_seed_variability: figure (PNG 300 dpi)",
+      "bytes": 254250,
+      "sha256": "b68f6a0f2cdd4c8d10a38f7a8580838c4d99077dd3a588dae5c22f1efbe671be"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/Fig28_seed_variability_data.csv",
+      "description": "Fig28_seed_variability_data: numbers drawn in the figure",
+      "bytes": 5781,
+      "sha256": "f2abc62c876a72c2002adeca4eac5ad5404278b74f1e8f19313609d84daf635e"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/figures_C17_calibration_EN.pdf",
+      "description": "figures_C17_calibration_EN: figure (vector PDF) or booklet",
+      "bytes": 28231,
+      "sha256": "601227f703698340baddbba02b5fdd6248270c4d1554b657306900f323e018f7"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/figures_C17_explain_robust_EN.pdf",
+      "description": "figures_C17_explain_robust_EN: figure (vector PDF) or booklet",
+      "bytes": 344664,
+      "sha256": "20f3d0cacbd7161e20f0465945e5e2bf835f6efc7e6eda9289c01afa2e96888e"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/figures_C17_phase4_EN.pdf",
+      "description": "figures_C17_phase4_EN: figure (vector PDF) or booklet",
+      "bytes": 58987,
+      "sha256": "694402a8b97b08a8ad9587a8db0b984e3752d39d10d57a3c2861cd8b11c5542f"
+    },
+    {
+      "stage": "16_figures",
+      "path": "steps/16_figures/figures/figures_C17_steps1_3.pdf",
+      "description": "figures_C17_steps1_3: figure (vector PDF) or booklet",
+      "bytes": 225737,
+      "sha256": "b2afad0ead44b7349c40ab9c51ac2397a91616bfabac3a55f4fe934aefc3cebf"
+    }
+  ],
+  "rag_files": [
+    "rag/rq_answers.yaml",
+    "rag/claims.yaml",
+    "rag/index.json",
+    "rag/pipeline.json",
+    "rag/glossary.yaml",
+    "rag/REPORT.md"
+  ]
+}

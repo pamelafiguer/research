@@ -1,0 +1,206 @@
+{
+  "stage": "04_operational_audit",
+  "title": "Causal context, reference forecasts and anti-leakage test with negative controls",
+  "rq": [
+    "RQ0",
+    "RQ3"
+  ],
+  "status": "ok",
+  "mode": "full",
+  "results_version": 1,
+  "started": "2026-11-21T02:46:35+00:00",
+  "finished": "2026-11-21T02:47:33+00:00",
+  "elapsed_s": 58.4,
+  "depends_on": [
+    {
+      "stage": "02_forecast_windows",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-21T02:46:31+00:00",
+      "results_version": 1
+    },
+    {
+      "stage": "03_training_artifacts",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-21T02:46:33+00:00",
+      "results_version": 1
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/02_forecast_windows/manifiesto_cobertura.json",
+      "bytes": 1375,
+      "sha256": "630e04468781059de2e1fb5179a098cac0e6720f2a8c569d019ae92886b471d4"
+    },
+    {
+      "path": "steps/03_training_artifacts/artefactos_entrenamiento.json",
+      "bytes": 67254,
+      "sha256": "bbf398f3accac2b70e5bee4bda978e929e6318f056db1e1b9a3b01a1ae0baae1"
+    }
+  ],
+  "declared_outputs": [
+    "steps/04_operational_audit/predicciones_referencias.parquet",
+    "steps/04_operational_audit/test_antifuga_referencias.csv",
+    "steps/04_operational_audit/summary.json"
+  ],
+  "steps": [
+    {
+      "step": "causal context contract",
+      "seconds": 0.164,
+      "status": "ok"
+    },
+    {
+      "step": "anti-leakage test of the reference forecasts and negative controls",
+      "seconds": 56.723,
+      "status": "ok"
+    },
+    {
+      "step": "reference forecasts over every window",
+      "seconds": 0.698,
+      "status": "ok"
+    },
+    {
+      "step": "write",
+      "seconds": 0.112,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "items": [
+      {
+        "codigo": "T06",
+        "test": "Contexto causal: max(historia) = t0 - 1 h; futuro sólo calendario/climatología; modos con fuga bloqueados",
+        "estado": "PASA",
+        "detalle": "33 orígenes, lookback 720 h"
+      },
+      {
+        "codigo": "T08",
+        "test": "Anti-leakage Climatologia_mes_hora: 720 forecasts bitwise identical under 5 corruptions x 33 origins",
+        "estado": "PASA",
+        "detalle": "165/165 identical"
+      },
+      {
+        "codigo": "T09",
+        "test": "Anti-leakage Persistencia_diaria: 720 forecasts bitwise identical under 5 corruptions x 33 origins",
+        "estado": "PASA",
+        "detalle": "165/165 identical"
+      },
+      {
+        "codigo": "T10",
+        "test": "Control: off-by-one leak at t0 (persistence): the test detects the leak",
+        "estado": "PASA",
+        "detalle": "detected in 165/165 cases"
+      },
+      {
+        "codigo": "T11",
+        "test": "Control: oracle reading the whole future: the test detects the leak",
+        "estado": "PASA",
+        "detalle": "detected in 165/165 cases"
+      }
+    ]
+  },
+  "key_results": [
+    {
+      "key": "antileak_reference_identical_cases",
+      "value": 330,
+      "unit": "cases",
+      "description": "operational reference cases with bitwise-identical forecasts (of 330)",
+      "source": "steps/04_operational_audit/test_antifuga_referencias.csv",
+      "total": 330
+    },
+    {
+      "key": "mae_test_climatology",
+      "value": 1.6507895594322834,
+      "unit": "°C",
+      "description": "global MAE of climatology, test 2025 (corrected)",
+      "source": "steps/04_operational_audit/metricas_referencias.csv"
+    },
+    {
+      "key": "mae_test_persistence",
+      "value": 2.2883031158998253,
+      "unit": "°C",
+      "description": "global MAE of persistence, test 2025 (corrected)",
+      "source": "steps/04_operational_audit/metricas_referencias.csv"
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/04_operational_audit/predicciones_referencias.parquet",
+      "description": "Reference forecasts (month-hour climatology, daily persistence): one row per model, set, window and lead time, with observation y and forecast yhat",
+      "bytes": 442487,
+      "sha256": "e38d404e2757954f38d143fd73cf0468e74e4db0bee0f6ed06c8f0fae50a88fc",
+      "rows": 51840,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "calendario",
+        "split",
+        "ventana_k",
+        "origen_t0",
+        "h",
+        "tramo",
+        "fecha_valida",
+        "y",
+        "yhat"
+      ]
+    },
+    {
+      "path": "steps/04_operational_audit/metricas_referencias.csv",
+      "description": "Reference metrics by set and lead-time band",
+      "bytes": 4606,
+      "sha256": "5cffeef73a63feb5ee6c397de9846c4db1594b79053ed7bcba031b2b05049082",
+      "rows": 36,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "tramo",
+        "n",
+        "MAE",
+        "RMSE",
+        "MBE",
+        "MASE"
+      ]
+    },
+    {
+      "path": "steps/04_operational_audit/test_antifuga_referencias.csv",
+      "description": "Anti-leakage test detail: model, context mode, origin, corruption, identical?, max |Δ|",
+      "bytes": 61707,
+      "sha256": "dc303f14d9e2ae6921bcdf1ffc0af3feaac02e4873256f8b560bd7b53e58db61",
+      "rows": 660,
+      "columns": [
+        "modelo",
+        "modo_contexto",
+        "split",
+        "origen_t0",
+        "corrupcion",
+        "predicciones_identicas",
+        "max_abs_dif",
+        "n_h_distintas",
+        "prefijo_procesado_identico",
+        "n_pred_nan"
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "colab": true,
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10",
+    "torch": "2.14.1+cu130",
+    "matplotlib": "3.10.0",
+    "pyarrow": "23.0.1"
+  },
+  "error": null
+}

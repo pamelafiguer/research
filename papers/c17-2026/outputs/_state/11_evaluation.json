@@ -1,0 +1,10 @@
+{
+  "stage": "11_evaluation",
+  "scheme": 3,
+  "key": "c42f74465d3d73a9008641d601639f2266f7def738b164570646f054b415af28",
+  "mode": "full",
+  "results_version": 1,
+  "code_sha": "9d8af5be85350ec6dc686f72dc134a0b29db91bdf2f031d406103ff3ad00735f",
+  "elapsed_s": 3.7,
+  "finished": "2026-11-21T03:18:33+00:00"
+}

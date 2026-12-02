@@ -1,0 +1,23 @@
+{
+  "sha256_contenido": "93bd5ba9f16a80c875eacbd2ec76485ee1a3b70f783782ad6fb3a288e62a6aa1",
+  "filas": 70128,
+  "columnas": [
+    "TT",
+    "HR",
+    "RR",
+    "PP",
+    "FF",
+    "DD",
+    "u",
+    "v",
+    "Td",
+    "Tdep",
+    "falta_TT",
+    "falta_HR",
+    "falta_RR",
+    "falta_PP",
+    "falta_FF",
+    "falta_DD"
+  ],
+  "indice": "ts (local time, UTC-5, naive)"
+}

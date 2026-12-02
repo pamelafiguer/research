@@ -1,0 +1,219 @@
+{
+  "stage": "08_lstm",
+  "title": "LSTM (direct 720-h output), epoch selected on validation 2024",
+  "rq": [
+    "RQ3"
+  ],
+  "status": "ok",
+  "mode": "full",
+  "results_version": 1,
+  "started": "2026-11-21T03:12:22+00:00",
+  "finished": "2026-11-21T03:13:03+00:00",
+  "elapsed_s": 41.0,
+  "depends_on": [
+    {
+      "stage": "05_trees_benchmark",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-21T02:59:09+00:00",
+      "results_version": 1
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/05_trees_benchmark/resumen_matriz_entrenamiento.json",
+      "bytes": 382,
+      "sha256": "fe6aef1559bf0e8f0d9c003dcc0dd850a17319f3ab86cd9a84c9d533ec98de30"
+    }
+  ],
+  "declared_outputs": [
+    "steps/08_lstm/predicciones_lstm.parquet",
+    "steps/08_lstm/escalado_entrenamiento.json",
+    "steps/08_lstm/redes_entrenadas.csv",
+    "steps/08_lstm/summary.json"
+  ],
+  "steps": [
+    {
+      "step": "training-only scaler and tensors",
+      "seconds": 16.66,
+      "status": "ok"
+    },
+    {
+      "step": "determinism and resume tests (CPU, subset)",
+      "seconds": 12.023,
+      "status": "ok"
+    },
+    {
+      "step": "train LSTM (epoch selected on validation 2024)",
+      "seconds": 9.645,
+      "status": "ok"
+    },
+    {
+      "step": "predict every window",
+      "seconds": 0.37,
+      "status": "ok"
+    },
+    {
+      "step": "write",
+      "seconds": 0.131,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 5,
+    "failed": 0,
+    "skipped": 0,
+    "items": [
+      {
+        "codigo": "F3-T01",
+        "test": "Scaler fitted on training only (hash invariant when 2024-2025 are corrupted)",
+        "estado": "PASA",
+        "detalle": "sha 44dda96e751b95a3…"
+      },
+      {
+        "codigo": "F3-T02",
+        "test": "Decoder sees only calendar, climatology and lead time; no observed variable",
+        "estado": "PASA",
+        "detalle": "decoder = ['hora_sin', 'hora_cos', 'doy_sin', 'doy_cos', 'clim_TT', 'h_rel']"
+      },
+      {
+        "codigo": "F3-T03",
+        "test": "Training samples: targets <= end of training, origins at 00:00",
+        "estado": "PASA",
+        "detalle": "2132 origins 2018-01-31 → 2023-12-02 · 1518262 targets · same origins as the trees"
+      },
+      {
+        "codigo": "F3-T04",
+        "test": "Two trainings with seed 42 give bitwise-identical weights (LSTM, CPU)",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "F3-T05",
+        "test": "Resuming after an interruption reproduces uninterrupted training (identical weights)",
+        "estado": "PASA",
+        "detalle": ""
+      }
+    ]
+  },
+  "key_results": [
+    {
+      "key": "selected_epoch",
+      "value": 22,
+      "unit": "epoch",
+      "description": "epoch with the lowest validation loss",
+      "source": "steps/08_lstm/redes_entrenadas.csv",
+      "max_epochs": 35
+    },
+    {
+      "key": "mae_test.LSTM",
+      "value": 1.650445296375105,
+      "unit": "°C",
+      "description": "global MAE of the LSTM, test 2025 corrected",
+      "source": "steps/08_lstm/metricas_lstm.csv"
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/08_lstm/predicciones_lstm.parquet",
+      "description": "LSTM forecasts (point; quantile columns empty)",
+      "bytes": 574316,
+      "sha256": "8544c3e6643cd70319843eb09e1ae3b32610e708f31f748e436b7fc45eaabe33",
+      "rows": 25920,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "calendario",
+        "split",
+        "ventana_k",
+        "origen_t0",
+        "h",
+        "tramo",
+        "fecha_valida",
+        "y",
+        "yhat",
+        "q10",
+        "q50",
+        "q90"
+      ]
+    },
+    {
+      "path": "steps/08_lstm/metricas_lstm.csv",
+      "description": "LSTM metrics by set and lead-time band",
+      "bytes": 2052,
+      "sha256": "bc78901bdef215b5162c5f28082c9dd4df61d9541d92e7531ade73712e97e7df",
+      "rows": 18,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "tramo",
+        "n",
+        "MAE",
+        "RMSE",
+        "MBE",
+        "MASE"
+      ]
+    },
+    {
+      "path": "steps/08_lstm/escalado_entrenamiento.json",
+      "description": "Training-only network scaler (means, standard deviations) and its hash",
+      "bytes": 1071,
+      "sha256": "60464435c492423038e7f9d113443ab4726b05d1d2b6bede05464360109d2be5"
+    },
+    {
+      "path": "steps/08_lstm/historial_entrenamiento.csv",
+      "description": "Training loss, validation loss and validation MAE per epoch",
+      "bytes": 2449,
+      "sha256": "fd94eea94b1a5f390a201b91ca3625f6fb471e8fa4c0c233feefb4f181318619",
+      "rows": 35,
+      "columns": [
+        "epoca",
+        "perdida_ent",
+        "perdida_val",
+        "MAE_val_C",
+        "segundos",
+        "modelo"
+      ]
+    },
+    {
+      "path": "steps/08_lstm/redes_entrenadas.csv",
+      "description": "Trained network: selected epoch, parameters, seconds, device, cache key",
+      "bytes": 269,
+      "sha256": "aad55945755f8d1c08f2e746e3b900d0565cbedfb7f23455a13bd345806108c9",
+      "rows": 1,
+      "columns": [
+        "modelo",
+        "rol",
+        "origen",
+        "mejor_epoca",
+        "mejor_perdida_val",
+        "n_parametros",
+        "segundos_entrenamiento",
+        "lr",
+        "epocas",
+        "lote",
+        "dispositivo",
+        "clave_cache"
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "colab": true,
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "catboost": "1.2.10",
+    "torch": "2.14.1+cu130",
+    "matplotlib": "3.10.0",
+    "pyarrow": "23.0.1",
+    "cuda": "Tesla T4"
+  },
+  "error": null
+}

@@ -1,0 +1,10 @@
+{
+  "stage": "08_lstm",
+  "scheme": 3,
+  "key": "6502f4eb7fc37f4e6e6a16e811f33fecfcd0bb5dcf4edc6bf1ce719879ea3300",
+  "mode": "full",
+  "results_version": 1,
+  "code_sha": "65a4a9c6815eb9d4e5efa24cb762282b5c4adf1d63cfc4342ed56bea3fc90fa0",
+  "elapsed_s": 43.2,
+  "finished": "2026-11-21T03:13:04+00:00"
+}
