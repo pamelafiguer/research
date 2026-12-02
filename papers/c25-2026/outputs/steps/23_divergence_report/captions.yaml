@@ -1,0 +1,59 @@
+Fig11_similar_pairs_2024: 'Fig. 11. The 8 most similar pairs of departments in the 24 months up to Dec
+  2024 (chosen by the window distance D_W only, not by their later separation), monthly registered cases
+  per 100,000 inhabitants; shaded: the following 12 months. Panel title: distance D (root mean square
+  of the monthly log(1 + rate) gap) in the window and after it; each panel has its own vertical scale
+  (not starting at zero). All 300 pairs are in Fig. 12 and Fig. 14.'
+Fig12_similarity_vs_distance: 'Fig. 12. Distance between every pair of departments in the 24-month window
+  (x) and in the following 12 months (y), for the three origins; dashed: no change. Orange: the 30 most
+  similar pairs of each window. ρ: Spearman correlation of the 300 distances (persistence of the ranking).
+  Distances are root mean squares of the monthly gap in log(1 + rate per 100,000); 0.10 means one rate
+  is about 10 % higher than the other.'
+Fig13_reference_comparison: 'Fig. 13. Observed mean change of distance of the 30 most similar pairs (black)
+  against the change produced by selection and noise alone in simulations without structural change, with
+  the selection repeated in every replicate: R1, every department keeps its window level; R2, every department''s
+  window trend continues. Simulated residuals are resampled in 3-month blocks for all departments at once.
+  A model-based comparison under these assumptions, not a p-value; origins overlap and are not combined.'
+Fig14_distance_change: 'Fig. 14. Distribution of the change of distance dD = D_P - D_W for all 300 pairs
+  and for the 30 most similar pairs of each window. Dashed: 95th percentile of dD among simulated selected
+  pairs under R1 (stable levels); the count of selected pairs above it is descriptive (pairs share departments,
+  so the flags are not independent).'
+Fig15_forecast_comparison: 'Fig. 15. Forecasts issued at each origin for the next 12 months (MS) by learners
+  refitted at that origin (shaded rows) and by reference rules. (a) Mean absolute error of y = log(1 +
+  monthly rate per 100,000) over 25 departments x 12 months. (b) Error of the predicted separation D_P
+  of the 30 most similar pairs with the protocol estimator (root mean square of the gap between two point
+  forecasts) and the direct separation references (stable distance D_P = D_W; R1 and R2 expectations).
+  (c) The same with the predictive mean of D_P (point forecasts plus the method''s calibration errors,
+  amendment A1, added after the first results). Three overlapping origins: descriptive comparison.'
+Fig16_sensitivity: 'Fig. 16. Sensitivity of the comparison with the references: observed minus reference
+  mean change of distance of the selected pairs (points) and the 95 % reference range centred at zero
+  (segments), when one analysis choice is changed. A point right of its segment means more separation
+  than selection, noise and the stated levels or trends produce. The December 2021 origin uses a window
+  that contains 2020; the 36-month window is run for the 2023 and 2024 origins only.'
+Fig17_intervals_attribution: Fig. 17. (a) Coverage of the 90 % intervals of the separation D_P of the
+  30 most similar pairs, from joint draws of each method's errors from the independent calibration year
+  (the 12 months before the origin, all departments together; model fitted through the origin minus 12
+  months), around point paths of the model refitted through the origin (A3); these are exploratory predictive
+  ranges, without a coverage guarantee. (b) Mean absolute attribution of each input to the 12-month forecasts
+  of the learner chosen by the inner validation at December 2024 (TreeSHAP or exact linear attribution;
+  inputs relative to the department's mean of the last 12 months, 'seasonal lag' = same month one year
+  earlier). (c) Mean absolute contribution of each component to the predicted mean gap of the selected
+  pairs (gap of the last 12-month means plus the difference of the two departments' attributions). Attributions
+  describe what the model uses; they are not causes of violence. Zero contributions are omitted from panel
+  (c) but retained in the exported attribution table.
+FigS15_similar_pairs_2022: 'Fig. S15. The 8 most similar pairs of departments in the 24 months up to Dec
+  2022 (chosen by the window distance D_W only, not by their later separation), monthly registered cases
+  per 100,000 inhabitants; shaded: the following 12 months. Panel title: distance D (root mean square
+  of the monthly log(1 + rate) gap) in the window and after it; each panel has its own vertical scale
+  (not starting at zero). All 300 pairs are in Fig. 12 and Fig. 14.'
+FigS16_similar_pairs_2023: 'Fig. S16. The 8 most similar pairs of departments in the 24 months up to Dec
+  2023 (chosen by the window distance D_W only, not by their later separation), monthly registered cases
+  per 100,000 inhabitants; shaded: the following 12 months. Panel title: distance D (root mean square
+  of the monthly log(1 + rate) gap) in the window and after it; each panel has its own vertical scale
+  (not starting at zero). All 300 pairs are in Fig. 12 and Fig. 14.'
+FigS17_leave_one_out: 'Fig. S17. Leave-one-department-out: mean change of distance of the selected pairs
+  when each department is removed in turn (276 pairs, 28 selected), against the full result and the full-sample
+  R1 reference range. This line is not the reference recalculated for each omission; those ranges are
+  in leave_one_out.csv.'
+FigS18_types: 'Fig. S18. Types analysed separately with the primary design (monthly series where the median
+  department-month count in 2021–2025 is at least 10). Too sparse for trajectories and described annually
+  only: serious threat, serious coercion, sexual violence (types_annual.csv).'

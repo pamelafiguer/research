@@ -1,0 +1,102 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Jerremi Aron Chancan Labajos
+#
+# Stage contracts of the trajectory-divergence extension (stages 18-23).
+# Kept apart from pipeline.yaml so that stages 01-17 keep their fingerprints:
+# _common.py appends these stages to PIPELINE["stages"] at load time, and
+# colab.yaml `stage_files` hashes this file into the keys of 18-23 only.
+# Protocol: DIVERGENCE_PROTOCOL.md; parameters: divergence.yaml.
+
+sub_questions:
+  DQ0: Which departmental series can be compared (units, months, types, states, denominators)?
+  DQ1: How similar are departments in the 24 months before each origin, and how far apart are they in the next 12 months?
+  DQ2: Is the separation of the most similar pairs larger than selection and noise alone would produce (reference models R1, R2)?
+  DQ3: Do machine-learning forecasts anticipate the separation better than simple rules and a stable-distance assumption?
+  DQ4: How sensitive are DQ1-DQ2 to windows, origins, similarity, counts vs rates, missing records, recording changes, single departments and types? DQ3 only adds a separate interval-block sensitivity; it is not retested across all those scenarios.
+  DQ5: What information does the forecasting model use (attribution, not causes)?
+
+stages:
+  18_trajectory_panel:
+    title: Departmental monthly series (rates per 100,000), audit of units, states and denominators, reproduction of the exploratory diagnostic
+    rq: [DQ0]
+    gpu: false
+    depends_on: [02_population_rates]
+    inputs:
+    - steps/02_population_rates/panel_states.parquet
+    outputs:
+    - steps/18_trajectory_panel/series.parquet
+    - steps/18_trajectory_panel/type_series.parquet
+    - steps/18_trajectory_panel/audit.yaml
+    - steps/18_trajectory_panel/diagnostic_reproduction.json
+  19_similarity_divergence:
+    title: Similarity in the 24-month window, distance in the next 12 months, pair selection from the window only (all 300 pairs per origin)
+    rq: [DQ1]
+    gpu: false
+    depends_on: [18_trajectory_panel]
+    inputs:
+    - steps/18_trajectory_panel/series.parquet
+    outputs:
+    - steps/19_similarity_divergence/pairs_all.csv
+    - steps/19_similarity_divergence/origins.csv
+  20_divergence_reference:
+    title: Regression-to-the-mean reference (no structural change, R1 stable levels and R2 continued trends) with the selection repeated in every replicate
+    rq: [DQ2]
+    gpu: false
+    depends_on: [19_similarity_divergence]
+    inputs:
+    - steps/18_trajectory_panel/series.parquet
+    - steps/19_similarity_divergence/pairs_all.csv
+    outputs:
+    - steps/20_divergence_reference/reference_summary.csv
+    - steps/20_divergence_reference/reference_pairs.csv
+    - steps/20_divergence_reference/reference_draws.csv
+  21_divergence_forecast:
+    title: Departmental forecasts (MS and H1) refitted at every origin, separation of the selected pairs, intervals and attributions
+    rq: [DQ3, DQ5]
+    gpu: false
+    depends_on: [20_divergence_reference]
+    inputs:
+    - steps/18_trajectory_panel/series.parquet
+    - steps/19_similarity_divergence/pairs_all.csv
+    - steps/20_divergence_reference/reference_pairs.csv
+    outputs:
+    - steps/21_divergence_forecast/forecasts.parquet
+    - steps/21_divergence_forecast/monthly_metrics.csv
+    - steps/21_divergence_forecast/separation_metrics.csv
+    - steps/21_divergence_forecast/pair_forecasts.csv
+    - steps/21_divergence_forecast/interval_coverage.csv
+    - steps/21_divergence_forecast/shap_features.csv
+    - steps/21_divergence_forecast/shap_pairs.csv
+    - steps/21_divergence_forecast/hyperparameters.csv
+    - steps/21_divergence_forecast/pair_predictive_intervals.csv
+    - steps/21_divergence_forecast/calibration_residuals.parquet
+    - steps/21_divergence_forecast/selection_audit.csv
+    - steps/21_divergence_forecast/shap_values.parquet
+    - steps/21_divergence_forecast/interval_block_sensitivity.csv
+  22_divergence_sensitivity:
+    title: Sensitivity (origins, windows, similarity, selection, counts, missing records, recording changes), leave-one-department-out and types
+    rq: [DQ4]
+    gpu: false
+    depends_on: [20_divergence_reference]
+    inputs:
+    - steps/18_trajectory_panel/series.parquet
+    - steps/18_trajectory_panel/type_series.parquet
+    outputs:
+    - steps/22_divergence_sensitivity/sensitivity.csv
+    - steps/22_divergence_sensitivity/leave_one_out.csv
+    - steps/22_divergence_sensitivity/types.csv
+    - steps/22_divergence_sensitivity/types_annual.csv
+  23_divergence_report:
+    title: Figures (Fig11 onwards, FigS15 onwards), answers DQ0-DQ5 and the extension report
+    rq: [DQ0, DQ1, DQ2, DQ3, DQ4, DQ5]
+    gpu: false
+    depends_on: [21_divergence_forecast, 22_divergence_sensitivity]
+    inputs:
+    - steps/19_similarity_divergence/pairs_all.csv
+    - steps/20_divergence_reference/reference_summary.csv
+    - steps/21_divergence_forecast/separation_metrics.csv
+    - steps/22_divergence_sensitivity/sensitivity.csv
+    outputs:
+    - steps/23_divergence_report/figure_index.csv
+    - steps/23_divergence_report/divergence_answers.yaml
+    - steps/23_divergence_report/DIVERGENCE_REPORT.md

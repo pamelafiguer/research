@@ -1,0 +1,43 @@
+case: One case of violence against women or family-group members registered in SIDPOL; CANTIDAD is the
+  number of cases (official dictionary), never persons, victims or distinct women.
+cell: One department x year x month x type; the unit of clustering and forecasting.
+STATE: observed (row exists), zero (no row, type in the recording system), not_recorded (type outside
+  the system), residual (row of a retired type; excluded).
+basis: counts (registered cases) or rates (registered cases per 100,000 inhabitants); rates require the
+  primary denominator.
+LOAD: 'The load measure of the basis: TOTAL_CASOS for counts, TASA_100K for rates; orders groups and ranks
+  departments.'
+TASA_100K: Registered cases in the cell / total population of the department-year (INEI projection at
+  30 June) x 100,000; a rate of registered cases per 100,000 inhabitants, not a percentage of victims
+  and not unique persons.
+'*_MAX': Maximum of the load feature for the department-type pair over the fit years only (2018-2023).
+NUM_REGISTROS: 'Number of district rows behind a cell: a proxy of how the records are organised (recording
+  intensity).'
+high-load group: The K-Means group with the highest mean fit-year load (labels are ordered by load in
+  every refit).
+priority list: 'The top-N departments of a year ranked by the share of their cells in the high-load group
+  (ties: mean load).'
+quantile classification: 'Transparent reference: groups cut at fit-year quantiles of LOAD, as many as
+  K-Means.'
+label-permutation null: Silhouette of the observed partition after shuffling labels on fixed points; weak,
+  any partition passes.
+column-permutation null: Each feature shuffled independently and K-Means refitted; keeps marginals, destroys
+  joint structure.
+ARI: Adjusted Rand index between two partitions; 0 = chance agreement, 1 = identical.
+fit / validation / test: 'Clustering: fit 2018-2023, select 2024, test 2025. H1: choose method on 2023
+  using fits through 2022, refit through 2023, calibrate 2024, test 2025.'
+protocol H1: One-month-ahead forecasts of 2024-2025 from models fitted on 2021-2023 targets, using observed
+  history.
+protocol MS: Recursive forecasts up to 12 months from an origin (Dec 2021-Dec 2024 historical; Dec 2025
+  and Mar 2026 issuance).
+historical_mean_12m: 'Reference rule: mean of the previous 12 months of the cell.'
+seasonal_naive: 'Reference rule: value of the same month one year earlier.'
+legacy protocol: 'The manuscript''s set-up: learners without lags (year, month, codes) against rules that
+  use past months.'
+split conformal: Interval = forecast +/- the ceil((n+1)(1-alpha))/n quantile of 2024 calibration scores.
+block interval: Annual total interval from moving blocks of national monthly errors of earlier origins.
+independent interval: Annual total interval from independently drawn cell errors (the manuscript's approach).
+bias-corrected total: Sum of monthly forecasts plus the median resampled annual error; intervals are centred
+  on it.
+Holm: Holm step-down adjustment of p-values within a family of tests.
+MDE: Minimum detectable effect, 2.8 x bootstrap standard error (power 0.80 at alpha 0.05).

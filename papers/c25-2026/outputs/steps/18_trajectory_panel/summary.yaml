@@ -1,0 +1,128 @@
+stage: 18_trajectory_panel
+title: Departmental monthly series (rates per 100,000), audit of units, states and denominators, reproduction
+  of the exploratory diagnostic
+rq:
+- DQ0
+status: ok
+mode: full
+results_version: 2
+started: '2026-11-30T01:41:16+00:00'
+finished: '2026-11-30T01:41:19+00:00'
+elapsed_s: 3.1
+depends_on:
+- stage: 02_population_rates
+  status: ok
+  mode: full
+  finished: '2026-11-30T01:19:45+00:00'
+  results_version: 5
+inputs:
+- path: steps/02_population_rates/panel_states.parquet
+  bytes: 179144
+  sha256: de629787dd52b0a67862ad0710740beeb284983f3c08ca2b9d5a32f18b0d0c2a
+declared_outputs:
+- steps/18_trajectory_panel/series.parquet
+- steps/18_trajectory_panel/type_series.parquet
+- steps/18_trajectory_panel/audit.yaml
+- steps/18_trajectory_panel/diagnostic_reproduction.json
+steps:
+- step: series
+  seconds: 0.36
+  status: ok
+- step: checks
+  seconds: 0.052
+  status: ok
+- step: audit
+  seconds: 0.052
+  status: ok
+- step: exploratory diagnostic
+  seconds: 2.533
+  status: ok
+checks:
+  passed: 7
+  failed: 0
+  skipped: 0
+  items:
+  - codigo: TJ-01
+    test: 25 territorial units, Lima unified and Callao separate
+    estado: PASA
+    detalle: 25 units
+  - codigo: TJ-02
+    test: one row per department and month
+    estado: PASA
+    detalle: 0 duplicates
+  - codigo: TJ-03
+    test: rate = cases / population x 100,000
+    estado: PASA
+    detalle: max abs error 0.00e+00
+  - codigo: TJ-04
+    test: 96 months (2018-01 to 2025-12) for every department
+    estado: PASA
+    detalle: min 96, max 96
+  - codigo: TJ-05
+    test: 2026 is partial and excluded from every series
+    estado: PASA
+    detalle: 3 months of 2026 in the panel, none used
+  - codigo: TJ-06
+    test: department totals conserve the cases of the recorded cells
+    estado: PASA
+    detalle: 2,538,256 cases
+  - codigo: TJ-07
+    test: population constant within a year and equal to population_total.csv
+    estado: PASA
+    detalle: 0 department-years without a match
+key_results:
+- key: departments
+  value: 25
+  unit: units
+  description: territorial units
+  source: steps/18_trajectory_panel/series.parquet
+- key: months
+  value: 96
+  unit: months
+  description: complete months used (2018-2025)
+  source: steps/18_trajectory_panel/series.parquet
+- key: diagnostic_reproduced
+  value: true
+  unit: ''
+  description: exploratory diagnostic reproduced to 3 decimals
+  source: steps/18_trajectory_panel/diagnostic_reproduction.json
+notes: []
+artifacts:
+- path: steps/18_trajectory_panel/series.parquet
+  description: 'department x month: cases, population, rate per 100,000, y = log1p(rate); variant cases
+    (inferred zeros imputed from the past, residual types included, psychological + physical only)'
+  bytes: 115145
+  sha256: d4faf498dc0c725398a3d68ed2532243166466475ad2c1ea85af9d8a21685525
+  rows: 2400
+  columns:
+  - REGION
+  - DATE
+  - cases
+  - pop
+  - rate
+  - value
+  - y
+  - cases_impute_past
+  - cases_with_residual
+  - cases_psych_phys
+- path: steps/18_trajectory_panel/type_series.parquet
+  description: department x type x month (recorded cells only)
+  bytes: 107332
+  sha256: c23bbf805129f233dcd3c6a7f88c28fc20aaedaf260980a9bac3a326047658ea
+  rows: 15450
+  columns:
+  - REGION
+  - MODALIDAD
+  - DATE
+  - cases
+  - pop
+  - rate
+- path: steps/18_trajectory_panel/audit.yaml
+  description: units, period, states, denominators and leakage audit of the extension
+  bytes: 3398
+  sha256: 020b08f40baf12eba9e340988905150805ec8217e8be95bf7b87978d5b17e1ad
+- path: steps/18_trajectory_panel/diagnostic_reproduction.json
+  description: reproduction of the exploratory diagnostic (not evidence)
+  bytes: 1512
+  sha256: ef208f184883bed749bf02fc7b17ecbb9f8f9309c2e8b6eb976a58f486b2b5b3
+error: null

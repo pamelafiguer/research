@@ -1,0 +1,203 @@
+{
+  "stage": "14_statistical_inference",
+  "title": "Paired block-bootstrap tests with Holm correction and the decision rule",
+  "rq": [
+    "RQ2",
+    "RQ5",
+    "RQ6"
+  ],
+  "status": "ok",
+  "mode": "smoke",
+  "results_version": 4,
+  "started": "2026-11-26T22:04:59-05:00",
+  "finished": "2026-11-26T22:05:01-05:00",
+  "elapsed_s": 2.5,
+  "depends_on": [
+    {
+      "stage": "06_partition_validation",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:03:52-05:00",
+      "results_version": 4
+    },
+    {
+      "stage": "07_temporal_stability",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:04:03-05:00",
+      "results_version": 4
+    },
+    {
+      "stage": "08_recording_intensity",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:04:09-05:00",
+      "results_version": 4
+    },
+    {
+      "stage": "10_spatial",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:04:24-05:00",
+      "results_version": 4
+    },
+    {
+      "stage": "11_equity",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:04:29-05:00",
+      "results_version": 4
+    },
+    {
+      "stage": "12_forecast_models",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:04:52-05:00",
+      "results_version": 4
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/12_forecast_models/predictions.parquet",
+      "bytes": 1364256,
+      "sha256": "5eb0d6c394f8741a22f96c7e99a8a4ac7773e8748e676003b1876a58a3b6de5c"
+    },
+    {
+      "path": "steps/06_partition_validation/null_tests.csv",
+      "bytes": 613,
+      "sha256": "b0bf736c3a1b0f17b1f495f498636e94fa58c8cfb1e271c0782b16c986b364e2"
+    }
+  ],
+  "declared_outputs": [
+    "steps/14_statistical_inference/forecast_tests.csv",
+    "steps/14_statistical_inference/claims_tests.csv"
+  ],
+  "steps": [
+    {
+      "step": "forecast comparisons",
+      "seconds": 2.339,
+      "status": "ok"
+    },
+    {
+      "step": "cluster and spatial claims",
+      "seconds": 0.018,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "items": []
+  },
+  "key_results": [
+    {
+      "key": "h1_comparisons_supported",
+      "value": 0,
+      "unit": "comparisons",
+      "description": "H1: learner significantly better than a baseline",
+      "source": "steps/14_statistical_inference/forecast_tests.csv",
+      "total": 20
+    },
+    {
+      "key": "h1_comparisons_contradicted",
+      "value": 0,
+      "unit": "comparisons",
+      "description": "H1: learner significantly worse than a baseline",
+      "source": "steps/14_statistical_inference/forecast_tests.csv"
+    },
+    {
+      "key": "ms_comparisons_supported",
+      "value": 0,
+      "unit": "comparisons",
+      "description": "MS: learner significantly better than a baseline",
+      "source": "steps/14_statistical_inference/forecast_tests.csv",
+      "total": 20
+    },
+    {
+      "key": "ms_comparisons_contradicted",
+      "value": 0,
+      "unit": "comparisons",
+      "description": "MS: learner significantly worse than a baseline",
+      "source": "steps/14_statistical_inference/forecast_tests.csv"
+    },
+    {
+      "key": "structure_vs_column_null",
+      "value": "not_detected",
+      "unit": "",
+      "description": "decision: partition vs column-permutation null",
+      "source": "steps/14_statistical_inference/claims_tests.csv",
+      "p_holm": 0.1
+    },
+    {
+      "key": "spatial_autocorrelation",
+      "value": "not_detected",
+      "unit": "",
+      "description": "decision: spatial autocorrelation (Moran)",
+      "source": "steps/14_statistical_inference/claims_tests.csv",
+      "p_holm": 0.1
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/14_statistical_inference/forecast_tests.csv",
+      "description": "learner - baseline MAE differences, month-block bootstrap CI, Holm, decision",
+      "bytes": 9647,
+      "sha256": "c6d4cbaea0f42d622627e6a18634e154aa90c8aaf570778a0820a624b946e7a1",
+      "rows": 40,
+      "columns": [
+        "family",
+        "protocol",
+        "learner",
+        "baseline",
+        "months",
+        "mae_difference",
+        "relative_pct",
+        "ci_low",
+        "ci_high",
+        "se",
+        "p_value",
+        "p_holm",
+        "mde",
+        "decision",
+        "claim"
+      ]
+    },
+    {
+      "path": "steps/14_statistical_inference/claims_tests.csv",
+      "description": "Holm for tested spatial/structure claims; group associations descriptive only",
+      "bytes": 727,
+      "sha256": "960f8740e1a368a9ad758463c5697df9e4aaff6e28d313b95206a28eb54e10f4",
+      "rows": 5,
+      "columns": [
+        "family",
+        "rq",
+        "claim",
+        "statistic",
+        "effect",
+        "p_value",
+        "sign_needed",
+        "p_holm",
+        "decision"
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 16,
+    "colab": false,
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "statsmodels": null,
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "error": null
+}

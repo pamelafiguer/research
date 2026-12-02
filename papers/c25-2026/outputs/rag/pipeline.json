@@ -1,0 +1,732 @@
+{
+  "research_question": "How stable and interpretable are the territorial priorities derived from clustering the load of registered cases of violence against women and family-group members in Peru (2018-2025), once population size and changes in administrative recording are taken into account; and to what extent do machine-learning models improve monthly forecasts, and the coverage of their prediction intervals, relative to simple reference methods evaluated on the same observations?",
+  "title_es": "Estratificación territorial y pronóstico mensual de casos registrados de violencia contra la mujer e integrantes del grupo familiar en Perú",
+  "title_en": "Territorial stratification and monthly forecasting of registered cases of violence against women and family-group members in Peru",
+  "research_question_es": "¿Qué tan estables e interpretables son las prioridades territoriales derivadas del agrupamiento de la carga de casos registrados de violencia contra la mujer e integrantes del grupo familiar en Perú (2018-2025), considerando el tamaño poblacional y los cambios en el registro administrativo, y en qué medida los modelos de aprendizaje automático mejoran el pronóstico mensual y la cobertura de sus intervalos frente a métodos simples de referencia evaluados sobre las mismas observaciones?",
+  "research_question_plain_es": "¿Podemos identificar qué territorios presentan mayor carga de casos registrados de violencia contra la mujer e integrantes del grupo familiar, comprobar que esa clasificación sea consistente y anticipar los registros futuros mejor que con una regla sencilla, indicando qué tan confiables son las estimaciones?",
+  "answer_template_es": "La clasificación territorial presenta {stability} entre períodos, algoritmos y tratamientos de los datos. Las variables {drivers} explican la asignación de los modelos. Para el pronóstico mensual, {best_method} obtiene el menor error frente a las referencias, y sus intervalos alcanzan {coverage} de cobertura en datos posteriores.",
+  "sub_questions": {
+    "RQ0": {
+      "title": "Data, scope and denominator",
+      "question": "Is the official January 2018 - March 2026 file the one analysed (hash, period, totals), what does a record represent, is the denominator compatible with the scope of the cases, and are zero, absent and discontinued cells kept apart?",
+      "evidence": "integrity and dictionary (01), denominator and panel states (02), descriptives (03), training-only parameters (04)"
+    },
+    "RQ1": {
+      "title": "What changes when population is considered",
+      "question": "Which departments enter or leave the priority list when the same clustering is run on registered cases per 100,000 inhabitants instead of counts?",
+      "evidence": "counts vs rates priority comparison (08); incomplete when the denominator is missing"
+    },
+    "RQ2": {
+      "title": "Consistency of the classification",
+      "question": "Do the groups and the priority list hold across algorithms, seeds and periods, against a transparent quantile classification, and beyond a marginal-preserving null?",
+      "evidence": "family comparison with quantile baseline (05), nulls, bootstrap and ARI (06), annual refits and rolling window (07), Holm (14)"
+    },
+    "RQ3": {
+      "title": "Changes in administrative recording",
+      "question": "How much of the classification and of its drift is explained by types that stop being recorded, by the 2019 reclassification and by the number of district records (NUM_REGISTROS)?",
+      "evidence": "type states (02), composition control (07), ablation and control without NUM_REGISTROS (08)"
+    },
+    "RQ4": {
+      "title": "Interpretability",
+      "question": "Which variables determine the assignment of the real cluster labels, according to a surrogate whose fidelity is measured on later years, the centroids and the removal of each variable?",
+      "evidence": "centroids (06), ablation (08), surrogate with SHAP, permutation and impurity (09)"
+    },
+    "RQ5": {
+      "title": "Spatial and group context",
+      "question": "Are departmental loads spatially autocorrelated, and do department or type add information to the high-load assignment beyond the load itself?",
+      "evidence": "Moran, LISA, Gi* (10); descriptive Cramér's V and penalised McFadden (11); Holm for valid spatial/structure tests only (14)"
+    },
+    "RQ6": {
+      "title": "Fair forecasting competition",
+      "question": "With the same information (no value of the month being forecast) and on exactly the same observations, does any learner reduce the monthly error of the same-month-last-year rule and of the 12-month historical mean, overall and by department, type and period?",
+      "evidence": "information audit, benchmark and error breakdowns (12), legacy protocol replicated (12), paired tests (14)"
+    },
+    "RQ7": {
+      "title": "Reliability of the intervals",
+      "question": "Do intervals fitted, calibrated and evaluated on separate periods reach their nominal coverage per cell and, accounting for dependence between months and territories, for the national annual total in successive years and in January-March 2026?",
+      "evidence": "conformal coverage, annual coverage over successive origins, bias reconciliation and 2026 issuance (13)"
+    },
+    "RQ8": {
+      "title": "Agreement between manuscript and evidence",
+      "question": "Which numbers of the submitted manuscript are reproduced, which differ, and which statements contradict each other or the source?",
+      "evidence": "manuscript audit (15)"
+    }
+  },
+  "stages": {
+    "01_data_qc": {
+      "title": "Load the MININTER records, normalise columns and departments, integrity checks",
+      "rq": [
+        "RQ0"
+      ],
+      "gpu": false,
+      "depends_on": [],
+      "inputs": [],
+      "outputs": [
+        "steps/01_data_qc/records_clean.parquet",
+        "steps/01_data_qc/coverage_by_year.csv",
+        "steps/01_data_qc/data_quality.json",
+        "steps/01_data_qc/data_dictionary.yaml"
+      ]
+    },
+    "02_population_rates": {
+      "title": "Denominator compatible with the scope, panel with zero / absent / discontinued states, rates",
+      "rq": [
+        "RQ0",
+        "RQ1",
+        "RQ3"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "01_data_qc"
+      ],
+      "inputs": [
+        "steps/01_data_qc/records_clean.parquet"
+      ],
+      "outputs": [
+        "steps/02_population_rates/panel_rates.parquet",
+        "steps/02_population_rates/panel_states.parquet",
+        "steps/02_population_rates/modality_states.csv",
+        "steps/02_population_rates/denominator_status.json",
+        "steps/02_population_rates/absence_policy.json"
+      ]
+    },
+    "03_descriptives": {
+      "title": "Annual totals, type distribution, seasonality and rate distribution",
+      "rq": [
+        "RQ0",
+        "RQ3"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "02_population_rates"
+      ],
+      "inputs": [
+        "steps/02_population_rates/panel_rates.parquet"
+      ],
+      "outputs": [
+        "steps/03_descriptives/annual_totals.csv",
+        "steps/03_descriptives/type_distribution.csv",
+        "steps/03_descriptives/seasonality.csv",
+        "steps/03_descriptives/rate_distribution.json"
+      ]
+    },
+    "04_features_split": {
+      "title": "Features for counts and rates, chronological split 2018-2023 / 2024 / 2025, training-only scaling and PCA",
+      "rq": [
+        "RQ0"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "02_population_rates"
+      ],
+      "inputs": [
+        "steps/02_population_rates/panel_rates.parquet"
+      ],
+      "outputs": [
+        "steps/04_features_split/features.parquet",
+        "steps/04_features_split/scaler.json",
+        "steps/04_features_split/pca_variance.csv",
+        "steps/04_features_split/pca_loadings.csv",
+        "steps/04_features_split/pca_scores.parquet",
+        "steps/04_features_split/basis.json"
+      ]
+    },
+    "05_cluster_competition": {
+      "title": "Five clustering families and a quantile classification, explicit rules, metrics on fit, validation and test years",
+      "rq": [
+        "RQ2"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "04_features_split"
+      ],
+      "inputs": [
+        "steps/04_features_split/features.parquet"
+      ],
+      "outputs": [
+        "steps/05_cluster_competition/search.csv",
+        "steps/05_cluster_competition/comparison.csv",
+        "steps/05_cluster_competition/labels.parquet",
+        "steps/05_cluster_competition/selection.json",
+        "steps/05_cluster_competition/dbscan_grid.csv"
+      ]
+    },
+    "06_partition_validation": {
+      "title": "Bootstrap silhouette, null models, centroids, effect sizes and adjusted Rand agreement",
+      "rq": [
+        "RQ2",
+        "RQ4"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "05_cluster_competition"
+      ],
+      "inputs": [
+        "steps/04_features_split/features.parquet",
+        "steps/05_cluster_competition/labels.parquet"
+      ],
+      "outputs": [
+        "steps/06_partition_validation/bootstrap_silhouette.csv",
+        "steps/06_partition_validation/null_tests.csv",
+        "steps/06_partition_validation/kruskal_dunn.json",
+        "steps/06_partition_validation/ari_matrix.csv",
+        "steps/06_partition_validation/ari_seed.csv",
+        "steps/06_partition_validation/cluster_profiles.csv",
+        "steps/06_partition_validation/centroids.csv"
+      ]
+    },
+    "07_temporal_stability": {
+      "title": "Annual refits, rolling window, composition drift, priority persistence, stress tests",
+      "rq": [
+        "RQ2",
+        "RQ3"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "05_cluster_competition"
+      ],
+      "inputs": [
+        "steps/04_features_split/features.parquet",
+        "steps/05_cluster_competition/labels.parquet"
+      ],
+      "outputs": [
+        "steps/07_temporal_stability/annual_models.csv",
+        "steps/07_temporal_stability/rolling_window.csv",
+        "steps/07_temporal_stability/composition_drift.csv",
+        "steps/07_temporal_stability/priority_by_year.csv",
+        "steps/07_temporal_stability/stress_tests.csv"
+      ]
+    },
+    "08_recording_intensity": {
+      "title": "Counts vs rates priorities, ablation, control without NUM_REGISTROS, quantile vs K-Means lists",
+      "rq": [
+        "RQ1",
+        "RQ3",
+        "RQ4"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "05_cluster_competition"
+      ],
+      "inputs": [
+        "steps/04_features_split/features.parquet",
+        "steps/05_cluster_competition/labels.parquet"
+      ],
+      "outputs": [
+        "steps/08_recording_intensity/ablation.csv",
+        "steps/08_recording_intensity/control_no_records.json",
+        "steps/08_recording_intensity/priority_overlap.csv",
+        "steps/08_recording_intensity/population_comparison.csv",
+        "steps/08_recording_intensity/quantile_vs_kmeans.csv",
+        "steps/08_recording_intensity/absence_priority_sensitivity.csv"
+      ]
+    },
+    "09_explainability": {
+      "title": "Surrogate random forest with held-out fidelity, SHAP, permutation and impurity",
+      "rq": [
+        "RQ4"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "05_cluster_competition"
+      ],
+      "inputs": [
+        "steps/04_features_split/features.parquet",
+        "steps/05_cluster_competition/labels.parquet"
+      ],
+      "outputs": [
+        "steps/09_explainability/surrogate_fidelity.json",
+        "steps/09_explainability/importance_consensus.csv",
+        "steps/09_explainability/shap_sample.parquet"
+      ]
+    },
+    "10_spatial": {
+      "title": "Global Moran's I, LISA and Getis-Ord Gi* under k-nearest-neighbour weights",
+      "rq": [
+        "RQ5"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "04_features_split"
+      ],
+      "inputs": [
+        "steps/04_features_split/features.parquet"
+      ],
+      "outputs": [
+        "steps/10_spatial/moran_global.csv",
+        "steps/10_spatial/local_indicators.csv"
+      ]
+    },
+    "11_equity": {
+      "title": "Descriptive association of high-load assignment with department and type (no fairness or significance claim)",
+      "rq": [
+        "RQ5"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "05_cluster_competition"
+      ],
+      "inputs": [
+        "steps/04_features_split/features.parquet",
+        "steps/05_cluster_competition/labels.parquet"
+      ],
+      "outputs": [
+        "steps/11_equity/equity_tests.csv",
+        "steps/11_equity/mcfadden.csv",
+        "steps/11_equity/alignment.csv"
+      ]
+    },
+    "12_forecast_models": {
+      "title": "Information audit and fair forecasting competition on identical observations; legacy protocol replicated",
+      "rq": [
+        "RQ6"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "02_population_rates"
+      ],
+      "inputs": [
+        "steps/02_population_rates/panel_rates.parquet",
+        "steps/02_population_rates/panel_states.parquet"
+      ],
+      "outputs": [
+        "steps/12_forecast_models/predictions.parquet",
+        "steps/12_forecast_models/metrics.csv",
+        "steps/12_forecast_models/legacy_protocol_metrics.csv",
+        "steps/12_forecast_models/metrics_by_group.csv",
+        "steps/12_forecast_models/info_audit.csv",
+        "steps/12_forecast_models/absence_sensitivity.csv",
+        "steps/12_forecast_models/absence_sensitivity_predictions.parquet"
+      ]
+    },
+    "13_forecast_uncertainty": {
+      "title": "Conformal coverage by cell size, annual coverage over successive origins, bias reconciliation, 2026 issuance",
+      "rq": [
+        "RQ7"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "12_forecast_models"
+      ],
+      "inputs": [
+        "steps/02_population_rates/panel_rates.parquet",
+        "steps/12_forecast_models/predictions.parquet",
+        "steps/12_forecast_models/metrics.csv"
+      ],
+      "outputs": [
+        "steps/13_forecast_uncertainty/conformal_cells.csv",
+        "steps/13_forecast_uncertainty/annual_interval.json",
+        "steps/13_forecast_uncertainty/forecast_2026.csv",
+        "steps/13_forecast_uncertainty/nowcast_check.csv",
+        "steps/13_forecast_uncertainty/annual_coverage.csv",
+        "steps/13_forecast_uncertainty/selection_audit.csv",
+        "steps/13_forecast_uncertainty/annual_reconciliation.csv"
+      ]
+    },
+    "14_statistical_inference": {
+      "title": "Paired block-bootstrap tests with Holm correction and the decision rule",
+      "rq": [
+        "RQ2",
+        "RQ5",
+        "RQ6"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "06_partition_validation",
+        "07_temporal_stability",
+        "08_recording_intensity",
+        "10_spatial",
+        "11_equity",
+        "12_forecast_models"
+      ],
+      "inputs": [
+        "steps/12_forecast_models/predictions.parquet",
+        "steps/06_partition_validation/null_tests.csv"
+      ],
+      "outputs": [
+        "steps/14_statistical_inference/forecast_tests.csv",
+        "steps/14_statistical_inference/claims_tests.csv"
+      ]
+    },
+    "15_manuscript_audit": {
+      "title": "Manuscript numbers against pipeline results, and internal contradictions",
+      "rq": [
+        "RQ8"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "03_descriptives",
+        "06_partition_validation",
+        "07_temporal_stability",
+        "08_recording_intensity",
+        "09_explainability",
+        "10_spatial",
+        "11_equity",
+        "13_forecast_uncertainty"
+      ],
+      "inputs": [],
+      "outputs": [
+        "steps/15_manuscript_audit/manuscript_vs_pipeline.csv",
+        "steps/15_manuscript_audit/internal_inconsistencies.yaml"
+      ]
+    },
+    "16_figures": {
+      "title": "Publication figures (black text, one palette, captions below), PNG + PDF + data",
+      "rq": [
+        "RQ0",
+        "RQ1",
+        "RQ2",
+        "RQ3",
+        "RQ4",
+        "RQ5",
+        "RQ6",
+        "RQ7"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "03_descriptives",
+        "06_partition_validation",
+        "07_temporal_stability",
+        "08_recording_intensity",
+        "09_explainability",
+        "10_spatial",
+        "11_equity",
+        "13_forecast_uncertainty",
+        "14_statistical_inference"
+      ],
+      "inputs": [],
+      "outputs": [
+        "steps/16_figures/figure_index.csv"
+      ]
+    },
+    "17_rq_synthesis": {
+      "title": "Answers to RQ0-RQ8, claims with sources and the RAG index",
+      "rq": [
+        "RQ0",
+        "RQ1",
+        "RQ2",
+        "RQ3",
+        "RQ4",
+        "RQ5",
+        "RQ6",
+        "RQ7",
+        "RQ8"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "14_statistical_inference",
+        "15_manuscript_audit",
+        "16_figures"
+      ],
+      "inputs": [],
+      "outputs": [
+        "rag/rq_answers.yaml",
+        "rag/claims.yaml",
+        "rag/index.json",
+        "rag/REPORT.md",
+        "rag/actualizacion_manuscrito_ES.txt",
+        "rag/revision_status.json",
+        "rag/tabla_actualizacion_manuscrito.csv",
+        "rag/final_answer.yaml"
+      ]
+    },
+    "18_trajectory_panel": {
+      "title": "Departmental monthly series (rates per 100,000), audit of units, states and denominators, reproduction of the exploratory diagnostic",
+      "rq": [
+        "DQ0"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "02_population_rates"
+      ],
+      "inputs": [
+        "steps/02_population_rates/panel_states.parquet"
+      ],
+      "outputs": [
+        "steps/18_trajectory_panel/series.parquet",
+        "steps/18_trajectory_panel/type_series.parquet",
+        "steps/18_trajectory_panel/audit.yaml",
+        "steps/18_trajectory_panel/diagnostic_reproduction.json"
+      ]
+    },
+    "19_similarity_divergence": {
+      "title": "Similarity in the 24-month window, distance in the next 12 months, pair selection from the window only (all 300 pairs per origin)",
+      "rq": [
+        "DQ1"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "18_trajectory_panel"
+      ],
+      "inputs": [
+        "steps/18_trajectory_panel/series.parquet"
+      ],
+      "outputs": [
+        "steps/19_similarity_divergence/pairs_all.csv",
+        "steps/19_similarity_divergence/origins.csv"
+      ]
+    },
+    "20_divergence_reference": {
+      "title": "Regression-to-the-mean reference (no structural change, R1 stable levels and R2 continued trends) with the selection repeated in every replicate",
+      "rq": [
+        "DQ2"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "19_similarity_divergence"
+      ],
+      "inputs": [
+        "steps/18_trajectory_panel/series.parquet",
+        "steps/19_similarity_divergence/pairs_all.csv"
+      ],
+      "outputs": [
+        "steps/20_divergence_reference/reference_summary.csv",
+        "steps/20_divergence_reference/reference_pairs.csv",
+        "steps/20_divergence_reference/reference_draws.csv"
+      ]
+    },
+    "21_divergence_forecast": {
+      "title": "Departmental forecasts (MS and H1) refitted at every origin, separation of the selected pairs, intervals and attributions",
+      "rq": [
+        "DQ3",
+        "DQ5"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "20_divergence_reference"
+      ],
+      "inputs": [
+        "steps/18_trajectory_panel/series.parquet",
+        "steps/19_similarity_divergence/pairs_all.csv",
+        "steps/20_divergence_reference/reference_pairs.csv"
+      ],
+      "outputs": [
+        "steps/21_divergence_forecast/forecasts.parquet",
+        "steps/21_divergence_forecast/monthly_metrics.csv",
+        "steps/21_divergence_forecast/separation_metrics.csv",
+        "steps/21_divergence_forecast/pair_forecasts.csv",
+        "steps/21_divergence_forecast/interval_coverage.csv",
+        "steps/21_divergence_forecast/shap_features.csv",
+        "steps/21_divergence_forecast/shap_pairs.csv",
+        "steps/21_divergence_forecast/hyperparameters.csv",
+        "steps/21_divergence_forecast/pair_predictive_intervals.csv",
+        "steps/21_divergence_forecast/calibration_residuals.parquet",
+        "steps/21_divergence_forecast/selection_audit.csv",
+        "steps/21_divergence_forecast/shap_values.parquet",
+        "steps/21_divergence_forecast/interval_block_sensitivity.csv"
+      ]
+    },
+    "22_divergence_sensitivity": {
+      "title": "Sensitivity (origins, windows, similarity, selection, counts, missing records, recording changes), leave-one-department-out and types",
+      "rq": [
+        "DQ4"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "20_divergence_reference"
+      ],
+      "inputs": [
+        "steps/18_trajectory_panel/series.parquet",
+        "steps/18_trajectory_panel/type_series.parquet"
+      ],
+      "outputs": [
+        "steps/22_divergence_sensitivity/sensitivity.csv",
+        "steps/22_divergence_sensitivity/leave_one_out.csv",
+        "steps/22_divergence_sensitivity/types.csv",
+        "steps/22_divergence_sensitivity/types_annual.csv"
+      ]
+    },
+    "23_divergence_report": {
+      "title": "Figures (Fig11 onwards, FigS15 onwards), answers DQ0-DQ5 and the extension report",
+      "rq": [
+        "DQ0",
+        "DQ1",
+        "DQ2",
+        "DQ3",
+        "DQ4",
+        "DQ5"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "21_divergence_forecast",
+        "22_divergence_sensitivity"
+      ],
+      "inputs": [
+        "steps/19_similarity_divergence/pairs_all.csv",
+        "steps/20_divergence_reference/reference_summary.csv",
+        "steps/21_divergence_forecast/separation_metrics.csv",
+        "steps/22_divergence_sensitivity/sensitivity.csv"
+      ],
+      "outputs": [
+        "steps/23_divergence_report/figure_index.csv",
+        "steps/23_divergence_report/divergence_answers.yaml",
+        "steps/23_divergence_report/DIVERGENCE_REPORT.md"
+      ]
+    },
+    "24_fs_hierarchy": {
+      "title": "Grouped hierarchy of monthly registered cases (national, 3 type groups, 25 departments, 75 cells), 2020-2025, and its audit",
+      "rq": [
+        "FQ0"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "02_population_rates"
+      ],
+      "inputs": [
+        "steps/02_population_rates/panel_states.parquet"
+      ],
+      "outputs": [
+        "steps/24_fs_hierarchy/hierarchy_counts.parquet",
+        "steps/24_fs_hierarchy/summing_matrix.csv",
+        "steps/24_fs_hierarchy/audit.yaml"
+      ]
+    },
+    "25_fs_base_forecasts": {
+      "title": "Rolling-origin base forecasts of every series (rules, exponential smoothing, pooled count GLM, global LightGBM)",
+      "rq": [
+        "FQ1"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "24_fs_hierarchy"
+      ],
+      "inputs": [
+        "steps/24_fs_hierarchy/hierarchy_counts.parquet",
+        "steps/24_fs_hierarchy/summing_matrix.csv"
+      ],
+      "outputs": [
+        "steps/25_fs_base_forecasts/base_forecasts.npz",
+        "steps/25_fs_base_forecasts/forecast_rows.parquet",
+        "steps/25_fs_base_forecasts/fit_audit.csv"
+      ]
+    },
+    "26_fs_foundation": {
+      "title": "Zero-shot foundation models (Chronos-Bolt, Chronos-2) on the same origins; skipped and recorded when unavailable",
+      "rq": [
+        "FQ1"
+      ],
+      "gpu": "optional",
+      "depends_on": [
+        "25_fs_base_forecasts"
+      ],
+      "inputs": [
+        "steps/24_fs_hierarchy/hierarchy_counts.parquet",
+        "steps/25_fs_base_forecasts/base_forecasts.npz"
+      ],
+      "outputs": [
+        "steps/26_fs_foundation/foundation_status.json"
+      ]
+    },
+    "27_fs_evaluate": {
+      "title": "Predictive paths, reconciliation, proper scores, interval coverage, 12-month totals and Diebold-Mariano tests",
+      "rq": [
+        "FQ1",
+        "FQ2",
+        "FQ3",
+        "FQ5"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "25_fs_base_forecasts",
+        "26_fs_foundation"
+      ],
+      "inputs": [
+        "steps/25_fs_base_forecasts/base_forecasts.npz",
+        "steps/26_fs_foundation/foundation_status.json"
+      ],
+      "outputs": [
+        "steps/27_fs_evaluate/scores_by_level.csv",
+        "steps/27_fs_evaluate/scores_rows.parquet",
+        "steps/27_fs_evaluate/totals_12m.csv",
+        "steps/27_fs_evaluate/dm_tests.csv"
+      ]
+    },
+    "28_fs_adaptive_calibration": {
+      "title": "One-month-ahead intervals, static split conformal vs adaptive conformal inference, 2023-12 to 2025-11",
+      "rq": [
+        "FQ4"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "25_fs_base_forecasts",
+        "26_fs_foundation"
+      ],
+      "inputs": [
+        "steps/25_fs_base_forecasts/base_forecasts.npz",
+        "steps/26_fs_foundation/foundation_status.json"
+      ],
+      "outputs": [
+        "steps/28_fs_adaptive_calibration/aci_coverage.csv",
+        "steps/28_fs_adaptive_calibration/aci_paths.parquet"
+      ]
+    },
+    "29_fs_prospective": {
+      "title": "Frozen prospective forecasts for April 2026 - March 2027 with SHA-256 of code, configuration and data (F8)",
+      "rq": [
+        "FQ6"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "25_fs_base_forecasts",
+        "26_fs_foundation",
+        "27_fs_evaluate"
+      ],
+      "inputs": [
+        "steps/25_fs_base_forecasts/base_forecasts.npz",
+        "steps/26_fs_foundation/foundation_status.json"
+      ],
+      "outputs": [
+        "steps/29_fs_prospective/frozen_forecasts.parquet",
+        "steps/29_fs_prospective/protocol_freeze.json",
+        "steps/29_fs_prospective/PROSPECTIVE_PLAN.md"
+      ]
+    },
+    "30_fs_report": {
+      "title": "Figures (Fig18-, FigS19-), answers FQ0-FQ6 and the report of the forecasting-system extension",
+      "rq": [
+        "FQ0",
+        "FQ1",
+        "FQ2",
+        "FQ3",
+        "FQ4",
+        "FQ5",
+        "FQ6"
+      ],
+      "gpu": false,
+      "depends_on": [
+        "24_fs_hierarchy",
+        "25_fs_base_forecasts",
+        "26_fs_foundation",
+        "27_fs_evaluate",
+        "28_fs_adaptive_calibration",
+        "29_fs_prospective"
+      ],
+      "inputs": [
+        "steps/27_fs_evaluate/scores_by_level.csv",
+        "steps/28_fs_adaptive_calibration/aci_coverage.csv"
+      ],
+      "outputs": [
+        "steps/30_fs_report/fsys_answers.yaml",
+        "steps/30_fs_report/FORECAST_SYSTEM_REPORT.md"
+      ]
+    }
+  },
+  "status": {
+    "01_data_qc": "ok",
+    "02_population_rates": "ok",
+    "03_descriptives": "ok",
+    "04_features_split": "ok",
+    "05_cluster_competition": "ok",
+    "06_partition_validation": "ok",
+    "07_temporal_stability": "ok",
+    "08_recording_intensity": "ok",
+    "09_explainability": "ok",
+    "10_spatial": "ok",
+    "11_equity": "ok",
+    "12_forecast_models": "ok",
+    "13_forecast_uncertainty": "ok",
+    "14_statistical_inference": "ok",
+    "15_manuscript_audit": "ok",
+    "16_figures": "ok"
+  }
+}

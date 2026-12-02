@@ -1,0 +1,257 @@
+{
+  "stage": "03_descriptives",
+  "title": "Annual totals, type distribution, seasonality and rate distribution",
+  "rq": [
+    "RQ0",
+    "RQ3"
+  ],
+  "status": "ok",
+  "mode": "smoke",
+  "results_version": 4,
+  "started": "2026-11-26T22:01:21-05:00",
+  "finished": "2026-11-26T22:01:21-05:00",
+  "elapsed_s": 0.2,
+  "depends_on": [
+    {
+      "stage": "02_population_rates",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:01:18-05:00",
+      "results_version": 5
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/02_population_rates/panel_rates.parquet",
+      "bytes": 170719,
+      "sha256": "a96ee86c34f2744947a0b04dfd56a46f8ff0529ce2672ce3b187813b81b3a158"
+    }
+  ],
+  "declared_outputs": [
+    "steps/03_descriptives/annual_totals.csv",
+    "steps/03_descriptives/type_distribution.csv",
+    "steps/03_descriptives/seasonality.csv",
+    "steps/03_descriptives/rate_distribution.json"
+  ],
+  "steps": [
+    {
+      "step": "annual totals",
+      "seconds": 0.026,
+      "status": "ok"
+    },
+    {
+      "step": "composition and states",
+      "seconds": 0.061,
+      "status": "ok"
+    },
+    {
+      "step": "seasonality",
+      "seconds": 0.014,
+      "status": "ok"
+    },
+    {
+      "step": "load distribution",
+      "seconds": 0.009,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "items": []
+  },
+  "key_results": [
+    {
+      "key": "cases_2018",
+      "value": 254071,
+      "unit": "cases",
+      "description": "registered cases in 2018",
+      "source": "steps/03_descriptives/annual_totals.csv"
+    },
+    {
+      "key": "cases_2019",
+      "value": 311889,
+      "unit": "cases",
+      "description": "registered cases in 2019",
+      "source": "steps/03_descriptives/annual_totals.csv"
+    },
+    {
+      "key": "cases_2020",
+      "value": 318923,
+      "unit": "cases",
+      "description": "registered cases in 2020",
+      "source": "steps/03_descriptives/annual_totals.csv"
+    },
+    {
+      "key": "cases_2021",
+      "value": 339915,
+      "unit": "cases",
+      "description": "registered cases in 2021",
+      "source": "steps/03_descriptives/annual_totals.csv"
+    },
+    {
+      "key": "cases_2022",
+      "value": 332123,
+      "unit": "cases",
+      "description": "registered cases in 2022",
+      "source": "steps/03_descriptives/annual_totals.csv"
+    },
+    {
+      "key": "cases_2023",
+      "value": 347494,
+      "unit": "cases",
+      "description": "registered cases in 2023",
+      "source": "steps/03_descriptives/annual_totals.csv"
+    },
+    {
+      "key": "cases_2024",
+      "value": 333168,
+      "unit": "cases",
+      "description": "registered cases in 2024",
+      "source": "steps/03_descriptives/annual_totals.csv"
+    },
+    {
+      "key": "cases_2025",
+      "value": 300694,
+      "unit": "cases",
+      "description": "registered cases in 2025",
+      "source": "steps/03_descriptives/annual_totals.csv"
+    },
+    {
+      "key": "cases_2026",
+      "value": 71901,
+      "unit": "cases",
+      "description": "registered cases in 2026",
+      "source": "steps/03_descriptives/annual_totals.csv"
+    },
+    {
+      "key": "peak_year",
+      "value": 2023,
+      "unit": "year",
+      "description": "year with most registered cases",
+      "source": "steps/03_descriptives/annual_totals.csv"
+    },
+    {
+      "key": "top2_types_share_pct",
+      "value": 87.96244350451649,
+      "unit": "%",
+      "description": "share of the two largest types 2018-2025",
+      "source": "steps/03_descriptives/type_distribution.csv"
+    },
+    {
+      "key": "peak_month",
+      "value": 1,
+      "unit": "month",
+      "description": "month with the largest mean share of annual registered cases",
+      "source": "steps/03_descriptives/seasonality.csv"
+    },
+    {
+      "key": "cases_median_cell",
+      "value": 54.0,
+      "unit": "cases",
+      "description": "median registered cases per observed cell",
+      "source": "steps/03_descriptives/rate_distribution.json"
+    },
+    {
+      "key": "rate_median",
+      "value": 5.036995866189599,
+      "unit": "registered cases per 100,000 inhabitants",
+      "description": "median monthly cell rate",
+      "source": "steps/03_descriptives/rate_distribution.json"
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/03_descriptives/annual_totals.csv",
+      "description": "registered cases and district rows per year (all states)",
+      "bytes": 480,
+      "sha256": "c011ef848a62efbcc47e4a1c7427679841980711ccb864256c3f956414ea741d",
+      "rows": 9,
+      "columns": [
+        "YEAR",
+        "cases",
+        "records",
+        "months",
+        "complete_year",
+        "change_pct"
+      ]
+    },
+    {
+      "path": "steps/03_descriptives/type_distribution.csv",
+      "description": "registered cases and share of each type per year (composition)",
+      "bytes": 3667,
+      "sha256": "15fe0f79a786bae06fec7e1de2b778cfb625837e04bad9bb9bd06b2ab45deb94",
+      "rows": 72,
+      "columns": [
+        "YEAR",
+        "MODALIDAD",
+        "cases",
+        "share_pct"
+      ]
+    },
+    {
+      "path": "steps/03_descriptives/type_monthly_national.csv",
+      "description": "national monthly registered cases per type (shows the 2019 reclassification)",
+      "bytes": 30797,
+      "sha256": "e5f38b69998e41024b0e67de86ad23d6e546ff7d047c713582c6d1c79ecf9d31",
+      "rows": 792,
+      "columns": [
+        "DATE",
+        "MODALIDAD",
+        "TOTAL_CASOS"
+      ]
+    },
+    {
+      "path": "steps/03_descriptives/cell_states_by_year.csv",
+      "description": "cells per state and year (observed, zero, not_recorded, residual)",
+      "bytes": 228,
+      "sha256": "695b9f2c0d221e9539d68b44df5b3be5d58b1a3b2c2e6ffaa54085f5c93e9baa",
+      "rows": 9,
+      "columns": [
+        "YEAR",
+        "not_recorded",
+        "observed",
+        "residual",
+        "zero"
+      ]
+    },
+    {
+      "path": "steps/03_descriptives/seasonality.csv",
+      "description": "registered cases per year and month",
+      "bytes": 3509,
+      "sha256": "8874dfbd31d36971c0692ad7b05d9b3065d7cb79f9bc34bc198ce73a7568f474",
+      "rows": 96,
+      "columns": [
+        "YEAR",
+        "MONTH",
+        "TOTAL_CASOS",
+        "share_of_year"
+      ]
+    },
+    {
+      "path": "steps/03_descriptives/rate_distribution.json",
+      "description": "distribution of the monthly cell load (counts, and rates if available)",
+      "bytes": 601,
+      "sha256": "03aa54b47165a38f6a8296b3e82d96c725847330eb6e86dd1d10e8301571bcde"
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 16,
+    "colab": false,
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "statsmodels": null,
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "error": null
+}

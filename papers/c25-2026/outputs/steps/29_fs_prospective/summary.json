@@ -1,0 +1,333 @@
+{
+  "stage": "29_fs_prospective",
+  "title": "Frozen prospective forecasts for April 2026 - March 2027 with SHA-256 of code, configuration and data (F8)",
+  "rq": [
+    "FQ6"
+  ],
+  "status": "ok",
+  "mode": "full",
+  "results_version": 1,
+  "started": "2026-11-30T01:59:02+00:00",
+  "finished": "2026-11-30T01:59:08+00:00",
+  "elapsed_s": 6.4,
+  "depends_on": [
+    {
+      "stage": "25_fs_base_forecasts",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:53:22+00:00",
+      "results_version": 2
+    },
+    {
+      "stage": "26_fs_foundation",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:54:19+00:00",
+      "results_version": 2
+    },
+    {
+      "stage": "27_fs_evaluate",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:58:54+00:00",
+      "results_version": 2
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/25_fs_base_forecasts/base_forecasts.npz",
+      "bytes": 1966239,
+      "sha256": "07451e56222eb58b34b78d2477de33cc558f2957d57606bb78ae0481d90f1302"
+    },
+    {
+      "path": "steps/26_fs_foundation/foundation_status.json",
+      "bytes": 802,
+      "sha256": "c10d0d014d1785bb90331da615b3d6eac546aae493a99b6a3513c54afde4f135"
+    }
+  ],
+  "declared_outputs": [
+    "steps/29_fs_prospective/frozen_forecasts.parquet",
+    "steps/29_fs_prospective/protocol_freeze.json",
+    "steps/29_fs_prospective/PROSPECTIVE_PLAN.md"
+  ],
+  "steps": [
+    {
+      "step": "seasonal_naive",
+      "seconds": 0.402,
+      "status": "ok"
+    },
+    {
+      "step": "mean_12m",
+      "seconds": 0.377,
+      "status": "ok"
+    },
+    {
+      "step": "mean_3m",
+      "seconds": 0.388,
+      "status": "ok"
+    },
+    {
+      "step": "ets",
+      "seconds": 0.397,
+      "status": "ok"
+    },
+    {
+      "step": "count_glm",
+      "seconds": 0.385,
+      "status": "ok"
+    },
+    {
+      "step": "lightgbm",
+      "seconds": 0.401,
+      "status": "ok"
+    },
+    {
+      "step": "chronos_bolt_small",
+      "seconds": 0.363,
+      "status": "ok"
+    },
+    {
+      "step": "chronos_2",
+      "seconds": 0.372,
+      "status": "ok"
+    },
+    {
+      "step": "chronos_2_grouped",
+      "seconds": 0.394,
+      "status": "ok"
+    },
+    {
+      "step": "chronos_2_cross",
+      "seconds": 0.363,
+      "status": "ok"
+    },
+    {
+      "step": "ens_equal",
+      "seconds": 0.382,
+      "status": "ok"
+    },
+    {
+      "step": "ens_select",
+      "seconds": 0.385,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "items": [
+      {
+        "codigo": "PR-01",
+        "test": "the prospective origin is the last month of the hierarchy (nothing after it is used)",
+        "estado": "PASA",
+        "detalle": "origin 2026-03"
+      },
+      {
+        "codigo": "PR-02",
+        "test": "residual pools of the prospective origin have all their targets observed before it",
+        "estado": "PASA",
+        "detalle": "pool origins 2024-04..2025-03"
+      },
+      {
+        "codigo": "PR-04",
+        "test": "every stored forecast has ordered quantiles",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "PR-03",
+        "test": "frozen in a full run (a smoke run is not valid for prospective use)",
+        "estado": "PASA",
+        "detalle": "full run: valid"
+      }
+    ]
+  },
+  "key_results": [
+    {
+      "key": "prospective_national_12m_total_ens_select",
+      "value": 257028.92215406575,
+      "unit": "registered cases",
+      "description": "median national total Apr 2026 - Mar 2027 by ens_select (sum of monthly medians, base)",
+      "source": "steps/29_fs_prospective/frozen_forecasts_summary.csv"
+    },
+    {
+      "key": "prospective_national_12m_total_mean_3m",
+      "value": 268038.0922144889,
+      "unit": "registered cases",
+      "description": "median national total Apr 2026 - Mar 2027 by mean_3m (sum of monthly medians, base)",
+      "source": "steps/29_fs_prospective/frozen_forecasts_summary.csv"
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/29_fs_prospective/frozen_forecasts.parquet",
+      "description": "prospective forecasts, Apr 2026 - Mar 2027: median, 80/95 % ranges and 99 quantiles per method, reconciliation, series and horizon",
+      "bytes": 28377579,
+      "sha256": "50309190706b56f97f6815c8d05106474018e1b8cac5660cf74174ea804d84fa",
+      "rows": 44928,
+      "columns": [
+        "method",
+        "reconciliation",
+        "series",
+        "level",
+        "h",
+        "target_month",
+        "median",
+        "lo80",
+        "hi80",
+        "lo95",
+        "hi95",
+        "q01",
+        "q02",
+        "q03",
+        "q04",
+        "q05",
+        "q06",
+        "q07",
+        "q08",
+        "q09",
+        "q10",
+        "q11",
+        "q12",
+        "q13",
+        "q14",
+        "q15",
+        "q16",
+        "q17",
+        "q18",
+        "q19",
+        "q20",
+        "q21",
+        "q22",
+        "q23",
+        "q24",
+        "q25",
+        "q26",
+        "q27",
+        "q28",
+        "q29",
+        "q30",
+        "q31",
+        "q32",
+        "q33",
+        "q34",
+        "q35",
+        "q36",
+        "q37",
+        "q38",
+        "q39",
+        "q40",
+        "q41",
+        "q42",
+        "q43",
+        "q44",
+        "q45",
+        "q46",
+        "q47",
+        "q48",
+        "q49",
+        "q50",
+        "q51",
+        "q52",
+        "q53",
+        "q54",
+        "q55",
+        "q56",
+        "q57",
+        "q58",
+        "q59",
+        "q60",
+        "q61",
+        "q62",
+        "q63",
+        "q64",
+        "q65",
+        "q66",
+        "q67",
+        "q68",
+        "q69",
+        "q70",
+        "q71",
+        "q72",
+        "q73",
+        "q74",
+        "q75",
+        "q76",
+        "q77",
+        "q78",
+        "q79",
+        "q80",
+        "q81",
+        "q82",
+        "q83",
+        "q84",
+        "q85",
+        "q86",
+        "q87",
+        "q88",
+        "q89",
+        "q90",
+        "q91",
+        "q92",
+        "q93",
+        "q94",
+        "q95",
+        "q96",
+        "q97",
+        "q98",
+        "q99"
+      ]
+    },
+    {
+      "path": "steps/29_fs_prospective/frozen_forecasts_summary.csv",
+      "description": "national and departmental prospective forecasts (readable copy)",
+      "bytes": 1622401,
+      "sha256": "78e883f9410f8ca77c8814ac5c8f83920543d2a95723f0866ddbe68aa5c963dd",
+      "rows": 11232,
+      "columns": [
+        "method",
+        "reconciliation",
+        "series",
+        "level",
+        "h",
+        "target_month",
+        "median",
+        "lo80",
+        "hi80",
+        "lo95",
+        "hi95"
+      ]
+    },
+    {
+      "path": "steps/29_fs_prospective/protocol_freeze.json",
+      "description": "SHA-256 of code, configuration, data and the frozen forecasts",
+      "bytes": 7860,
+      "sha256": "3c3ae4190047e75a217eba6c419f62fae8893a16f4fecac8d6f7738dbf503af4"
+    },
+    {
+      "path": "steps/29_fs_prospective/PROSPECTIVE_PLAN.md",
+      "description": "plan for scoring the frozen forecasts once published",
+      "bytes": 997,
+      "sha256": "44f11a08ae7ecf275a382c285a5ed272798e86c94144f7d3715e809fa76eaf39"
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "colab": true,
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "statsmodels": "0.15.0",
+    "matplotlib": "3.10.0",
+    "pyarrow": "23.0.1"
+  },
+  "error": null
+}

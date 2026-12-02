@@ -1,0 +1,64 @@
+paper: c25-2026
+generated_utc: '2026-11-30T01:41:14+00:00'
+mode: full
+modes_of_inputs:
+- full
+title_en: Territorial stratification and monthly forecasting of registered cases of violence against women
+  and family-group members in Peru
+title_es: Estratificación territorial y pronóstico mensual de casos registrados de violencia contra la
+  mujer e integrantes del grupo familiar en Perú
+rate_meaning: registered cases per 100,000 inhabitants (not a percentage of victims, not unique persons)
+research_question: How stable and interpretable are the territorial priorities derived from clustering
+  the load of registered cases of violence against women and family-group members in Peru (2018-2025),
+  once population size and changes in administrative recording are taken into account; and to what extent
+  do machine-learning models improve monthly forecasts, and the coverage of their prediction intervals,
+  relative to simple reference methods evaluated on the same observations?
+research_question_es: ¿Qué tan estables e interpretables son las prioridades territoriales derivadas del
+  agrupamiento de la carga de casos registrados de violencia contra la mujer e integrantes del grupo familiar
+  en Perú (2018-2025), considerando el tamaño poblacional y los cambios en el registro administrativo,
+  y en qué medida los modelos de aprendizaje automático mejoran el pronóstico mensual y la cobertura de
+  sus intervalos frente a métodos simples de referencia evaluados sobre las mismas observaciones?
+research_question_plain_es: ¿Podemos identificar qué territorios presentan mayor carga de casos registrados
+  de violencia contra la mujer e integrantes del grupo familiar, comprobar que esa clasificación sea consistente
+  y anticipar los registros futuros mejor que con una regla sencilla, indicando qué tan confiables son
+  las estimaciones?
+decision_rule: supported = Holm-adjusted p < 0.05 with the claimed sign; contradicted = Holm p < 0.05
+  with the opposite sign; not_detected = otherwise, with interval and MDE, never equivalence; descriptive
+  = no test; incomplete = an input (the population denominator) is missing.
+final_answer:
+  basis: rates
+  rates_complete: true
+  slots_en:
+    stability: high stability across seeds (ARI 1.00) and annual refits (ARI 0.85) but limited stability
+      of the top-6 list between years (mean Jaccard 0.47) and between algorithms (K-Means vs Ward ARI
+      0.58; GMM without an interior optimum is not used for agreement)
+    drivers: of load (TASA_100K, then NUM_REGISTROS; surrogate fidelity 98.1 % on 2025), which in turn
+      reflect the type of violence (Cramér's V 0.92)
+    best_method: moving_average_3 (chosen on the separate 2023 selection year); in 2025 the best learner
+      (ridge) and the best reference (moving_average_3) differ by an MAE ratio of 1.04 (reference lower);
+      learners beat a reference in 8 of 20 one-month comparisons after Holm and lose in 1
+    coverage: 95.4 % (cells, 2025; 95.0 % with width scaled by size) and 0/3 annual totals
+  template_es: La clasificación territorial presenta {stability} entre períodos, algoritmos y tratamientos
+    de los datos. Las variables {drivers} explican la asignación de los modelos. Para el pronóstico mensual,
+    {best_method} obtiene el menor error frente a las referencias, y sus intervalos alcanzan {coverage}
+    de cobertura en datos posteriores.
+  warning: null
+  annual_checks:
+  - target_year: 2023
+    observed: 347479.0
+    point_sum: 332123.0
+    block_low: 310607.0
+    block_high: 344882.0
+    observed_in_block: false
+  - target_year: 2024
+    observed: 333153.0
+    point_sum: 362936.3921628248
+    block_low: 396993.4624692592
+    block_high: 407869.2770278986
+    observed_in_block: false
+  - target_year: 2025
+    observed: 300677.0
+    point_sum: 333168.0
+    block_low: 304318.9
+    block_high: 329826.0
+    observed_in_block: false

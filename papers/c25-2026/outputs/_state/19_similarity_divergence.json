@@ -1,0 +1,10 @@
+{
+  "stage": "19_similarity_divergence",
+  "scheme": 3,
+  "key": "87922f15fa27811a9b2eb65a2ac13a4fda3fa126f742e624e4f2f7a518fa6c3e",
+  "mode": "full",
+  "results_version": 1,
+  "code_sha": "6d05b1a8d2c912ef9628edea1d5e9e36e65e3908f49ee89bb0cff31f1c893131",
+  "elapsed_s": 1.62,
+  "finished": "2026-11-30T01:41:22+00:00"
+}

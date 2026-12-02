@@ -1,0 +1,145 @@
+source:
+  dataset: Violencia contra la Mujer e Integrantes del Grupo Familiar [MININTER, Observatorio Nacional
+    de Seguridad Ciudadana]
+  portal: https://www.datosabiertos.gob.pe/dataset/violencia-contra-la-mujer-e-integrantes-del-grupo-familiar-enero-2025
+  system: SIDPOL - Sistema de Denuncias Policiales, Policia Nacional del Peru
+  official_dictionary: 'https://www.datosabiertos.gob.pe/dataset/violencia-contra-la-mujer-e-integrantes-del-grupo-familiar-enero-2025
+    (resource: Diccionario de datos Violencia contra la Mujer e Integrantes del Grupo Familiar, xlsx)'
+unit_of_record: one row = district (UBIGEO_HECHO) x year x month x MODALIDAD; missing rows do not by themselves
+  establish a confirmed zero
+CANTIDAD: CANTIDAD = number of cases (cantidad de casos) registered for that district, month and type;
+  NOT persons, NOT distinct women or victims
+dates: AÑO and MES are the year and month in which the act occurred (fecha del hecho), per the official
+  dictionary
+victims: women AND members of the family group (Law 30364); the file carries no sex or age of the victim,
+  so no exclusively female subset can be separated
+title_scope_note: title and question cover violence against women AND family-group members; rates are
+  registered cases per 100,000 inhabitants, never a share of victims or of unique persons
+observed:
+  rows: 194425
+  sha256: 9f63a08349aed3e7bbf33e8423fa9536ef0f86b79aacc4b308377717cc2748d5
+  encoding: utf-8-sig
+  header_map:
+    MODALIDAD: MODALIDAD
+    PROV_HECHO: PROV_HECHO
+    DIST_HECHO: DIST_HECHO
+    UBIGEO_HECHO: UBIGEO_HECHO
+    YEAR: AÑO
+    MONTH: MES
+    DPTO_HECHO: DPTO_HECHO
+    CANTIDAD: CANTIDAD
+  cantidad_min: 1
+  cantidad_max: 862
+  cantidad_median: 3.0
+  implication: a department-month-type without rows is either zero cases or a type not being recorded
+    or an unreported observation; stage 02 uses a declared assumption, not official confirmation
+  sum_of_cantidad_is: a number of registered cases; it is not a number of distinct women, victims or persons
+  department_mapping:
+  - DPTO_RAW: AMAZONAS
+    REGION: AMAZONAS
+    rows: 6191
+  - DPTO_RAW: ANCASH
+    REGION: ANCASH
+    rows: 11268
+  - DPTO_RAW: APURIMAC
+    REGION: APURIMAC
+    rows: 7104
+  - DPTO_RAW: AREQUIPA
+    REGION: AREQUIPA
+    rows: 13943
+  - DPTO_RAW: AYACUCHO
+    REGION: AYACUCHO
+    rows: 7859
+  - DPTO_RAW: CAJAMARCA
+    REGION: CAJAMARCA
+    rows: 8989
+  - DPTO_RAW: CUSCO
+    REGION: CUSCO
+    rows: 15312
+  - DPTO_RAW: HUANCAVELICA
+    REGION: HUANCAVELICA
+    rows: 4484
+  - DPTO_RAW: HUANUCO
+    REGION: HUANUCO
+    rows: 6255
+  - DPTO_RAW: ICA
+    REGION: ICA
+    rows: 8537
+  - DPTO_RAW: JUNIN
+    REGION: JUNIN
+    rows: 13691
+  - DPTO_RAW: LA LIBERTAD
+    REGION: LA LIBERTAD
+    rows: 9533
+  - DPTO_RAW: LAMBAYEQUE
+    REGION: LAMBAYEQUE
+    rows: 8175
+  - DPTO_RAW: LIMA METROPOLITANA
+    REGION: LIMA
+    rows: 15550
+  - DPTO_RAW: LORETO
+    REGION: LORETO
+    rows: 2708
+  - DPTO_RAW: MADRE DE DIOS
+    REGION: MADRE DE DIOS
+    rows: 1692
+  - DPTO_RAW: MOQUEGUA
+    REGION: MOQUEGUA
+    rows: 1457
+  - DPTO_RAW: PASCO
+    REGION: PASCO
+    rows: 3778
+  - DPTO_RAW: PIURA
+    REGION: PIURA
+    rows: 10310
+  - DPTO_RAW: PROV. CONST. DEL CALLAO
+    REGION: CALLAO
+    rows: 2337
+  - DPTO_RAW: PUNO
+    REGION: PUNO
+    rows: 8882
+  - DPTO_RAW: REGION LIMA
+    REGION: LIMA
+    rows: 10324
+  - DPTO_RAW: SAN MARTIN
+    REGION: SAN MARTIN
+    rows: 8905
+  - DPTO_RAW: TACNA
+    REGION: TACNA
+    rows: 2493
+  - DPTO_RAW: TUMBES
+    REGION: TUMBES
+    rows: 2229
+  - DPTO_RAW: UCAYALI
+    REGION: UCAYALI
+    rows: 2419
+  types_first_last_year:
+    AMENAZA GRAVE:
+      first: 2018
+      last: 2026
+    COACCION GRAVE:
+      first: 2018
+      last: 2026
+    MALTRATO SIN LESION:
+      first: 2018
+      last: 2019
+    VIOLENCIA ECONOMICA O PATRIMONIAL:
+      first: 2018
+      last: 2026
+    VIOLENCIA FISICA:
+      first: 2018
+      last: 2026
+    VIOLENCIA FISICA Y PSICOLOGICA:
+      first: 2018
+      last: 2021
+    VIOLENCIA PSICOLOGICA:
+      first: 2018
+      last: 2026
+    VIOLENCIA SEXUAL:
+      first: 2018
+      last: 2026
+excluded:
+  null_key: 0
+  month_out_of_range: 0
+  non_positive_count: 0
+  exact_duplicates: 0

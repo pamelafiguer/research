@@ -1,0 +1,10 @@
+{
+  "stage": "20_divergence_reference",
+  "scheme": 3,
+  "key": "523b59a320b738bc73ab139632063e6a6f81a6d8a4ab692944a8adeb2184a9dd",
+  "mode": "full",
+  "results_version": 1,
+  "code_sha": "df8c5381513db255ea88894a0bad3bf8dba99242257dba7b9a8214fccaa8ac60",
+  "elapsed_s": 4.11,
+  "finished": "2026-11-30T01:41:26+00:00"
+}

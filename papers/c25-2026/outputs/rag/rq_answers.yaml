@@ -1,0 +1,221 @@
+paper: c25-2026
+generated_utc: '2026-11-30T01:41:14+00:00'
+mode: full
+modes_of_inputs:
+- full
+title_en: Territorial stratification and monthly forecasting of registered cases of violence against women
+  and family-group members in Peru
+title_es: Estratificación territorial y pronóstico mensual de casos registrados de violencia contra la
+  mujer e integrantes del grupo familiar en Perú
+rate_meaning: registered cases per 100,000 inhabitants (not a percentage of victims, not unique persons)
+research_question: How stable and interpretable are the territorial priorities derived from clustering
+  the load of registered cases of violence against women and family-group members in Peru (2018-2025),
+  once population size and changes in administrative recording are taken into account; and to what extent
+  do machine-learning models improve monthly forecasts, and the coverage of their prediction intervals,
+  relative to simple reference methods evaluated on the same observations?
+research_question_es: ¿Qué tan estables e interpretables son las prioridades territoriales derivadas del
+  agrupamiento de la carga de casos registrados de violencia contra la mujer e integrantes del grupo familiar
+  en Perú (2018-2025), considerando el tamaño poblacional y los cambios en el registro administrativo,
+  y en qué medida los modelos de aprendizaje automático mejoran el pronóstico mensual y la cobertura de
+  sus intervalos frente a métodos simples de referencia evaluados sobre las mismas observaciones?
+research_question_plain_es: ¿Podemos identificar qué territorios presentan mayor carga de casos registrados
+  de violencia contra la mujer e integrantes del grupo familiar, comprobar que esa clasificación sea consistente
+  y anticipar los registros futuros mejor que con una regla sencilla, indicando qué tan confiables son
+  las estimaciones?
+decision_rule: supported = Holm-adjusted p < 0.05 with the claimed sign; contradicted = Holm p < 0.05
+  with the opposite sign; not_detected = otherwise, with interval and MDE, never equivalence; descriptive
+  = no test; incomplete = an input (the population denominator) is missing.
+answers:
+  RQ0:
+    status: answered
+    claims:
+    - RQ0-01
+    - RQ0-02
+    - RQ0-03
+    - RQ0-04
+    answer: File, period, totals and cell states verified; rates of registered cases per 100,000 inhabitants
+      available.
+    caveats:
+    - Registered cases measure demand on the police system, not violence experienced; rates are not a
+      share of victims.
+    title: Data, scope and denominator
+    question: Is the official January 2018 - March 2026 file the one analysed (hash, period, totals),
+      what does a record represent, is the denominator compatible with the scope of the cases, and are
+      zero, absent and discontinued cells kept apart?
+    stages:
+    - 01_data_qc
+    - 02_population_rates
+    - 03_descriptives
+    - 04_features_split
+    - 16_figures
+    - 17_rq_synthesis
+  RQ1:
+    status: answered
+    claims:
+    - RQ1-01
+    answer: Population adjustment changes the lists (mean Jaccard 0.364).
+    caveats:
+    - Rates still mix incidence with access to reporting.
+    title: What changes when population is considered
+    question: Which departments enter or leave the priority list when the same clustering is run on registered
+      cases per 100,000 inhabitants instead of counts?
+    stages:
+    - 02_population_rates
+    - 08_recording_intensity
+    - 16_figures
+    - 17_rq_synthesis
+  RQ2:
+    status: supported
+    claims:
+    - RQ2-01
+    - RQ2-02
+    - RQ2-03
+    - RQ2-04
+    - RQ2-05
+    - RQ2-06
+    - RQ2-07
+    - RQ2-08
+    - RQ2-09
+    answer: 'Seed ARI 1.00, annual-refit ARI 0.85; against the strong null: supported. K-Means vs the
+      quantile classification: ARI 0.70; K-Means vs Ward ARI 0.58 (GMM degenerate, see caveats); consecutive-year
+      top-6 lists Jaccard 0.47.'
+    caveats:
+    - 'kmeans: k = 2 is the smallest admissible partition of its grid [2, 10], not a truncated search;
+      two components are preferred to one (BIC difference 5,890). Silhouette chose k = 2, Calinski-Harabasz
+      k = 2, Davies-Bouldin k = 10.'
+    - 'gmm: the BIC is lowest at the upper border k = 20 of [2, 20], jumps erratically between neighbouring
+      k, and the silhouette on the fit rows is 0.015: no interior optimum, so GMM is reported as degenerate
+      and left out of the agreement between algorithms.'
+    - 'ward: k = 2 is the smallest admissible partition of its grid [2, 10], not a truncated search; two
+      components are preferred to one (BIC difference 5,890).'
+    title: Consistency of the classification
+    question: Do the groups and the priority list hold across algorithms, seeds and periods, against a
+      transparent quantile classification, and beyond a marginal-preserving null?
+    stages:
+    - 05_cluster_competition
+    - 06_partition_validation
+    - 07_temporal_stability
+    - 14_statistical_inference
+    - 16_figures
+    - 17_rq_synthesis
+  RQ3:
+    status: answered
+    claims:
+    - RQ3-01
+    - RQ3-02
+    - RQ3-03
+    answer: 'Composition effect of retired types on the high-group share: 18.1 pp (all types) vs 22.4
+      pp (types recorded every year). Removing NUM_REGISTROS: 2025 ARI 0.96, priority-list Jaccard 1.00.'
+    caveats:
+    - Composition effects must be removed before reading any trend in the high group.
+    title: Changes in administrative recording
+    question: How much of the classification and of its drift is explained by types that stop being recorded,
+      by the 2019 reclassification and by the number of district records (NUM_REGISTROS)?
+    stages:
+    - 02_population_rates
+    - 03_descriptives
+    - 07_temporal_stability
+    - 08_recording_intensity
+    - 16_figures
+    - 17_rq_synthesis
+  RQ4:
+    status: answered
+    claims:
+    - RQ4-01
+    - RQ4-02
+    - RQ4-03
+    answer: The assignment is explained by the load variables (TASA_100K first) and, through them, by
+      the type of violence (Cramér's V 0.923).
+    caveats:
+    - The surrogate explains the partition, not the causes of violence; KW on LOAD is circular and is
+      not evidence.
+    title: Interpretability
+    question: Which variables determine the assignment of the real cluster labels, according to a surrogate
+      whose fidelity is measured on later years, the centroids and the removal of each variable?
+    stages:
+    - 06_partition_validation
+    - 08_recording_intensity
+    - 09_explainability
+    - 16_figures
+    - 17_rq_synthesis
+  RQ5:
+    status: answered
+    claims:
+    - RQ5-01
+    - RQ5-02
+    - RQ5-03
+    answer: Departmental loads are spatially autocorrelated. Department/type increments are descriptive;
+      repeated panel observations and penalised fits do not justify the previous chi-square significance
+      claims.
+    caveats:
+    - Weights from approximate capital coordinates; contiguity weights remain a sensitivity check.
+    title: Spatial and group context
+    question: Are departmental loads spatially autocorrelated, and do department or type add information
+      to the high-load assignment beyond the load itself?
+    stages:
+    - 10_spatial
+    - 11_equity
+    - 14_statistical_inference
+    - 16_figures
+    - 17_rq_synthesis
+  RQ6:
+    status: answered
+    claims:
+    - RQ6-01
+    - RQ6-02
+    - RQ6-03
+    - RQ6-04
+    - RQ6-05
+    answer: 'With equal information and identical cells: one month ahead, some learner beats seasonal_moving_average_3,
+      seasonal_naive but none beats historical_mean_12m, moving_average_3, and some learner is worse than
+      moving_average_3; twelve months ahead, some learner beats seasonal_moving_average_3 but none beats
+      historical_mean_12m, moving_average_3, seasonal_naive.'
+    caveats:
+    - Every method over-predicted 2025 (mean bias 5.1 to 23.7 cases per cell, one month ahead), a year
+      in which registered cases changed -9.7 %.
+    title: Fair forecasting competition
+    question: With the same information (no value of the month being forecast) and on exactly the same
+      observations, does any learner reduce the monthly error of the same-month-last-year rule and of
+      the 12-month historical mean, overall and by department, type and period?
+    stages:
+    - 12_forecast_models
+    - 14_statistical_inference
+    - 16_figures
+    - 17_rq_synthesis
+  RQ7:
+    status: answered
+    claims:
+    - RQ7-01
+    - RQ7-02
+    - RQ7-03
+    - RQ7-04
+    - RQ7-05
+    answer: Cell intervals reach 95.4 % overall (nominal 95 %) with a 13.7 pp spread across cell sizes;
+      annual intervals calibrated only on earlier years contained the observed eligible subtotal in 0/3
+      years (block) and 0/3 (independent cells).
+    caveats:
+    - Only three annual checks are available. Method choice precedes the reserved calibration year. Coverage
+      is empirical and may fail; no operational 95% guarantee. Full and eligible totals are reconciled
+      separately. Simulated origins do not prove real-time data availability.
+    title: Reliability of the intervals
+    question: Do intervals fitted, calibrated and evaluated on separate periods reach their nominal coverage
+      per cell and, accounting for dependence between months and territories, for the national annual
+      total in successive years and in January-March 2026?
+    stages:
+    - 13_forecast_uncertainty
+    - 16_figures
+    - 17_rq_synthesis
+  RQ8:
+    status: answered
+    claims:
+    - RQ8-01
+    - RQ8-02
+    answer: Data volumes are reproduced; clustering and forecasting numbers differ because the manuscript
+      mixed bases and protocols (see the audit table).
+    caveats: []
+    title: Agreement between manuscript and evidence
+    question: Which numbers of the submitted manuscript are reproduced, which differ, and which statements
+      contradict each other or the source?
+    stages:
+    - 15_manuscript_audit
+    - 17_rq_synthesis

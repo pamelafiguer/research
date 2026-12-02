@@ -1,0 +1,14 @@
+{
+  "mode": "full",
+  "manuscript_status": "requires_author_review",
+  "results_citable": true,
+  "manuscript_updated_automatically": false,
+  "annual_coverage_empirical": "0/3",
+  "annual_95pct_guarantee": false,
+  "association_inference": "descriptive_only",
+  "absence_policy": "assumed zeros; sensitivity exported; no official absence=zero rule verified",
+  "availability": "retrospective single-vintage simulation; release delays not verified",
+  "scope": "registered cases against women AND family-group members; not unique victims",
+  "code_revision": "A2-restored-base-selection-calibration-absence",
+  "scope_note": "This synthesis covers stages 01-17 only; the separate trajectory question is answered by stage 23."
+}

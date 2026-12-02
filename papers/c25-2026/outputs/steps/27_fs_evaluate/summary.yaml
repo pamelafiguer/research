@@ -1,0 +1,865 @@
+stage: 27_fs_evaluate
+title: Predictive paths, reconciliation, proper scores, interval coverage, 12-month totals and Diebold-Mariano
+  tests
+rq:
+- FQ1
+- FQ2
+- FQ3
+- FQ5
+status: ok
+mode: full
+results_version: 2
+started: '2026-11-30T01:54:24+00:00'
+finished: '2026-11-30T01:58:54+00:00'
+elapsed_s: 269.9
+depends_on:
+- stage: 25_fs_base_forecasts
+  status: ok
+  mode: full
+  finished: '2026-11-30T01:53:22+00:00'
+  results_version: 2
+- stage: 26_fs_foundation
+  status: ok
+  mode: full
+  finished: '2026-11-30T01:54:19+00:00'
+  results_version: 2
+inputs:
+- path: steps/25_fs_base_forecasts/base_forecasts.npz
+  bytes: 1966239
+  sha256: 07451e56222eb58b34b78d2477de33cc558f2957d57606bb78ae0481d90f1302
+- path: steps/26_fs_foundation/foundation_status.json
+  bytes: 802
+  sha256: c10d0d014d1785bb90331da615b3d6eac546aae493a99b6a3513c54afde4f135
+declared_outputs:
+- steps/27_fs_evaluate/scores_by_level.csv
+- steps/27_fs_evaluate/scores_rows.parquet
+- steps/27_fs_evaluate/totals_12m.csv
+- steps/27_fs_evaluate/dm_tests.csv
+steps:
+- step: 2023-12 seasonal_naive
+  seconds: 1.623
+  status: ok
+- step: 2023-12 mean_12m
+  seconds: 1.542
+  status: ok
+- step: 2023-12 mean_3m
+  seconds: 1.539
+  status: ok
+- step: 2023-12 ets
+  seconds: 1.499
+  status: ok
+- step: 2023-12 count_glm
+  seconds: 1.599
+  status: ok
+- step: 2023-12 lightgbm
+  seconds: 1.552
+  status: ok
+- step: 2023-12 chronos_bolt_small
+  seconds: 1.84
+  status: ok
+- step: 2023-12 chronos_2
+  seconds: 2.342
+  status: ok
+- step: 2023-12 chronos_2_grouped
+  seconds: 1.937
+  status: ok
+- step: 2023-12 chronos_2_cross
+  seconds: 1.507
+  status: ok
+- step: 2023-12 ens_equal
+  seconds: 1.515
+  status: ok
+- step: 2023-12 ens_select
+  seconds: 1.502
+  status: ok
+- step: 2024-01 seasonal_naive
+  seconds: 1.534
+  status: ok
+- step: 2024-01 mean_12m
+  seconds: 1.516
+  status: ok
+- step: 2024-01 mean_3m
+  seconds: 1.512
+  status: ok
+- step: 2024-01 ets
+  seconds: 2.063
+  status: ok
+- step: 2024-01 count_glm
+  seconds: 1.985
+  status: ok
+- step: 2024-01 lightgbm
+  seconds: 1.806
+  status: ok
+- step: 2024-01 chronos_bolt_small
+  seconds: 1.511
+  status: ok
+- step: 2024-01 chronos_2
+  seconds: 1.498
+  status: ok
+- step: 2024-01 chronos_2_grouped
+  seconds: 1.577
+  status: ok
+- step: 2024-01 chronos_2_cross
+  seconds: 1.495
+  status: ok
+- step: 2024-01 ens_equal
+  seconds: 1.518
+  status: ok
+- step: 2024-01 ens_select
+  seconds: 1.473
+  status: ok
+- step: 2024-02 seasonal_naive
+  seconds: 2.083
+  status: ok
+- step: 2024-02 mean_12m
+  seconds: 2.284
+  status: ok
+- step: 2024-02 mean_3m
+  seconds: 1.655
+  status: ok
+- step: 2024-02 ets
+  seconds: 1.519
+  status: ok
+- step: 2024-02 count_glm
+  seconds: 1.516
+  status: ok
+- step: 2024-02 lightgbm
+  seconds: 1.545
+  status: ok
+- step: 2024-02 chronos_bolt_small
+  seconds: 1.497
+  status: ok
+- step: 2024-02 chronos_2
+  seconds: 1.537
+  status: ok
+- step: 2024-02 chronos_2_grouped
+  seconds: 1.611
+  status: ok
+- step: 2024-02 chronos_2_cross
+  seconds: 2.3
+  status: ok
+- step: 2024-02 ens_equal
+  seconds: 2.054
+  status: ok
+- step: 2024-02 ens_select
+  seconds: 1.526
+  status: ok
+- step: 2024-03 seasonal_naive
+  seconds: 1.521
+  status: ok
+- step: 2024-03 mean_12m
+  seconds: 1.505
+  status: ok
+- step: 2024-03 mean_3m
+  seconds: 1.521
+  status: ok
+- step: 2024-03 ets
+  seconds: 1.523
+  status: ok
+- step: 2024-03 count_glm
+  seconds: 1.531
+  status: ok
+- step: 2024-03 lightgbm
+  seconds: 2.01
+  status: ok
+- step: 2024-03 chronos_bolt_small
+  seconds: 2.228
+  status: ok
+- step: 2024-03 chronos_2
+  seconds: 1.83
+  status: ok
+- step: 2024-03 chronos_2_grouped
+  seconds: 1.557
+  status: ok
+- step: 2024-03 chronos_2_cross
+  seconds: 1.52
+  status: ok
+- step: 2024-03 ens_equal
+  seconds: 1.53
+  status: ok
+- step: 2024-03 ens_select
+  seconds: 1.541
+  status: ok
+- step: 2024-04 seasonal_naive
+  seconds: 1.512
+  status: ok
+- step: 2024-04 mean_12m
+  seconds: 1.551
+  status: ok
+- step: 2024-04 mean_3m
+  seconds: 2.109
+  status: ok
+- step: 2024-04 ets
+  seconds: 2.312
+  status: ok
+- step: 2024-04 count_glm
+  seconds: 1.621
+  status: ok
+- step: 2024-04 lightgbm
+  seconds: 1.567
+  status: ok
+- step: 2024-04 chronos_bolt_small
+  seconds: 1.543
+  status: ok
+- step: 2024-04 chronos_2
+  seconds: 1.513
+  status: ok
+- step: 2024-04 chronos_2_grouped
+  seconds: 1.499
+  status: ok
+- step: 2024-04 chronos_2_cross
+  seconds: 1.54
+  status: ok
+- step: 2024-04 ens_equal
+  seconds: 1.69
+  status: ok
+- step: 2024-04 ens_select
+  seconds: 2.295
+  status: ok
+- step: 2024-05 seasonal_naive
+  seconds: 1.994
+  status: ok
+- step: 2024-05 mean_12m
+  seconds: 1.509
+  status: ok
+- step: 2024-05 mean_3m
+  seconds: 1.504
+  status: ok
+- step: 2024-05 ets
+  seconds: 1.537
+  status: ok
+- step: 2024-05 count_glm
+  seconds: 1.524
+  status: ok
+- step: 2024-05 lightgbm
+  seconds: 1.527
+  status: ok
+- step: 2024-05 chronos_bolt_small
+  seconds: 1.535
+  status: ok
+- step: 2024-05 chronos_2
+  seconds: 1.918
+  status: ok
+- step: 2024-05 chronos_2_grouped
+  seconds: 2.26
+  status: ok
+- step: 2024-05 chronos_2_cross
+  seconds: 1.78
+  status: ok
+- step: 2024-05 ens_equal
+  seconds: 1.537
+  status: ok
+- step: 2024-05 ens_select
+  seconds: 1.498
+  status: ok
+- step: 2024-06 seasonal_naive
+  seconds: 1.508
+  status: ok
+- step: 2024-06 mean_12m
+  seconds: 1.497
+  status: ok
+- step: 2024-06 mean_3m
+  seconds: 1.51
+  status: ok
+- step: 2024-06 ets
+  seconds: 1.463
+  status: ok
+- step: 2024-06 count_glm
+  seconds: 2.087
+  status: ok
+- step: 2024-06 lightgbm
+  seconds: 2.183
+  status: ok
+- step: 2024-06 chronos_bolt_small
+  seconds: 1.644
+  status: ok
+- step: 2024-06 chronos_2
+  seconds: 1.487
+  status: ok
+- step: 2024-06 chronos_2_grouped
+  seconds: 1.485
+  status: ok
+- step: 2024-06 chronos_2_cross
+  seconds: 1.522
+  status: ok
+- step: 2024-06 ens_equal
+  seconds: 1.519
+  status: ok
+- step: 2024-06 ens_select
+  seconds: 1.515
+  status: ok
+- step: 2024-07 seasonal_naive
+  seconds: 1.564
+  status: ok
+- step: 2024-07 mean_12m
+  seconds: 2.13
+  status: ok
+- step: 2024-07 mean_3m
+  seconds: 2.098
+  status: ok
+- step: 2024-07 ets
+  seconds: 1.619
+  status: ok
+- step: 2024-07 count_glm
+  seconds: 1.522
+  status: ok
+- step: 2024-07 lightgbm
+  seconds: 1.516
+  status: ok
+- step: 2024-07 chronos_bolt_small
+  seconds: 1.536
+  status: ok
+- step: 2024-07 chronos_2
+  seconds: 1.552
+  status: ok
+- step: 2024-07 chronos_2_grouped
+  seconds: 1.499
+  status: ok
+- step: 2024-07 chronos_2_cross
+  seconds: 1.739
+  status: ok
+- step: 2024-07 ens_equal
+  seconds: 2.329
+  status: ok
+- step: 2024-07 ens_select
+  seconds: 1.884
+  status: ok
+- step: 2024-08 seasonal_naive
+  seconds: 1.526
+  status: ok
+- step: 2024-08 mean_12m
+  seconds: 1.545
+  status: ok
+- step: 2024-08 mean_3m
+  seconds: 1.532
+  status: ok
+- step: 2024-08 ets
+  seconds: 1.507
+  status: ok
+- step: 2024-08 count_glm
+  seconds: 1.503
+  status: ok
+- step: 2024-08 lightgbm
+  seconds: 1.525
+  status: ok
+- step: 2024-08 chronos_bolt_small
+  seconds: 2.127
+  status: ok
+- step: 2024-08 chronos_2
+  seconds: 2.221
+  status: ok
+- step: 2024-08 chronos_2_grouped
+  seconds: 1.635
+  status: ok
+- step: 2024-08 chronos_2_cross
+  seconds: 1.531
+  status: ok
+- step: 2024-08 ens_equal
+  seconds: 1.507
+  status: ok
+- step: 2024-08 ens_select
+  seconds: 1.493
+  status: ok
+- step: 2024-09 seasonal_naive
+  seconds: 1.506
+  status: ok
+- step: 2024-09 mean_12m
+  seconds: 1.497
+  status: ok
+- step: 2024-09 mean_3m
+  seconds: 1.51
+  status: ok
+- step: 2024-09 ets
+  seconds: 2.006
+  status: ok
+- step: 2024-09 count_glm
+  seconds: 2.269
+  status: ok
+- step: 2024-09 lightgbm
+  seconds: 1.574
+  status: ok
+- step: 2024-09 chronos_bolt_small
+  seconds: 1.511
+  status: ok
+- step: 2024-09 chronos_2
+  seconds: 1.513
+  status: ok
+- step: 2024-09 chronos_2_grouped
+  seconds: 1.491
+  status: ok
+- step: 2024-09 chronos_2_cross
+  seconds: 1.599
+  status: ok
+- step: 2024-09 ens_equal
+  seconds: 1.484
+  status: ok
+- step: 2024-09 ens_select
+  seconds: 1.998
+  status: ok
+- step: 2024-10 seasonal_naive
+  seconds: 2.079
+  status: ok
+- step: 2024-10 mean_12m
+  seconds: 1.926
+  status: ok
+- step: 2024-10 mean_3m
+  seconds: 1.524
+  status: ok
+- step: 2024-10 ets
+  seconds: 1.542
+  status: ok
+- step: 2024-10 count_glm
+  seconds: 1.493
+  status: ok
+- step: 2024-10 lightgbm
+  seconds: 1.577
+  status: ok
+- step: 2024-10 chronos_bolt_small
+  seconds: 1.538
+  status: ok
+- step: 2024-10 chronos_2
+  seconds: 1.517
+  status: ok
+- step: 2024-10 chronos_2_grouped
+  seconds: 2.152
+  status: ok
+- step: 2024-10 chronos_2_cross
+  seconds: 2.278
+  status: ok
+- step: 2024-10 ens_equal
+  seconds: 1.593
+  status: ok
+- step: 2024-10 ens_select
+  seconds: 1.517
+  status: ok
+- step: 2024-11 seasonal_naive
+  seconds: 1.512
+  status: ok
+- step: 2024-11 mean_12m
+  seconds: 1.52
+  status: ok
+- step: 2024-11 mean_3m
+  seconds: 1.52
+  status: ok
+- step: 2024-11 ets
+  seconds: 1.534
+  status: ok
+- step: 2024-11 count_glm
+  seconds: 1.773
+  status: ok
+- step: 2024-11 lightgbm
+  seconds: 2.247
+  status: ok
+- step: 2024-11 chronos_bolt_small
+  seconds: 2.009
+  status: ok
+- step: 2024-11 chronos_2
+  seconds: 1.556
+  status: ok
+- step: 2024-11 chronos_2_grouped
+  seconds: 1.51
+  status: ok
+- step: 2024-11 chronos_2_cross
+  seconds: 1.595
+  status: ok
+- step: 2024-11 ens_equal
+  seconds: 1.542
+  status: ok
+- step: 2024-11 ens_select
+  seconds: 1.516
+  status: ok
+- step: 2024-12 seasonal_naive
+  seconds: 1.61
+  status: ok
+- step: 2024-12 mean_12m
+  seconds: 1.912
+  status: ok
+- step: 2024-12 mean_3m
+  seconds: 2.04
+  status: ok
+- step: 2024-12 ets
+  seconds: 1.821
+  status: ok
+- step: 2024-12 count_glm
+  seconds: 1.551
+  status: ok
+- step: 2024-12 lightgbm
+  seconds: 1.522
+  status: ok
+- step: 2024-12 chronos_bolt_small
+  seconds: 1.513
+  status: ok
+- step: 2024-12 chronos_2
+  seconds: 1.506
+  status: ok
+- step: 2024-12 chronos_2_grouped
+  seconds: 1.514
+  status: ok
+- step: 2024-12 chronos_2_cross
+  seconds: 1.574
+  status: ok
+- step: 2024-12 ens_equal
+  seconds: 2.065
+  status: ok
+- step: 2024-12 ens_select
+  seconds: 2.187
+  status: ok
+checks:
+  passed: 4
+  failed: 0
+  skipped: 0
+  items:
+  - codigo: FE-04
+    test: no evaluation target after the evaluation end (the prospective origin is not scored)
+    estado: PASA
+    detalle: last target 2025-12
+  - codigo: FE-02
+    test: every residual pool uses only paths whose targets precede the origin
+    estado: PASA
+    detalle: ''
+  - codigo: FE-01
+    test: every reconciled draw is coherent (aggregates equal the sum of their cells)
+    estado: PASA
+    detalle: max deviation 0.00e+00
+  - codigo: FE-03
+    test: every method and reconciliation scored on the same rows
+    estado: PASA
+    detalle: 16224 rows each
+key_results:
+- key: best_crps_national
+  value: mean_3m + base
+  unit: ''
+  description: lowest mean CRPS at the national level
+  source: steps/27_fs_evaluate/scores_by_level.csv
+- key: best_crps_skill_national
+  value: 0.201
+  unit: fraction
+  description: CRPS skill of the best combination vs seasonal naive (base), national
+  source: steps/27_fs_evaluate/scores_by_level.csv
+- key: best_crps_type
+  value: mean_3m + base
+  unit: ''
+  description: lowest mean CRPS at the type level
+  source: steps/27_fs_evaluate/scores_by_level.csv
+- key: best_crps_skill_type
+  value: 0.2023
+  unit: fraction
+  description: CRPS skill of the best combination vs seasonal naive (base), type
+  source: steps/27_fs_evaluate/scores_by_level.csv
+- key: best_crps_department
+  value: chronos_2_cross + ols
+  unit: ''
+  description: lowest mean CRPS at the department level
+  source: steps/27_fs_evaluate/scores_by_level.csv
+- key: best_crps_skill_department
+  value: 0.1743
+  unit: fraction
+  description: CRPS skill of the best combination vs seasonal naive (base), department
+  source: steps/27_fs_evaluate/scores_by_level.csv
+- key: best_crps_bottom
+  value: chronos_2_cross + ols
+  unit: ''
+  description: lowest mean CRPS at the bottom level
+  source: steps/27_fs_evaluate/scores_by_level.csv
+- key: best_crps_skill_bottom
+  value: 0.189
+  unit: fraction
+  description: CRPS skill of the best combination vs seasonal naive (base), bottom
+  source: steps/27_fs_evaluate/scores_by_level.csv
+- key: dm_better_than_reference
+  value: 108
+  unit: comparisons
+  description: comparisons better than the seasonal naive rule after Holm
+  source: steps/27_fs_evaluate/dm_tests.csv
+- key: beats_every_rule_all_series_scaled_h1
+  value: none
+  unit: ''
+  description: methods better than all three rules after Holm (all series scaled, h = 1)
+  source: steps/27_fs_evaluate/beats_every_rule.csv
+- key: beats_every_rule_all_series_scaled_h2
+  value: none
+  unit: ''
+  description: methods better than all three rules after Holm (all series scaled, h = 2)
+  source: steps/27_fs_evaluate/beats_every_rule.csv
+- key: beats_every_rule_all_series_scaled_h3
+  value: none
+  unit: ''
+  description: methods better than all three rules after Holm (all series scaled, h = 3)
+  source: steps/27_fs_evaluate/beats_every_rule.csv
+- key: beats_every_rule_national_h1
+  value: none
+  unit: ''
+  description: methods better than all three rules after Holm (national, h = 1)
+  source: steps/27_fs_evaluate/beats_every_rule.csv
+- key: beats_every_rule_national_h2
+  value: none
+  unit: ''
+  description: methods better than all three rules after Holm (national, h = 2)
+  source: steps/27_fs_evaluate/beats_every_rule.csv
+- key: beats_every_rule_national_h3
+  value: none
+  unit: ''
+  description: methods better than all three rules after Holm (national, h = 3)
+  source: steps/27_fs_evaluate/beats_every_rule.csv
+notes: []
+artifacts:
+- path: steps/27_fs_evaluate/scores_rows.parquet
+  description: scores per origin, method, reconciliation, series and horizon
+  bytes: 26603876
+  sha256: 686eef5da24b70c89082a12f330758a36a9b73194f3cb87cc7208c48a8dba48a
+  rows: 973440
+  columns:
+  - origin
+  - method
+  - reconciliation
+  - series
+  - level
+  - h
+  - y
+  - median
+  - ae
+  - crps
+  - wis
+  - cov80
+  - cov95
+  - width80
+  - crps_scaled
+- path: steps/27_fs_evaluate/scores_by_level.csv
+  description: MAE of the median, CRPS, WIS, coverage and skill vs the seasonal naive rule (base) by level
+  bytes: 53780
+  sha256: 3b7c32f42d29b80a87bca8fc955d19a834bfac419f827ddef40571c2a8c252a0
+  rows: 240
+  columns:
+  - method
+  - reconciliation
+  - level
+  - n
+  - mae
+  - crps
+  - wis
+  - crps_scaled
+  - cov80
+  - cov95
+  - width80
+  - crps_skill_vs_ref
+  - mae_skill_vs_ref
+  - wis_skill_vs_ref
+- path: steps/27_fs_evaluate/scores_all_scaled.csv
+  description: CRPS of all series scaled by their 2021-2022 seasonal variation
+  bytes: 7794
+  sha256: 291af08ca895d345f11aa815cc544bc74f87e4675aa2957a88ec0647e56f02a6
+  rows: 60
+  columns:
+  - method
+  - reconciliation
+  - crps_scaled
+  - mae
+  - cov80
+  - cov95
+  - level
+  - crps_skill_vs_ref
+- path: steps/27_fs_evaluate/scores_by_horizon.csv
+  description: CRPS, coverage and skill by level and horizon
+  bytes: 357896
+  sha256: 947d57372a49e81e9a473b637cebd1fda09a8ae2674e82c8641ad24fca97cfbc
+  rows: 2880
+  columns:
+  - method
+  - reconciliation
+  - level
+  - h
+  - crps
+  - cov80
+  - cov95
+  - crps_ref
+  - crps_skill_vs_ref
+- path: steps/27_fs_evaluate/totals_12m.csv
+  description: 12-month totals per origin, method, reconciliation and series
+  bytes: 16376020
+  sha256: 970976fb8d907507a858baa5bb62361252ce1c4349af49dfa978bacba67e8062
+  rows: 81120
+  columns:
+  - origin
+  - method
+  - reconciliation
+  - series
+  - level
+  - y
+  - median
+  - crps
+  - lo80
+  - hi80
+  - lo95
+  - hi95
+  - cov80
+  - cov95
+  - ape
+- path: steps/27_fs_evaluate/fan_upper_levels.csv
+  description: median and 80/95 % ranges by horizon, national and type series, base and MinT-shrink
+  bytes: 2278279
+  sha256: 36fa5565e7be06c09961fa0aa650d6643b9521dc2cecd7d06b056baea21bf75e
+  rows: 14976
+  columns:
+  - origin
+  - method
+  - reconciliation
+  - series
+  - DATE
+  - h
+  - y
+  - median
+  - lo80
+  - hi80
+  - lo95
+  - hi95
+- path: steps/27_fs_evaluate/totals_12m_by_level.csv
+  description: CRPS, absolute percentage error and coverage of 12-month totals
+  bytes: 30228
+  sha256: 07339c58f39b462d640639d9213a5896dce4d4d94e1127579de738bb24dbea99
+  rows: 240
+  columns:
+  - method
+  - reconciliation
+  - level
+  - n
+  - crps
+  - cov80
+  - cov95
+  - ape
+  - crps_skill_vs_ref
+- path: steps/27_fs_evaluate/dm_tests.csv
+  description: Diebold-Mariano tests of the CRPS per origin at horizons 1 and 3, Holm within family
+  bytes: 41438
+  sha256: 5b8c4f2bc62e746c264ef866aa86d0d0be2d5806a93ab9f7d0d78b2150860312
+  rows: 236
+  columns:
+  - family
+  - h
+  - method
+  - reconciliation
+  - reference
+  - origins
+  - mean_loss_difference
+  - relative_change
+  - dm_stat
+  - p
+  - p_holm
+  - verdict
+- path: steps/27_fs_evaluate/dm_vs_rules.csv
+  description: 'F3: every method vs each simple rule, horizons 1-3, base forecasts, Holm within family'
+  bytes: 20048
+  sha256: ac142e58d05501a9a4e6011735f0b095bc621282918744dbb08d584015299e89
+  rows: 162
+  columns:
+  - family
+  - h
+  - method
+  - reference
+  - origins
+  - relative_change
+  - dm_stat
+  - p
+  - p_holm
+  - better
+  - worse
+- path: steps/27_fs_evaluate/beats_every_rule.csv
+  description: 'F3: methods that beat all three rules after Holm, per family and horizon (best_relative_change_vs_rules
+    = change vs the hardest rule)'
+  bytes: 3332
+  sha256: ed7a92023e1d8b81514969a0342b87b49658939a280f7a6462e6c90687a7e61b
+  rows: 54
+  columns:
+  - family
+  - h
+  - method
+  - better_than_every_rule
+  - worse_than_some_rule
+  - best_relative_change_vs_rules
+- path: steps/27_fs_evaluate/totals_conformal.csv
+  description: 'F7: split-conformal 80 % intervals of 12-month totals, base forecasts'
+  bytes: 1597510
+  sha256: af3e0aab0fafb74fa8265b8933ca2b13ba5aefad1ba69a7bf2d3ef4f2aa8a7d5
+  rows: 16224
+  columns:
+  - origin
+  - method
+  - series
+  - level
+  - y
+  - lower
+  - upper
+  - covered
+  - bounded
+- path: steps/27_fs_evaluate/totals_conformal_by_level.csv
+  description: 'F7: coverage of the 80 % conformal totals by method and level'
+  bytes: 2140
+  sha256: 198789cf0e4fefa23917aa28d866a0b2d44ff68f277a44652b39c2c99fa3fe54
+  rows: 48
+  columns:
+  - method
+  - level
+  - coverage
+  - bounded
+  - n
+- path: steps/27_fs_evaluate/ensemble_choices.csv
+  description: 'F4: method selected by ens_select per origin, horizon and level (only data before the
+    origin)'
+  bytes: 80870
+  sha256: b46f24839568a82a87c8f62b57d066eccb0272c51b9b9d7b6569bd2e61688e56
+  rows: 2352
+  columns:
+  - origin
+  - h
+  - level
+  - method
+  - n_past
+- path: steps/27_fs_evaluate/scores_centred_paths.csv
+  description: CRPS and coverage with centred residual paths (amendment F1)
+  bytes: 41526
+  sha256: f2e2117ccf9332010062d12b963ee110df386dcd754ad6fec3852c3ec72b0745
+  rows: 240
+  columns:
+  - method
+  - reconciliation
+  - level
+  - crps
+  - cov80
+  - cov95
+  - total_cov80
+  - total_cov95
+  - variant
+- path: steps/27_fs_evaluate/native_intervals.csv
+  description: coverage of the models' own marginal intervals (not coherent)
+  bytes: 1368
+  sha256: fc1be6df87bf14fd2189c1f2916f2bae88e7207f472133cab7863986028ad40a
+  rows: 20
+  columns:
+  - method
+  - level
+  - cov80
+  - cov95
+  - n
+- path: steps/27_fs_evaluate/reconciliation_negatives.csv
+  description: share of negative bottom draws set to 0
+  bytes: 33024
+  sha256: d026494c488725a5f3c2cb4a8732d97f22bd61bb2ad3bdf6d57d2d47bcf16b1f
+  rows: 780
+  columns:
+  - origin
+  - method
+  - reconciliation
+  - negative_bottom_share
+- path: steps/27_fs_evaluate/mint_shrinkage.csv
+  description: MinT shrinkage intensity per origin and method
+  bytes: 6099
+  sha256: 4c6420eb029186abc0f4838068d8156059a22038c1ec0471d7788bb361da0ca5
+  rows: 156
+  columns:
+  - origin
+  - method
+  - lambda
+- path: steps/27_fs_evaluate/evaluation_design.json
+  description: design of this evaluation
+  bytes: 1263
+  sha256: 89c48f2a3ed4b2c6ece38ca4e991f67045f253e7a3d6d913052b924e65d35d33
+error: null

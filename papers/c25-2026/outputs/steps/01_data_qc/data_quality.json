@@ -1,0 +1,54 @@
+{
+  "input": "Base_datos_DenunciasViolenciaMujer_Marzo2026.csv",
+  "sha256": "9f63a08349aed3e7bbf33e8423fa9536ef0f86b79aacc4b308377717cc2748d5",
+  "rows_raw": 194425,
+  "rows_clean": 194425,
+  "excluded": {
+    "null_key": 0,
+    "month_out_of_range": 0,
+    "non_positive_count": 0,
+    "exact_duplicates": 0
+  },
+  "period": [
+    "2018-01",
+    "2026-03"
+  ],
+  "months_missing": [],
+  "departments": [
+    "AMAZONAS",
+    "ANCASH",
+    "APURIMAC",
+    "AREQUIPA",
+    "AYACUCHO",
+    "CAJAMARCA",
+    "CALLAO",
+    "CUSCO",
+    "HUANCAVELICA",
+    "HUANUCO",
+    "ICA",
+    "JUNIN",
+    "LA LIBERTAD",
+    "LAMBAYEQUE",
+    "LIMA",
+    "LORETO",
+    "MADRE DE DIOS",
+    "MOQUEGUA",
+    "PASCO",
+    "PIURA",
+    "PUNO",
+    "SAN MARTIN",
+    "TACNA",
+    "TUMBES",
+    "UCAYALI"
+  ],
+  "types": [
+    "AMENAZA GRAVE",
+    "COACCION GRAVE",
+    "MALTRATO SIN LESION",
+    "VIOLENCIA ECONOMICA O PATRIMONIAL",
+    "VIOLENCIA FISICA",
+    "VIOLENCIA FISICA Y PSICOLOGICA",
+    "VIOLENCIA PSICOLOGICA",
+    "VIOLENCIA SEXUAL"
+  ]
+}

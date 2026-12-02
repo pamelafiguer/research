@@ -1,0 +1,10 @@
+{
+  "stage": "28_fs_adaptive_calibration",
+  "scheme": 3,
+  "key": "aa3a208e8d3222a6910c90cc804ec480e83c829b5824ac6aa7a625b13a132f7f",
+  "mode": "full",
+  "results_version": 2,
+  "code_sha": "d9dbec8652ceb24788b6bb14765b342a219753996aec99c2507e259d07cfc6da",
+  "elapsed_s": 5.73,
+  "finished": "2026-11-30T01:59:00+00:00"
+}

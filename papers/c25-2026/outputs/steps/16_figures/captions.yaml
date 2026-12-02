@@ -1,0 +1,101 @@
+Fig01_overview: 'Fig. 1. Registered cases of violence against women and family-group members in Peru (SIDPOL,
+  MININTER). (a) Cases per year; 2026 covers January–March only (grey). A case is a registered report,
+  not a person or a victim. (b) Share of each type of violence per year; types no longer recorded: ''ill-treatment
+  without injury'' from August 2019; ''physical and psychological violence'' from December 2019 (see Fig.
+  2). Spanish originals: violencia psicológica, violencia física, violencia física y psicológica, violencia
+  económica o patrimonial, violencia sexual, amenaza grave, maltrato sin lesión and coacción grave.'
+Fig02_recording_changes: 'Fig. 2. National monthly registered cases by type of violence, January 2018
+  to March 2026 (each panel has its own scale). Shaded: months after a type stops being recorded (national
+  monthly count below 5 % of the median of the previous 12 months); its cells are treated as not recorded,
+  never as zero. Dotted line: November 2019, when ''physical and psychological violence'' falls to single
+  digits while ''physical violence'' rises about fivefold, a change of registration rather than of incidence.
+  Spanish originals: violencia psicológica, violencia física, violencia física y psicológica, violencia
+  económica o patrimonial, violencia sexual, amenaza grave, maltrato sin lesión and coacción grave.'
+Fig03_maps: 'Fig. 3. Territorial pattern of registered cases (total population as denominator, INEI projection
+  at 30 June). (a) Annual rate of registered cases per 100,000 inhabitants in 2025 (quintile classes);
+  outlined: the 2025 top-6 priority list. (b) Number of years 2018–2025 in which each department is in
+  the top-6 list (share of its cells in the high-load group); outlined and named: five years or more.
+  (c) Local indicators of spatial association of the 2018–2023 mean load with 4-nearest-neighbour weights
+  (p < 0.05; global Moran''s I = 0.188, p = 0.040). Rates are not a percentage of victims.'
+Fig04_rate_heatmap: 'Fig. 4. Annual rate of registered cases per 100,000 inhabitants by department, 2018–2025,
+  ordered by the mean rate. Framed cells: the department is in that year''s top-6 priority list (share
+  of its cells in the high-load group). 2024–2025 use the labels predicted by the model fitted on 2018–2023.
+  Rates count registered cases, not victims or unique persons.'
+Fig05_counts_vs_rates: 'Fig. 5. Departments in each year''s top-6 priority list when the same clustering
+  is run on counts of registered cases and on registered cases per 100,000 inhabitants. Grey: in neither
+  list. Mean Jaccard overlap of the two lists: 0.36 (range 0.00-0.71). Population size, not only the load
+  of cases, decides which departments are prioritised.'
+Fig06_cluster_validation: 'Fig. 6. Validation of the territorial partition (clustering features scaled
+  on 2018–2023). (a) Silhouette of each algorithm and of the transparent quantile classification in the
+  fit, validation and test years; black segment: 95 % bootstrap interval of the fit silhouette. (b) K-Means
+  silhouette by number of clusters; circled: the selected k. (c) Observed silhouette against two null
+  distributions: labels shuffled on fixed points (weak null) and each feature permuted independently before
+  refitting K-Means (strong null, keeps every marginal distribution); grey: full range, blue: central
+  95 % of the replicates. (d) Adjusted Rand index between partitions on the fit rows (0 = chance agreement,
+  1 = identical).'
+Fig07_stability: Fig. 7. Stability of the primary K-Means partition. (a) Adjusted Rand index (ARI) with
+  the primary labels after removing one feature (2025 rows) and under four perturbations of the fit rows
+  (mean and 95 % range over replicates). (b) ARI between K-Means fitted on each year alone and the primary
+  partition. (c) Share of cells in the high-load group with all types and with only the types recorded
+  every year (stable types); the gap before 2020 is the effect of the retired categories, not a change
+  in violence.
+Fig08_forecast_national: 'Fig. 8. National monthly registered cases and forecasts. Observed series (black);
+  one-month-ahead forecasts in the validation (2024) and test (2025) years of the learner and of the reference
+  rule with the lowest test MAE per cell, summed over cells; forecasts issued in December 2025 for January–March
+  2026 with 95 % intervals and the forecast issued in March 2026 for the rest of the year. Annual total
+  2026: 282,719 (95 % interval 279,090-290,967); the total depends on the method by 21.4 %.'
+Fig09_forecast_matrix: 'Fig. 9. Machine-learning learners against simple reference rules on identical
+  cells and months. Each cell: relative change in mean absolute error of the learner (row) against the
+  rule (column); negative (blue) = the learner is better. * learner better and † learner worse after Holm
+  correction of a month-block bootstrap test; no mark: no difference detected. (a) One-month-ahead forecasts
+  in the test year 2025. (b) Forecasts up to 12 months ahead from the rolling December origins 2021–2024.'
+Fig10_uncertainty: 'Fig. 10. Uncertainty of the forecasts. (a) Empirical coverage in 2025 of 95 % split-conformal
+  intervals per cell calibrated on 2024, by tercile of cell size, with a constant width and with a width
+  scaled by cell size. The method was selected in 2023, before calibration. (b) Observed eligible annual
+  subtotals and, for 2023–2025, the corresponding subtotal forecast in the previous December with nominal
+  95 % ranges calibrated only on earlier years: month-block bootstrap of national errors (green) and independent
+  cell errors (orange, the original manuscript''s approach); 0 of 3 observed totals fall inside the block
+  interval. *2026: all observed January–March plus eligible-pair forecasts issued in March for April–December;
+  unpredicted future pairs are excluded. These ranges do not establish operational coverage.'
+FigS01_seasonality: 'Fig. S1. Seasonality: percentage of each year''s registered cases that falls in each
+  month. Shares remove the change in level between years; April–June 2020 reflect the national COVID-19
+  lockdown.'
+FigS02_load_distribution: Fig. S2. Distribution of the monthly cell load in the fit years (log scale).
+  A large BIC difference favours two Gaussian components on the log load, but the distribution shows no
+  clearly separated regimes.
+FigS03_pca: Fig. S3. Principal components of the standardised clustering features, fitted on 2018–2023
+  only. (a) Variance explained by each component and cumulative. (b) Loadings of the first two components.
+FigS04_algorithm_metrics: Fig. S4. Internal metrics of the five clustering families and of the quantile
+  classification in the fit, validation and test years. DBSCAN metrics exclude noise points. Calinski-Harabasz
+  grows with the number of rows, so it is comparable only within a period.
+FigS05_k_selection: 'Fig. S5. K-Means internal criteria by number of clusters on the fit rows. Dashed
+  line: selected k = 2, the best value by silhouette and Calinski-Harabasz; Davies-Bouldin prefers k =
+  10 (grid 2–10).'
+FigS06_partition: 'Fig. S6. Primary K-Means partition (registered cases per 100,000 inhabitants) on the
+  first two principal components, fitted on 2018–2023 and applied unchanged to 2025. Percentages: share
+  of cells in each group.'
+FigS07_null_models: 'Fig. S7. Null distributions of the silhouette, zoomed on the replicates; the observed
+  value lies far to the right of every replicate. (a) Shuffling labels on fixed points: any non-trivial
+  partition beats it. (b) Permuting each feature independently and refitting K-Means: keeps every marginal
+  distribution, so it tests whether the partition reflects joint structure.'
+FigS08_high_share: Fig. S8. Percentage of each department's cells (type x month) assigned to the high-load
+  group per year; framed cells form the year's top-6 priority list. 2024–2025 use the labels predicted
+  by the 2018–2023 model.
+FigS09_explainability: 'Fig. S9. What drives membership of the high-load group: attribution of a surrogate
+  random forest that reproduces the K-Means labels (fidelity 99.96 % in-sample, 98.12 % on 2025). Department
+  and type codes test whether identity adds to the load.'
+FigS10_moran: 'Fig. S10. Moran scatter plot of the 2018–2023 mean load (registered cases per 100,000 inhabitants)
+  with 4-nearest-neighbour weights between departmental capitals; dashed slope: global Moran''s I = 0.188
+  (p = 0.040; expected value under no autocorrelation −0.042 for 25 units).'
+FigS11_equity: 'Fig. S11. Assignment to the high-load group in 2025. Cramér''s V: department 0.26 (conditional
+  on load quintile 0.90); type 0.92 (0.48). Types with no cell in 2025 are not shown.'
+FigS12_forecast_tests: Fig. S12. Difference in mean absolute error (learner minus rule) between each learner
+  and each reference rule on identical cells, with 95 % month-block bootstrap intervals; the colour gives
+  the decision after Holm correction. (a) One month ahead in 2025. (b) Up to 12 months ahead from the
+  rolling December origins.
+FigS13_errors_by_department: Fig. S13. Lowest mean absolute error of a learner and of a reference rule
+  in each department (2025, one month ahead, same cells). Where the orange point lies left of the blue
+  one, a learner helps in that department.
+FigS14_legacy_protocol: 'Fig. S14. The original manuscript''s forecasting protocol: the learners saw no
+  history (orange) while the reference rules used past months (blue), so its ranking reflects unequal
+  information, not model quality.'

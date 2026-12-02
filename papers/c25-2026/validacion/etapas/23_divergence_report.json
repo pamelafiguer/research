@@ -1,0 +1,480 @@
+{
+  "stage": "23_divergence_report",
+  "title": "Figures (Fig11 onwards, FigS15 onwards), answers DQ0-DQ5 and the extension report",
+  "rq": [
+    "DQ0",
+    "DQ1",
+    "DQ2",
+    "DQ3",
+    "DQ4",
+    "DQ5"
+  ],
+  "status": "ok",
+  "mode": "smoke",
+  "results_version": 5,
+  "started": "2026-11-26T22:17:28-05:00",
+  "finished": "2026-11-26T22:17:44-05:00",
+  "elapsed_s": 15.8,
+  "depends_on": [
+    {
+      "stage": "21_divergence_forecast",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:13:25-05:00",
+      "results_version": 3
+    },
+    {
+      "stage": "22_divergence_sensitivity",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:13:27-05:00",
+      "results_version": 2
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/19_similarity_divergence/pairs_all.csv",
+      "bytes": 193716,
+      "sha256": "49bebec794b7781bf2710c5a25448d8d8b95beee8548210347f3ccd5880d10de"
+    },
+    {
+      "path": "steps/20_divergence_reference/reference_summary.csv",
+      "bytes": 2547,
+      "sha256": "cf717a77aa3fdd4098b1bec929559d650b3ea3dadaf9cdd0793ba65900ecfc5c"
+    },
+    {
+      "path": "steps/21_divergence_forecast/separation_metrics.csv",
+      "bytes": 24581,
+      "sha256": "09b5901fc0abef59459dee1209d26d04b580b9db0ce4c0435c8d8a20536dbe18"
+    },
+    {
+      "path": "steps/22_divergence_sensitivity/sensitivity.csv",
+      "bytes": 13424,
+      "sha256": "8e5cdafb1162e03a1d1e3221617b5ac4c5f0beb64db17c8f7f3d54de41a108d6"
+    }
+  ],
+  "declared_outputs": [
+    "steps/23_divergence_report/figure_index.csv",
+    "steps/23_divergence_report/divergence_answers.yaml",
+    "steps/23_divergence_report/DIVERGENCE_REPORT.md"
+  ],
+  "steps": [
+    {
+      "step": "f11",
+      "seconds": 1.409,
+      "status": "ok"
+    },
+    {
+      "step": "f12",
+      "seconds": 0.847,
+      "status": "ok"
+    },
+    {
+      "step": "f13",
+      "seconds": 0.452,
+      "status": "ok"
+    },
+    {
+      "step": "f14",
+      "seconds": 0.802,
+      "status": "ok"
+    },
+    {
+      "step": "f15",
+      "seconds": 0.74,
+      "status": "ok"
+    },
+    {
+      "step": "f16",
+      "seconds": 1.05,
+      "status": "ok"
+    },
+    {
+      "step": "f17",
+      "seconds": 0.822,
+      "status": "ok"
+    },
+    {
+      "step": "s15",
+      "seconds": 1.096,
+      "status": "ok"
+    },
+    {
+      "step": "s16",
+      "seconds": 1.044,
+      "status": "ok"
+    },
+    {
+      "step": "s17",
+      "seconds": 0.346,
+      "status": "ok"
+    },
+    {
+      "step": "s18",
+      "seconds": 0.583,
+      "status": "ok"
+    },
+    {
+      "step": "answers",
+      "seconds": 0.05,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "items": [
+      {
+        "codigo": "FIG-D01",
+        "test": "Fig11_similar_pairs_2024 drawn with no overlapping or misplaced text",
+        "estado": "PASA",
+        "detalle": "layout checked"
+      },
+      {
+        "codigo": "FIG-D02",
+        "test": "Fig12_similarity_vs_distance drawn with no overlapping or misplaced text",
+        "estado": "PASA",
+        "detalle": "layout checked"
+      },
+      {
+        "codigo": "FIG-D03",
+        "test": "Fig13_reference_comparison drawn with no overlapping or misplaced text",
+        "estado": "PASA",
+        "detalle": "layout checked"
+      },
+      {
+        "codigo": "FIG-D04",
+        "test": "Fig14_distance_change drawn with no overlapping or misplaced text",
+        "estado": "PASA",
+        "detalle": "layout checked"
+      },
+      {
+        "codigo": "FIG-D05",
+        "test": "Fig15_forecast_comparison drawn with no overlapping or misplaced text",
+        "estado": "PASA",
+        "detalle": "layout checked"
+      },
+      {
+        "codigo": "FIG-D06",
+        "test": "Fig16_sensitivity drawn with no overlapping or misplaced text",
+        "estado": "PASA",
+        "detalle": "layout checked"
+      },
+      {
+        "codigo": "FIG-D07",
+        "test": "Fig17_intervals_attribution drawn with no overlapping or misplaced text",
+        "estado": "PASA",
+        "detalle": "layout checked"
+      },
+      {
+        "codigo": "FIG-D08",
+        "test": "FigS15_similar_pairs_2022 drawn with no overlapping or misplaced text",
+        "estado": "PASA",
+        "detalle": "layout checked"
+      },
+      {
+        "codigo": "FIG-D09",
+        "test": "FigS16_similar_pairs_2023 drawn with no overlapping or misplaced text",
+        "estado": "PASA",
+        "detalle": "layout checked"
+      },
+      {
+        "codigo": "FIG-D10",
+        "test": "FigS17_leave_one_out drawn with no overlapping or misplaced text",
+        "estado": "PASA",
+        "detalle": "layout checked"
+      },
+      {
+        "codigo": "FIG-D11",
+        "test": "FigS18_types drawn with no overlapping or misplaced text",
+        "estado": "PASA",
+        "detalle": "layout checked"
+      }
+    ]
+  },
+  "key_results": [
+    {
+      "key": "figures",
+      "value": 11,
+      "unit": "figures",
+      "description": "extension figures drawn",
+      "source": "steps/23_divergence_report/figure_index.csv"
+    },
+    {
+      "key": "run_mode",
+      "value": "smoke",
+      "unit": "",
+      "description": "smoke = verification only",
+      "source": "steps/23_divergence_report/divergence_answers.yaml"
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/23_divergence_report/figures/Fig11_similar_pairs_2024.png",
+      "description": "Fig11_similar_pairs_2024: png",
+      "bytes": 865421,
+      "sha256": "f528c69dd11c2e2aec0f6a431aa517f1429a725fd73cf8b9a6c32693574185b0"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/Fig11_similar_pairs_2024.pdf",
+      "description": "Fig11_similar_pairs_2024: pdf",
+      "bytes": 20088,
+      "sha256": "4502256bd4fea7808031be020060fd4c4af647e9f4c7d910868d243808c01d77"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/Fig11_similar_pairs_2024_data.csv",
+      "description": "Fig11_similar_pairs_2024: csv",
+      "bytes": 1694,
+      "sha256": "1bfac7884a30f647832ca3fdaa81a137445bb46e8cb74406115a846382fb2e66"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/Fig12_similarity_vs_distance.png",
+      "description": "Fig12_similarity_vs_distance: png",
+      "bytes": 435172,
+      "sha256": "bfc6403e33cea787cef118d8777fb54b544597cd2aca2d6b5843fd882ab66b0c"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/Fig12_similarity_vs_distance.pdf",
+      "description": "Fig12_similarity_vs_distance: pdf",
+      "bytes": 36785,
+      "sha256": "68850e09331b26c612b96d391cae3a39c5491bf5d21ad172a1f6e754126af885"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/Fig12_similarity_vs_distance_data.csv",
+      "description": "Fig12_similarity_vs_distance: csv",
+      "bytes": 186609,
+      "sha256": "b921b3170d7a57617fa35fe56b8ccb59202d4c02da72e801adf40cca9f755160"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/Fig13_reference_comparison.png",
+      "description": "Fig13_reference_comparison: png",
+      "bytes": 216630,
+      "sha256": "27893012dcd70936143d20f9691316212912d5ab827033287174c2406516d26d"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/Fig13_reference_comparison.pdf",
+      "description": "Fig13_reference_comparison: pdf",
+      "bytes": 25211,
+      "sha256": "6458f3eeac513a39c2bca172a891ed2d96c37bbeee69b59dc70da4fdf46dd97c"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/Fig13_reference_comparison_data.csv",
+      "description": "Fig13_reference_comparison: csv",
+      "bytes": 1304,
+      "sha256": "a59356f2175509cf759e2199353c5b3da9e269a123f5bd1f2a3ac1d67c9d80ca"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/Fig14_distance_change.png",
+      "description": "Fig14_distance_change: png",
+      "bytes": 169889,
+      "sha256": "3565dd9d89b0288f2d9369ab2e083f8149c3ff1ad679d7b37be4a6a7b16711a4"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/Fig14_distance_change.pdf",
+      "description": "Fig14_distance_change: pdf",
+      "bytes": 21772,
+      "sha256": "597da118d14a3c6ddc05174bf2a18dd130bf12985c9f7f730c855a5a41651fe8"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/Fig14_distance_change_data.csv",
+      "description": "Fig14_distance_change: csv",
+      "bytes": 186609,
+      "sha256": "b921b3170d7a57617fa35fe56b8ccb59202d4c02da72e801adf40cca9f755160"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/Fig15_forecast_comparison.png",
+      "description": "Fig15_forecast_comparison: png",
+      "bytes": 251486,
+      "sha256": "cc574315ae49b4458b4f2384ef8dd4fb98e85d47424ccfa318de610dda21c89a"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/Fig15_forecast_comparison.pdf",
+      "description": "Fig15_forecast_comparison: pdf",
+      "bytes": 26972,
+      "sha256": "3d5b3a7321f0308e982eb3df7864e19d754e517686888d3cd85b40e2e1562230"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/Fig15_forecast_comparison_data.csv",
+      "description": "Fig15_forecast_comparison: csv",
+      "bytes": 8056,
+      "sha256": "786ec01b39d83bce5979c7aad3c8de75c45887ef089d001962eff031b2cc574e"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/Fig16_sensitivity.png",
+      "description": "Fig16_sensitivity: png",
+      "bytes": 282473,
+      "sha256": "a081d6967ae1581f7ef63e5490f3ebee82563a3d1a61ef42cdc8794e50153646"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/Fig16_sensitivity.pdf",
+      "description": "Fig16_sensitivity: pdf",
+      "bytes": 36128,
+      "sha256": "b5cb6fbc2d24989c9905015052c8f04d4c768e096cc65d7eb74d1652aa858b94"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/Fig16_sensitivity_data.csv",
+      "description": "Fig16_sensitivity: csv",
+      "bytes": 12845,
+      "sha256": "4408c4b08ba599c94d60bd034918a47800c897cf3fcf146f084cb78da21f7bf3"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/Fig17_intervals_attribution.png",
+      "description": "Fig17_intervals_attribution: png",
+      "bytes": 295978,
+      "sha256": "4b2bfe8153ce8ec42551798b44dba068966366ef9d6b7b9a6f4ccbe097ecfcda"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/Fig17_intervals_attribution.pdf",
+      "description": "Fig17_intervals_attribution: pdf",
+      "bytes": 28787,
+      "sha256": "4183848bdf5978375863179bd28779f2aeb623769b0d82373bfa24597e108413"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/Fig17_intervals_attribution_data.csv",
+      "description": "Fig17_intervals_attribution: csv",
+      "bytes": 6476,
+      "sha256": "a7a4744b07d2b98da55f7a8a002364d4ee0e3491e0d1bf0373e41d2262d05966"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/FigS15_similar_pairs_2022.png",
+      "description": "FigS15_similar_pairs_2022: png",
+      "bytes": 886269,
+      "sha256": "2a7a837c04b8b39f6f7b9feddd5130fe80d1b8d4343418a5ee1def945d85c71d"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/FigS15_similar_pairs_2022.pdf",
+      "description": "FigS15_similar_pairs_2022: pdf",
+      "bytes": 19936,
+      "sha256": "247faad0381b4a005c974f5c12e7e8ef572e54904acd26b380df293f69cb3102"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/FigS15_similar_pairs_2022_data.csv",
+      "description": "FigS15_similar_pairs_2022: csv",
+      "bytes": 1666,
+      "sha256": "23a7aad9a32ccf15eb394101fa46a029879cfb1c78d6857d0dd504c6cdc514a9"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/FigS16_similar_pairs_2023.png",
+      "description": "FigS16_similar_pairs_2023: png",
+      "bytes": 898946,
+      "sha256": "8216b76d07cf7161e5c6af7f003b78c7697d9bee91603123c4e2ce67a3a381d0"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/FigS16_similar_pairs_2023.pdf",
+      "description": "FigS16_similar_pairs_2023: pdf",
+      "bytes": 19685,
+      "sha256": "0f629eb3596688a5da32b08d39343495d24485af6bc5b6d0777a4f387801e72a"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/FigS16_similar_pairs_2023_data.csv",
+      "description": "FigS16_similar_pairs_2023: csv",
+      "bytes": 1683,
+      "sha256": "21a9870fe988764f2b9022d4d562a2fb5714ef80dd33ed3875a734d9e32b0a7e"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/FigS17_leave_one_out.png",
+      "description": "FigS17_leave_one_out: png",
+      "bytes": 105504,
+      "sha256": "1b73e402b450147b9eebd51ab38805744142dc6213148436eb2abe202d442212"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/FigS17_leave_one_out.pdf",
+      "description": "FigS17_leave_one_out: pdf",
+      "bytes": 13845,
+      "sha256": "1291ca084f2c67ba0a3ea4ce9903cd90431706499deca2070299b67d3db55c5b"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/FigS17_leave_one_out_data.csv",
+      "description": "FigS17_leave_one_out: csv",
+      "bytes": 4646,
+      "sha256": "8b51d1abf5fe8574c2472d87ea69da2e4e44d5cf39f6ceb44fc5be9b736f5b78"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/FigS18_types.png",
+      "description": "FigS18_types: png",
+      "bytes": 166843,
+      "sha256": "108cd07bb67332c666243916af3c02f33d3d880eee9ff8822e57bb2455bd758c"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/FigS18_types.pdf",
+      "description": "FigS18_types: pdf",
+      "bytes": 19959,
+      "sha256": "20bed6a4b104dd43bb417597e4a0dd9b8bbdb55dd6ec7f7fea6007a3d3928be9"
+    },
+    {
+      "path": "steps/23_divergence_report/figures/FigS18_types_data.csv",
+      "description": "FigS18_types: csv",
+      "bytes": 6119,
+      "sha256": "bf0a0da5b4e0afc69735f645518c0ddf1c9d30beacef51ec8271b2f2d3a170a2"
+    },
+    {
+      "path": "steps/23_divergence_report/figure_index.csv",
+      "description": "extension figures: role, caption, question, layout check, files",
+      "bytes": 8451,
+      "sha256": "c2cc4ab02c17717ba21c3f46d55e6c2c60184a6f679c97acc2c8eec0d89f91f0",
+      "rows": 11,
+      "columns": [
+        "figure",
+        "role",
+        "rq",
+        "caption",
+        "layout_issues",
+        "files"
+      ]
+    },
+    {
+      "path": "steps/23_divergence_report/captions.yaml",
+      "description": "captions of the extension figures",
+      "bytes": 6312,
+      "sha256": "0081f6d59aff9279e298afe71d3190c0a2a5189ae0bf6c4af0c2e25c719d6fda"
+    },
+    {
+      "path": "steps/23_divergence_report/figure_text.csv",
+      "description": "every string drawn in the extension figures (spelling review)",
+      "bytes": 9606,
+      "sha256": "f38bd8a473e786581828c2bffecca31e678a6f81bc2d3a77e72c01921ddc2a7a",
+      "rows": 256,
+      "columns": [
+        "figure",
+        "text"
+      ]
+    },
+    {
+      "path": "steps/23_divergence_report/figures_with_captions.pdf",
+      "description": "extension figures with captions, one A4 page each",
+      "bytes": 1138359,
+      "sha256": "7b12f08037e99a8769d58f87d67f2e759b4a0a8e3435c8f88d3bc53bd92f757e"
+    },
+    {
+      "path": "steps/23_divergence_report/divergence_answers.yaml",
+      "description": "answers DQ0-DQ5 with type of evidence, limitations and pending work",
+      "bytes": 8012,
+      "sha256": "6d0afd2367472bb2e2af3d7821efa95188833cd991ec73ba2017e88595c741fb"
+    },
+    {
+      "path": "steps/23_divergence_report/DIVERGENCE_REPORT.md",
+      "description": "report of the divergence extension",
+      "bytes": 6290,
+      "sha256": "e5f47fea28f77fdf20066e7001b0bc75b87aa0a73f0de83bae38ddd9c50638b5"
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 16,
+    "colab": false,
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "statsmodels": null,
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "error": null
+}

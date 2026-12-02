@@ -1,0 +1,185 @@
+{
+  "stage": "11_equity",
+  "title": "Descriptive association of high-load assignment with department and type (no fairness or significance claim)",
+  "rq": [
+    "RQ5"
+  ],
+  "status": "ok",
+  "mode": "smoke",
+  "results_version": 4,
+  "started": "2026-11-26T22:04:29-05:00",
+  "finished": "2026-11-26T22:04:29-05:00",
+  "elapsed_s": 0.3,
+  "depends_on": [
+    {
+      "stage": "05_cluster_competition",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:02:40-05:00",
+      "results_version": 4
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/04_features_split/features.parquet",
+      "bytes": 475654,
+      "sha256": "a56fd7ff31be03b943d962901fc236f58ec3d06f19b33b472471b477af8c7f30"
+    },
+    {
+      "path": "steps/05_cluster_competition/labels.parquet",
+      "bytes": 77616,
+      "sha256": "502befd83d1ddc8d219437c30b8d31714883bdc0e9a6d621cec1a3466926d627"
+    }
+  ],
+  "declared_outputs": [
+    "steps/11_equity/equity_tests.csv",
+    "steps/11_equity/mcfadden.csv",
+    "steps/11_equity/alignment.csv"
+  ],
+  "steps": [
+    {
+      "step": "association",
+      "seconds": 0.067,
+      "status": "ok"
+    },
+    {
+      "step": "mcfadden",
+      "seconds": 0.036,
+      "status": "ok"
+    },
+    {
+      "step": "alignment",
+      "seconds": 0.019,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "items": [
+      {
+        "codigo": "ASSOC-01",
+        "test": "unjustified association p-values are not exported",
+        "estado": "PASA",
+        "detalle": ""
+      }
+    ]
+  },
+  "key_results": [
+    {
+      "key": "high_share_test_pct",
+      "value": 47.655583972719526,
+      "unit": "%",
+      "description": "2025 cells in the high cluster",
+      "source": "steps/11_equity/alignment.csv"
+    },
+    {
+      "key": "cramers_v_region",
+      "value": 0.260948308794333,
+      "unit": "",
+      "description": "Cramér's V, HIGH vs REGION",
+      "source": "steps/11_equity/equity_tests.csv",
+      "conditional": 0.8996684320806138
+    },
+    {
+      "key": "cramers_v_modalidad",
+      "value": 0.9234658999015662,
+      "unit": "",
+      "description": "Cramér's V, HIGH vs MODALIDAD",
+      "source": "steps/11_equity/equity_tests.csv",
+      "conditional": 0.4780259407762605
+    },
+    {
+      "key": "mcfadden_base",
+      "value": 0.8857385890615116,
+      "unit": "",
+      "description": "McFadden R2, HIGH ~ log rate",
+      "source": "steps/11_equity/mcfadden.csv"
+    },
+    {
+      "key": "mcfadden_delta_region",
+      "value": 0.09291213724085634,
+      "unit": "",
+      "description": "increase of McFadden R2 when adding REGION",
+      "source": "steps/11_equity/mcfadden.csv",
+      "lr_p": null
+    },
+    {
+      "key": "mcfadden_delta_modalidad",
+      "value": 0.028768261098653936,
+      "unit": "",
+      "description": "increase of McFadden R2 when adding MODALIDAD",
+      "source": "steps/11_equity/mcfadden.csv",
+      "lr_p": null
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/11_equity/equity_tests.csv",
+      "description": "chi-square and Cramér's V (marginal and conditional on rate quintile), 2025",
+      "bytes": 294,
+      "sha256": "704dc01e224ee3d4b480e40e5afef6ead7f009087c514ba423fc6f014cc8c389",
+      "rows": 2,
+      "columns": [
+        "variable",
+        "chi2",
+        "df",
+        "p_value",
+        "inference_status",
+        "cramers_v",
+        "cramers_v_conditional_on_rate_quintile"
+      ]
+    },
+    {
+      "path": "steps/11_equity/mcfadden.csv",
+      "description": "McFadden pseudo-R2 of HIGH ~ log rate (+ department / + type), LR tests",
+      "bytes": 630,
+      "sha256": "d39e0be5019e5daaccd2e392910ea61cf0ad5a2e1876596b194d1fbc96706782",
+      "rows": 3,
+      "columns": [
+        "model",
+        "loglik",
+        "mcfadden_r2",
+        "added_params",
+        "lr_stat",
+        "lr_p",
+        "delta_r2",
+        "penalty",
+        "inference_status"
+      ]
+    },
+    {
+      "path": "steps/11_equity/alignment.csv",
+      "description": "share of 2025 cells in the high cluster by department and by type",
+      "bytes": 1786,
+      "sha256": "e66ceb53d04ac40fcb4b17d74b76a6ed91b336165e5bf8c06ca7c674636a870b",
+      "rows": 31,
+      "columns": [
+        "variable",
+        "group",
+        "cells",
+        "high_share",
+        "load_mean"
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 16,
+    "colab": false,
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "statsmodels": null,
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "error": null
+}

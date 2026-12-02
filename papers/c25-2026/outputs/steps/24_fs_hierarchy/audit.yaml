@@ -1,0 +1,33 @@
+months: 75
+start: 2020-01
+end: 2026-03
+series: 104
+bottom_cells: 75
+departments: 25
+type_groups:
+- PSYCH
+- PHYS
+- OTHER
+levels:
+  national: 1
+  type: 3
+  department: 25
+  bottom: 75
+national_total_2020_2025: 1972302.0
+context_only_months:
+- 2026-01
+- 2026-02
+- 2026-03
+national_total_context_only: 71901.0
+bottom_cells_with_fewer_than_10_cases_per_month_on_average:
+  '2020': 12
+  '2021': 11
+  '2022': 12
+  '2023': 10
+  '2024': 10
+  '2025': 12
+  '2026': 20
+states_counted:
+- observed
+- zero
+note: counts, not rates; inferred zeros count as 0; residual cells of retired types excluded

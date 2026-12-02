@@ -1,0 +1,7 @@
+Estas pruebas pertenecen a la revisión A2 entregada.
+23 etapas completadas en ejecución reducida; 21 pruebas unitarias y de archivos aprobadas, sin omisiones.
+Los números de smoke no son resultados científicos para citar. Ejecuta MODE="full" en Colab.
+El entrenamiento completo no se ejecutó localmente en esta revisión.
+La prueba de reconstrucción detectó y permitió corregir una colisión entre la atribución SHAP de h y su metadato.
+Las contribuciones exportadas ahora llevan prefijo shap_, separado del horizonte h.
+No se incluyen outputs de prueba en la carpeta científica para evitar mezclas.

@@ -1,0 +1,259 @@
+{
+  "stage": "17_rq_synthesis",
+  "title": "Answers to RQ0-RQ8, claims with sources and the RAG index",
+  "rq": [
+    "RQ0",
+    "RQ1",
+    "RQ2",
+    "RQ3",
+    "RQ4",
+    "RQ5",
+    "RQ6",
+    "RQ7",
+    "RQ8"
+  ],
+  "status": "ok",
+  "mode": "full",
+  "results_version": 6,
+  "started": "2026-11-30T01:41:14+00:00",
+  "finished": "2026-11-30T01:41:15+00:00",
+  "elapsed_s": 0.8,
+  "depends_on": [
+    {
+      "stage": "14_statistical_inference",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:39:44+00:00",
+      "results_version": 4
+    },
+    {
+      "stage": "15_manuscript_audit",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:39:45+00:00",
+      "results_version": 4
+    },
+    {
+      "stage": "16_figures",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:41:13+00:00",
+      "results_version": 6
+    }
+  ],
+  "inputs": [],
+  "declared_outputs": [
+    "rag/rq_answers.yaml",
+    "rag/claims.yaml",
+    "rag/index.json",
+    "rag/REPORT.md",
+    "rag/actualizacion_manuscrito_ES.txt",
+    "rag/revision_status.json",
+    "rag/tabla_actualizacion_manuscrito.csv",
+    "rag/final_answer.yaml"
+  ],
+  "steps": [
+    {
+      "step": "collect stage records",
+      "seconds": 0.031,
+      "status": "ok"
+    },
+    {
+      "step": "answer RQ0-RQ8",
+      "seconds": 0.205,
+      "status": "ok"
+    },
+    {
+      "step": "write the RAG files",
+      "seconds": 0.482,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "items": [
+      {
+        "codigo": "RQ-T01",
+        "test": "every earlier stage finished with status ok",
+        "estado": "PASA",
+        "detalle": "not ok: none"
+      },
+      {
+        "codigo": "RQ-T03",
+        "test": "every sub-question has an answer with at least one claim",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "RQ-T02",
+        "test": "every claim cites a file that exists",
+        "estado": "PASA",
+        "detalle": "35 claims; missing: none"
+      }
+    ]
+  },
+  "key_results": [
+    {
+      "key": "RQ0.status",
+      "value": "answered",
+      "unit": "",
+      "description": "Data, scope and denominator",
+      "source": "rag/rq_answers.yaml"
+    },
+    {
+      "key": "RQ1.status",
+      "value": "answered",
+      "unit": "",
+      "description": "What changes when population is considered",
+      "source": "rag/rq_answers.yaml"
+    },
+    {
+      "key": "RQ2.status",
+      "value": "supported",
+      "unit": "",
+      "description": "Consistency of the classification",
+      "source": "rag/rq_answers.yaml"
+    },
+    {
+      "key": "RQ3.status",
+      "value": "answered",
+      "unit": "",
+      "description": "Changes in administrative recording",
+      "source": "rag/rq_answers.yaml"
+    },
+    {
+      "key": "RQ4.status",
+      "value": "answered",
+      "unit": "",
+      "description": "Interpretability",
+      "source": "rag/rq_answers.yaml"
+    },
+    {
+      "key": "RQ5.status",
+      "value": "answered",
+      "unit": "",
+      "description": "Spatial and group context",
+      "source": "rag/rq_answers.yaml"
+    },
+    {
+      "key": "RQ6.status",
+      "value": "answered",
+      "unit": "",
+      "description": "Fair forecasting competition",
+      "source": "rag/rq_answers.yaml"
+    },
+    {
+      "key": "RQ7.status",
+      "value": "answered",
+      "unit": "",
+      "description": "Reliability of the intervals",
+      "source": "rag/rq_answers.yaml"
+    },
+    {
+      "key": "RQ8.status",
+      "value": "answered",
+      "unit": "",
+      "description": "Agreement between manuscript and evidence",
+      "source": "rag/rq_answers.yaml"
+    },
+    {
+      "key": "claims",
+      "value": 35,
+      "unit": "claims",
+      "description": "atomic claims written",
+      "source": "rag/claims.yaml",
+      "by_status": {
+        "descriptive": 30,
+        "supported": 5
+      }
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "rag/actualizacion_manuscrito_ES.txt",
+      "description": "Spanish evidence-linked update notes, not a silently rewritten manuscript",
+      "bytes": 12497,
+      "sha256": "05d97c78b1805bc1a97d1798c58653fcf9aa01a90fd62da86fa3b95bdc250666"
+    },
+    {
+      "path": "rag/revision_status.json",
+      "description": "remaining limitations and manuscript status",
+      "bytes": 728,
+      "sha256": "088a0b0fd919fb703e7bac44328c648c185c124530286c92cc190553dd169085"
+    },
+    {
+      "path": "rag/tabla_actualizacion_manuscrito.csv",
+      "description": "original manuscript figures versus this run",
+      "bytes": 5355,
+      "sha256": "9cc1e9da04fe1b8d4660f22a016a8ba99bf071db9514ef30e5d34800d13394e9"
+    },
+    {
+      "path": "rag/rq_answers.yaml",
+      "description": "answers to RQ0-RQ8 with evidence and caveats",
+      "bytes": 9889,
+      "sha256": "32c3c7926895cb744b60bea9dcaaa88d8881717deeb70c46558d1f9884138d5a"
+    },
+    {
+      "path": "rag/final_answer.yaml",
+      "description": "the study's answer in the requested form, with verified numbers",
+      "bytes": 3902,
+      "sha256": "c4b0400a03eefa6f53b057652c4a893fdf9507211ad99f0bd60746b106a4f6fa"
+    },
+    {
+      "path": "rag/claims.yaml",
+      "description": "atomic citable claims: statement, numbers, status, source file",
+      "bytes": 11283,
+      "sha256": "16d6f3dfd138560fb92908144b723ce629e8507aff33874dfeb8c1a0c58687d4"
+    },
+    {
+      "path": "rag/index.json",
+      "description": "index of every file of the run",
+      "bytes": 65849,
+      "sha256": "1d78c7798507c32ef76ab7e95034be4fefa986b10f1cde7054b30c743bb80997"
+    },
+    {
+      "path": "rag/index.yaml",
+      "description": "same index in YAML",
+      "bytes": 50565,
+      "sha256": "9729f3b44ce2876a7bc2f705a56eaeccf4d598ba464f2dbdd6a417f6e342f10c"
+    },
+    {
+      "path": "rag/pipeline.json",
+      "description": "stage graph with status",
+      "bytes": 26853,
+      "sha256": "d1963d24248d66099259fbbc3f488a69d8c8714fda3a58d6dd38a6844d47b151"
+    },
+    {
+      "path": "rag/glossary.yaml",
+      "description": "terms used in the files",
+      "bytes": 3151,
+      "sha256": "67f87f1263af6fdb7148a2b7d03fbd7aa93b9bcadee511aef1bb918af6b7e92d"
+    },
+    {
+      "path": "rag/REPORT.md",
+      "description": "human-readable synthesis",
+      "bytes": 15284,
+      "sha256": "8e0f9be4deca6663f759df10bd22fb98d29658e32f5115e27ca1da2c4ef9995f"
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "colab": true,
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "statsmodels": "0.15.0",
+    "matplotlib": "3.10.0",
+    "pyarrow": "23.0.1"
+  },
+  "error": null
+}

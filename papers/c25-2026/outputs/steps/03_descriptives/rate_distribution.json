@@ -1,0 +1,23 @@
+{
+  "basis_note": "counts always; rates only when the primary denominator exists",
+  "counts": {
+    "available": true,
+    "n": 10377,
+    "mean": 244.6040281391539,
+    "median": 54.0,
+    "p95": 777.5999999999967,
+    "max": 8387.0,
+    "skewness": 6.684763583293795,
+    "log_skewness": -0.0033838772183545497
+  },
+  "rates": {
+    "available": true,
+    "n": 10377,
+    "mean": 18.933898077170237,
+    "median": 5.036995866189599,
+    "p95": 60.355927627747064,
+    "max": 169.7245859007773,
+    "skewness": 1.103564857040903,
+    "log_skewness": 0.04794830368406546
+  }
+}

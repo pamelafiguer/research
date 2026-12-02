@@ -1,0 +1,43 @@
+{
+  "available": true,
+  "models": {
+    "chronos_bolt_small": {
+      "repo": "amazon/chronos-bolt-small",
+      "ok": true,
+      "seconds": 13.8
+    },
+    "chronos_2": {
+      "repo": "amazon/chronos-2",
+      "ok": true,
+      "seconds": 9.6
+    },
+    "chronos_2_grouped": {
+      "repo": "amazon/chronos-2",
+      "ok": true,
+      "variant": "F5",
+      "seconds": 2.6
+    },
+    "chronos_2_cross": {
+      "repo": "amazon/chronos-2",
+      "ok": true,
+      "variant": "F5",
+      "seconds": 2.8
+    }
+  },
+  "origins": 49,
+  "series": 104,
+  "package": "chronos-forecasting==2.3.2",
+  "quantiles": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "installed_by_stage": true,
+  "device": "cuda",
+  "methods": [
+    "chronos_bolt_small",
+    "chronos_2",
+    "chronos_2_grouped",
+    "chronos_2_cross"
+  ]
+}

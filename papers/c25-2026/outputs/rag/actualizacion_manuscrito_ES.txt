@@ -1,0 +1,98 @@
+ACTUALIZACIÓN DEL MANUSCRITO — RESULTADOS DE ESTA EJECUCIÓN
+Modo: full
+No reemplaza la revisión y redacción de los autores. No modifica el manuscrito original.
+Una ejecución smoke valida funcionamiento; sus cifras no deben citarse.
+
+Método: estratificación con tasas por 100 000 habitantes; pronóstico de CONTEOS mensuales.
+H1: elegir método en 2023 con entrenamiento hasta 2022; reajustar hasta 2023; calibrar 2024; evaluar 2025.
+Anual Y: elegir con objetivos <= Y-2, calibrar Y-1, comprobar Y; si no hay selección anterior, usar la referencia declarada.
+Son simulaciones retrospectivas: la fecha del hecho no demuestra disponibilidad del registro en tiempo real.
+
+PRONÓSTICO (MAE: casos por departamento, modalidad y mes)
+H1: mejor aprendiz ridge, MAE 16.9383; mejor referencia moving_average_3, MAE 16.2909. Decisión de esa comparación: not_detected; p Holm=1.
+MS: mejor aprendiz xgboost, MAE 22.6899; mejor referencia seasonal_naive, MAE 25.3251. Decisión de esa comparación: not_detected; p Holm=1.
+MS resume conjuntamente los horizontes 1 a 12; no es una evaluación exclusiva del mes 12.
+Los mejores de esta tabla se identifican retrospectivamente; la selección operativa está en selection_audit.csv.
+No detectar una diferencia no demuestra equivalencia ni superioridad.
+
+INTERVALOS
+   score  group  coverage_pct  mean_width    n           method              fit  calibration  evaluation  selection_year                                                                coverage_status  nominal_pct
+absolute    all     95.431145   92.629344 1554 moving_average_3 2021-01..2023-12         2024        2025            2023 empirical; temporal dependence prevents an automatic exchangeability guarantee         95.0
+absolute  small    100.000000   63.768983  518 moving_average_3 2021-01..2023-12         2024        2025            2023 empirical; temporal dependence prevents an automatic exchangeability guarantee         95.0
+absolute medium    100.000000   87.452381  518 moving_average_3 2021-01..2023-12         2024        2025            2023 empirical; temporal dependence prevents an automatic exchangeability guarantee         95.0
+absolute  large     86.293436  126.666667  518 moving_average_3 2021-01..2023-12         2024        2025            2023 empirical; temporal dependence prevents an automatic exchangeability guarantee         95.0
+  scaled    all     95.045045   53.001832 1554 moving_average_3 2021-01..2023-12         2024        2025            2023 empirical; temporal dependence prevents an automatic exchangeability guarantee         95.0
+  scaled  small    100.000000    4.025551  518 moving_average_3 2021-01..2023-12         2024        2025            2023 empirical; temporal dependence prevents an automatic exchangeability guarantee         95.0
+  scaled medium     98.455598   27.114847  518 moving_average_3 2021-01..2023-12         2024        2025            2023 empirical; temporal dependence prevents an automatic exchangeability guarantee         95.0
+  scaled  large     86.679537  127.865097  518 moving_average_3 2021-01..2023-12         2024        2025            2023 empirical; temporal dependence prevents an automatic exchangeability guarantee         95.0
+
+Cobertura anual comprobada en subtotales elegibles:
+ target_year         method  observed     block_low    block_high  observed_in_block
+        2023 seasonal_naive  347479.0 310607.000000 344882.000000              False
+        2024          ridge  333153.0 396993.462469 407869.277028              False
+        2025 seasonal_naive  300677.0 304318.900000 329826.000000              False
+La cobertura es empírica; no hay garantía operacional del 95%. Conservar los fallos de cobertura como resultados.
+
+UNIVERSO Y CASOS EXCLUIDOS
+ target_year  official_total  observed  excluded_cases                                                       universe
+        2023        347494.0  347479.0            15.0 eligible department-type subtotal, not complete national total
+        2024        333168.0  333153.0            15.0 eligible department-type subtotal, not complete national total
+        2025        300694.0  300677.0            17.0 eligible department-type subtotal, not complete national total
+
+SELECCIÓN Y CALIBRACIÓN
+protocol  target_year                    method  selection_target_year  calibration_target_year                                              selection_rule
+      H1         2025          moving_average_3                 2023.0                     2024                       lowest MAE in separate selection year
+      MS         2023            seasonal_naive                    NaN                     2022             predeclared fallback: no earlier selection year
+      MS         2024                     ridge                 2022.0                     2023 lowest cell MAE in latest target year preceding calibration
+      MS         2025            seasonal_naive                 2023.0                     2024 lowest cell MAE in latest target year preceding calibration
+      MS         2026 seasonal_moving_average_3                 2024.0                     2025 lowest cell MAE in latest target year preceding calibration
+
+AUSENCIAS
+Jaccard medio de prioridades al incluir ceros supuestos: 0.2697.
+No se confirmó documentalmente que toda ausencia sea cero. El análisis principal usa un supuesto explícito.
+Comparación predictiva en las MISMAS observaciones para ambos tratamientos:
+protocol                    method absence_policy  primary_eligible_n  common_n  primary_cases  common_cases   n       mae       rmse       r2  mape_pct  wape_pct      bias
+      H1       historical_mean_12m  inferred_zero                1554       949       300681.0      300258.0 949 34.585968  91.297825 0.983663 22.657717 10.931294 20.181331
+      H1       historical_mean_12m        unknown                1554       949       300681.0      300258.0 949 34.585968  91.297825 0.983663 22.657717 10.931294 20.181331
+      H1                     lasso  inferred_zero                1554       949       300681.0      300258.0 949 26.979189  63.690201 0.992050 25.507181  8.527084 16.968752
+      H1                     lasso        unknown                1554       949       300681.0      300258.0 949 27.521032  63.900174 0.991997 30.691732  8.698339 16.835041
+      H1                  lightgbm  inferred_zero                1554       949       300681.0      300258.0 949 32.831776  68.960846 0.990679 24.379299 10.376861 23.903867
+      H1                  lightgbm        unknown                1554       949       300681.0      300258.0 949 33.676318  70.704288 0.990202 25.780734 10.643788 25.333767
+      H1          moving_average_3  inferred_zero                1554       949       300681.0      300258.0 949 26.242712  73.160745 0.989509 19.699507  8.294311  8.337548
+      H1          moving_average_3        unknown                1554       949       300681.0      300258.0 949 26.242712  73.160745 0.989509 19.699507  8.294311  8.337548
+      H1             random_forest  inferred_zero                1554       949       300681.0      300258.0 949 30.500310  72.487205 0.989702 23.785584  9.639974 21.595484
+      H1             random_forest        unknown                1554       949       300681.0      300258.0 949 30.297251  71.715371 0.989920 24.185780  9.575795 21.327092
+      H1                     ridge  inferred_zero                1554       949       300681.0      300258.0 949 26.891581  63.514758 0.992093 24.379338  8.499394 16.271019
+      H1                     ridge        unknown                1554       949       300681.0      300258.0 949 27.474142  63.830300 0.992015 30.106676  8.683519 16.419863
+      H1 seasonal_moving_average_3  inferred_zero                1554       949       300681.0      300258.0 949 45.788198  85.796292 0.985573 32.764310 14.471888 38.780119
+      H1 seasonal_moving_average_3        unknown                1554       949       300681.0      300258.0 949 45.788198  85.796292 0.985573 32.764310 14.471888 38.780119
+      H1            seasonal_naive  inferred_zero                1554       949       300681.0      300258.0 949 41.451001  84.270458 0.986081 32.829182 13.101066 34.129610
+      H1            seasonal_naive        unknown                1554       949       300681.0      300258.0 949 41.451001  84.270458 0.986081 32.829182 13.101066 34.129610
+      H1                   xgboost  inferred_zero                1554       949       300681.0      300258.0 949 31.583805  65.208326 0.991666 23.868284  9.982425 23.789009
+      H1                   xgboost        unknown                1554       949       300681.0      300258.0 949 34.871761  90.971259 0.983780 24.008937 11.021622 15.564111
+      MS       historical_mean_12m  inferred_zero                1572       945       300677.0      300242.0 945 41.922303  96.897427 0.981661 27.753231 13.194882 27.776220
+      MS       historical_mean_12m        unknown                1572       945       300677.0      300242.0 945 41.922303  96.897427 0.981661 27.753231 13.194882 27.776220
+      MS                     lasso  inferred_zero                1572       945       300677.0      300242.0 945 41.389968  97.293157 0.981510 30.900394 13.027331 30.843530
+      MS                     lasso        unknown                1572       945       300677.0      300242.0 945 40.500685  95.797385 0.982075 34.163789 12.747433 26.977668
+      MS                  lightgbm  inferred_zero                1572       945       300677.0      300242.0 945 46.145619 109.072803 0.976762 30.103651 14.524154 39.648577
+      MS                  lightgbm        unknown                1572       945       300677.0      300242.0 945 45.381992 106.246086 0.977951 42.672972 14.283805 39.280388
+      MS          moving_average_3  inferred_zero                1572       945       300677.0      300242.0 945 44.038084 123.160078 0.970372 26.363978 13.860815 33.483917
+      MS          moving_average_3        unknown                1572       945       300677.0      300242.0 945 44.038084 123.160078 0.970372 26.363978 13.860815 33.483917
+      MS             random_forest  inferred_zero                1572       945       300677.0      300242.0 945 40.424803  95.850738 0.982055 26.147905 12.723549 31.312662
+      MS             random_forest        unknown                1572       945       300677.0      300242.0 945 39.823311  93.963093 0.982754 26.701213 12.534232 31.008536
+      MS                     ridge  inferred_zero                1572       945       300677.0      300242.0 945 41.255973  97.027929 0.981611 31.212150 12.985157 30.295952
+      MS                     ridge        unknown                1572       945       300677.0      300242.0 945 40.374478  95.281855 0.982267 34.385055 12.707710 26.424193
+      MS seasonal_moving_average_3  inferred_zero                1572       942       300677.0      300231.0 942 46.107573  86.114086 0.985552 32.260090 14.466638 39.058033
+      MS seasonal_moving_average_3        unknown                1572       942       300677.0      300231.0 942 46.107573  86.114086 0.985552 32.260090 14.466638 39.058033
+      MS            seasonal_naive  inferred_zero                1572       945       300677.0      300242.0 945 41.606349  84.448124 0.986070 32.401374 13.095436 34.260317
+      MS            seasonal_naive        unknown                1572       945       300677.0      300242.0 945 41.606349  84.448124 0.986070 32.401374 13.095436 34.260317
+      MS                   xgboost  inferred_zero                1572       945       300677.0      300242.0 945 37.270111  85.355732 0.985769 26.626075 11.730622 28.342581
+      MS                   xgboost        unknown                1572       945       300677.0      300242.0 945 39.444259  98.764702 0.980947 32.161684 12.414927 25.609056
+
+ASOCIACIONES Y EXPLICACIÓN
+Cramér V y cambios de pseudo-R2 son descriptivos: se retiraron p-valores que ignoraban dependencia temporal o penalización.
+SHAP explica el modelo sustituto de las etiquetas de clustering; no demuestra causas de violencia ni explica por sí solo los modelos de pronóstico.
+
+REEMPLAZO DE CIFRAS DEL MANUSCRITO
+La tabla adjunta conserva las cifras originales como referencia y exporta los valores de esta ejecución; discrepancia no equivale automáticamente a error de código.
+Fuentes: outputs/steps/12_forecast_models, 13_forecast_uncertainty, 14_statistical_inference y 15_manuscript_audit.

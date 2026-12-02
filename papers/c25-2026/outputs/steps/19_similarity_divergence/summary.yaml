@@ -1,0 +1,164 @@
+stage: 19_similarity_divergence
+title: Similarity in the 24-month window, distance in the next 12 months, pair selection from the window
+  only (all 300 pairs per origin)
+rq:
+- DQ1
+status: ok
+mode: full
+results_version: 1
+started: '2026-11-30T01:41:21+00:00'
+finished: '2026-11-30T01:41:21+00:00'
+elapsed_s: 0.2
+depends_on:
+- stage: 18_trajectory_panel
+  status: ok
+  mode: full
+  finished: '2026-11-30T01:41:19+00:00'
+  results_version: 2
+inputs:
+- path: steps/18_trajectory_panel/series.parquet
+  bytes: 115145
+  sha256: d4faf498dc0c725398a3d68ed2532243166466475ad2c1ea85af9d8a21685525
+declared_outputs:
+- steps/19_similarity_divergence/pairs_all.csv
+- steps/19_similarity_divergence/origins.csv
+steps:
+- step: origin 2022-12
+  seconds: 0.02
+  status: ok
+- step: origin 2023-12
+  seconds: 0.021
+  status: ok
+- step: origin 2024-12
+  seconds: 0.02
+  status: ok
+checks:
+  passed: 12
+  failed: 0
+  skipped: 0
+  items:
+  - codigo: DV-01-2022-12
+    test: 300 unique pairs (a < b)
+    estado: PASA
+    detalle: 300 rows
+  - codigo: DV-02-2022-12
+    test: W = 24 months ending at the origin, P = the next 12
+    estado: PASA
+    detalle: W 2021-01-01..2022-12-01, P 2023-01-01..2023-12-01
+  - codigo: DV-03-2022-12
+    test: selection unchanged when every month after the origin is replaced
+    estado: PASA
+    detalle: ''
+  - codigo: DV-04-2022-12
+    test: D^2 = L^2 + S^2
+    estado: PASA
+    detalle: max error 1.1e-15
+  - codigo: DV-01-2023-12
+    test: 300 unique pairs (a < b)
+    estado: PASA
+    detalle: 300 rows
+  - codigo: DV-02-2023-12
+    test: W = 24 months ending at the origin, P = the next 12
+    estado: PASA
+    detalle: W 2022-01-01..2023-12-01, P 2024-01-01..2024-12-01
+  - codigo: DV-03-2023-12
+    test: selection unchanged when every month after the origin is replaced
+    estado: PASA
+    detalle: ''
+  - codigo: DV-04-2023-12
+    test: D^2 = L^2 + S^2
+    estado: PASA
+    detalle: max error 6.5e-16
+  - codigo: DV-01-2024-12
+    test: 300 unique pairs (a < b)
+    estado: PASA
+    detalle: 300 rows
+  - codigo: DV-02-2024-12
+    test: W = 24 months ending at the origin, P = the next 12
+    estado: PASA
+    detalle: W 2023-01-01..2024-12-01, P 2025-01-01..2025-12-01
+  - codigo: DV-03-2024-12
+    test: selection unchanged when every month after the origin is replaced
+    estado: PASA
+    detalle: ''
+  - codigo: DV-04-2024-12
+    test: D^2 = L^2 + S^2
+    estado: PASA
+    detalle: max error 3.8e-16
+key_results:
+- key: mean_dD_selected_2022-12
+  value: 0.0534
+  unit: log1p-rate units
+  description: mean D_P - D_W of the 30 most similar pairs, origin 2022-12 (observed, before any reference)
+  source: steps/19_similarity_divergence/origins.csv
+- key: spearman_DW_DP_2022-12
+  value: 0.836
+  unit: ''
+  description: rank stability of pair distances, origin 2022-12
+  source: steps/19_similarity_divergence/origins.csv
+- key: mean_dD_selected_2023-12
+  value: 0.028
+  unit: log1p-rate units
+  description: mean D_P - D_W of the 30 most similar pairs, origin 2023-12 (observed, before any reference)
+  source: steps/19_similarity_divergence/origins.csv
+- key: spearman_DW_DP_2023-12
+  value: 0.908
+  unit: ''
+  description: rank stability of pair distances, origin 2023-12
+  source: steps/19_similarity_divergence/origins.csv
+- key: mean_dD_selected_2024-12
+  value: 0.0267
+  unit: log1p-rate units
+  description: mean D_P - D_W of the 30 most similar pairs, origin 2024-12 (observed, before any reference)
+  source: steps/19_similarity_divergence/origins.csv
+- key: spearman_DW_DP_2024-12
+  value: 0.864
+  unit: ''
+  description: rank stability of pair distances, origin 2024-12
+  source: steps/19_similarity_divergence/origins.csv
+notes: []
+artifacts:
+- path: steps/19_similarity_divergence/pairs_all.csv
+  description: 'all 300 pairs per origin: D, L, S in W and P, dD and the selection (from W only)'
+  bytes: 192836
+  sha256: 957c3ade9aaf047b39c8be50062e6b376722ee7748ca16ee18cd9508380b7785
+  rows: 900
+  columns:
+  - origin
+  - a
+  - b
+  - D_W
+  - L_W
+  - S_W
+  - D_P
+  - L_P
+  - S_P
+  - dD
+  - dabsL
+  - dS
+  - rank_W
+  - selected
+- path: steps/19_similarity_divergence/origins.csv
+  description: 'per origin: windows, threshold, means for selected and all pairs, Spearman D_W-D_P'
+  bytes: 1128
+  sha256: 121e9a7380dc37e72aac58158637a4757ca88c2ee7121c4c5a373cbc3ba52f10
+  rows: 3
+  columns:
+  - origin
+  - window
+  - post
+  - threshold
+  - n_pairs
+  - n_selected
+  - mean_DW_selected
+  - mean_DP_selected
+  - mean_dD_selected
+  - median_dD_selected
+  - share_selected_dD_positive
+  - mean_DW_all
+  - mean_DP_all
+  - mean_dD_all
+  - spearman_DW_DP
+  - mean_dabsL_selected
+  - mean_dS_selected
+error: null

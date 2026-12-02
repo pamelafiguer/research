@@ -1,0 +1,644 @@
+{
+  "stage": "21_divergence_forecast",
+  "title": "Departmental forecasts (MS and H1) refitted at every origin, separation of the selected pairs, intervals and attributions",
+  "rq": [
+    "DQ3",
+    "DQ5"
+  ],
+  "status": "ok",
+  "mode": "smoke",
+  "results_version": 3,
+  "started": "2026-11-26T22:13:21-05:00",
+  "finished": "2026-11-26T22:13:25-05:00",
+  "elapsed_s": 4.7,
+  "depends_on": [
+    {
+      "stage": "20_divergence_reference",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:11:37-05:00",
+      "results_version": 1
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/18_trajectory_panel/series.parquet",
+      "bytes": 115145,
+      "sha256": "0d36cfc0678f574bcc4f54e1eae6a1a3e21cc1db8b6dfd4b9687ff239244ecdb"
+    },
+    {
+      "path": "steps/19_similarity_divergence/pairs_all.csv",
+      "bytes": 193716,
+      "sha256": "49bebec794b7781bf2710c5a25448d8d8b95beee8548210347f3ccd5880d10de"
+    },
+    {
+      "path": "steps/20_divergence_reference/reference_pairs.csv",
+      "bytes": 311985,
+      "sha256": "cf54dd7346ca5ce53c6e2fcd11208cc9a1a05fe0f028d89450bcd8158aa3db6b"
+    }
+  ],
+  "declared_outputs": [
+    "steps/21_divergence_forecast/forecasts.parquet",
+    "steps/21_divergence_forecast/monthly_metrics.csv",
+    "steps/21_divergence_forecast/separation_metrics.csv",
+    "steps/21_divergence_forecast/pair_forecasts.csv",
+    "steps/21_divergence_forecast/interval_coverage.csv",
+    "steps/21_divergence_forecast/shap_features.csv",
+    "steps/21_divergence_forecast/shap_pairs.csv",
+    "steps/21_divergence_forecast/hyperparameters.csv",
+    "steps/21_divergence_forecast/pair_predictive_intervals.csv",
+    "steps/21_divergence_forecast/calibration_residuals.parquet",
+    "steps/21_divergence_forecast/selection_audit.csv",
+    "steps/21_divergence_forecast/shap_values.parquet",
+    "steps/21_divergence_forecast/interval_block_sensitivity.csv"
+  ],
+  "steps": [
+    {
+      "step": "FD-02 leakage",
+      "seconds": 0.008,
+      "status": "ok"
+    },
+    {
+      "step": "2022-12 data",
+      "seconds": 0.048,
+      "status": "ok"
+    },
+    {
+      "step": "2022-12 ridge",
+      "seconds": 0.244,
+      "status": "ok"
+    },
+    {
+      "step": "2022-12 lasso",
+      "seconds": 0.009,
+      "status": "ok"
+    },
+    {
+      "step": "2022-12 random_forest",
+      "seconds": 0.413,
+      "status": "ok"
+    },
+    {
+      "step": "2022-12 xgboost",
+      "seconds": 0.211,
+      "status": "ok"
+    },
+    {
+      "step": "2022-12 lightgbm",
+      "seconds": 0.237,
+      "status": "ok"
+    },
+    {
+      "step": "2022-12 predictive separation and intervals",
+      "seconds": 0.229,
+      "status": "ok"
+    },
+    {
+      "step": "2023-12 data",
+      "seconds": 0.048,
+      "status": "ok"
+    },
+    {
+      "step": "2023-12 ridge",
+      "seconds": 0.01,
+      "status": "ok"
+    },
+    {
+      "step": "2023-12 lasso",
+      "seconds": 0.011,
+      "status": "ok"
+    },
+    {
+      "step": "2023-12 random_forest",
+      "seconds": 0.494,
+      "status": "ok"
+    },
+    {
+      "step": "2023-12 xgboost",
+      "seconds": 0.212,
+      "status": "ok"
+    },
+    {
+      "step": "2023-12 lightgbm",
+      "seconds": 0.095,
+      "status": "ok"
+    },
+    {
+      "step": "2023-12 predictive separation and intervals",
+      "seconds": 0.246,
+      "status": "ok"
+    },
+    {
+      "step": "2024-12 data",
+      "seconds": 0.064,
+      "status": "ok"
+    },
+    {
+      "step": "2024-12 ridge",
+      "seconds": 0.011,
+      "status": "ok"
+    },
+    {
+      "step": "2024-12 lasso",
+      "seconds": 0.012,
+      "status": "ok"
+    },
+    {
+      "step": "2024-12 random_forest",
+      "seconds": 0.796,
+      "status": "ok"
+    },
+    {
+      "step": "2024-12 xgboost",
+      "seconds": 0.247,
+      "status": "ok"
+    },
+    {
+      "step": "2024-12 lightgbm",
+      "seconds": 0.124,
+      "status": "ok"
+    },
+    {
+      "step": "2024-12 predictive separation and intervals",
+      "seconds": 0.237,
+      "status": "ok"
+    },
+    {
+      "step": "2024-12 attributions (lasso)",
+      "seconds": 0.004,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 19,
+    "failed": 0,
+    "skipped": 0,
+    "items": [
+      {
+        "codigo": "FD-02",
+        "test": "features unchanged when every month after the forecast origin is altered",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "FD-03-2022-12",
+        "test": "selection before calibration before evaluation; model frozen at T-12",
+        "estado": "PASA",
+        "detalle": "last training target 2021-12, rows 5550"
+      },
+      {
+        "codigo": "FD-04-2022-12",
+        "test": "H1 features from months <= t-1",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "FD-01-2022-12",
+        "test": "every method scored on the same department-months",
+        "estado": "PASA",
+        "detalle": "MS 300 rows, H1 300 rows"
+      },
+      {
+        "codigo": "FD-06-2022-12-MS",
+        "test": "observed separation from the scored rows equals D_P of stage 19",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "FD-06-2022-12-H1",
+        "test": "observed separation from the scored rows equals D_P of stage 19",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "FD-03-2023-12",
+        "test": "selection before calibration before evaluation; model frozen at T-12",
+        "estado": "PASA",
+        "detalle": "last training target 2022-12, rows 9150"
+      },
+      {
+        "codigo": "FD-04-2023-12",
+        "test": "H1 features from months <= t-1",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "FD-01-2023-12",
+        "test": "every method scored on the same department-months",
+        "estado": "PASA",
+        "detalle": "MS 300 rows, H1 300 rows"
+      },
+      {
+        "codigo": "FD-06-2023-12-MS",
+        "test": "observed separation from the scored rows equals D_P of stage 19",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "FD-06-2023-12-H1",
+        "test": "observed separation from the scored rows equals D_P of stage 19",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "FD-03-2024-12",
+        "test": "selection before calibration before evaluation; model frozen at T-12",
+        "estado": "PASA",
+        "detalle": "last training target 2023-12, rows 12750"
+      },
+      {
+        "codigo": "FD-04-2024-12",
+        "test": "H1 features from months <= t-1",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "FD-01-2024-12",
+        "test": "every method scored on the same department-months",
+        "estado": "PASA",
+        "detalle": "MS 300 rows, H1 300 rows"
+      },
+      {
+        "codigo": "FD-06-2024-12-MS",
+        "test": "observed separation from the scored rows equals D_P of stage 19",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "FD-06-2024-12-H1",
+        "test": "observed separation from the scored rows equals D_P of stage 19",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "FD-05-row",
+        "test": "SHAP sums against independently obtained model expected value",
+        "estado": "PASA",
+        "detalle": "max error 0.00e+00"
+      },
+      {
+        "codigo": "FD-05",
+        "test": "pair attribution adds up to the predicted mean gap",
+        "estado": "PASA",
+        "detalle": "max error 2.7e-15"
+      },
+      {
+        "codigo": "FD-07",
+        "test": "A1 errors, widths and coverage reconstruct from per-pair export",
+        "estado": "PASA",
+        "detalle": "max error 0.00e+00"
+      }
+    ]
+  },
+  "key_results": [
+    {
+      "key": "origins_learner_beats_every_reference_MS_selected",
+      "value": 0,
+      "unit": "origins",
+      "description": "origins (of 3) where the best learner's MAE of D_P (selected pairs, MS) is below every reference's",
+      "source": "steps/21_divergence_forecast/separation_metrics.csv"
+    },
+    {
+      "key": "origins_learner_beats_every_reference_MS_selected_A1",
+      "value": 1,
+      "unit": "origins",
+      "description": "same count with the predictive-mean separation of amendment A1",
+      "source": "steps/21_divergence_forecast/separation_metrics.csv"
+    },
+    {
+      "key": "mae_DP_selected_MS_2022-12_best_learner",
+      "value": 0.0926,
+      "unit": "log1p-rate units",
+      "description": "lowest learner MAE of D_P, selected pairs, MS, origin 2022-12",
+      "source": "steps/21_divergence_forecast/separation_metrics.csv"
+    },
+    {
+      "key": "mae_DP_selected_MS_2022-12_stable_distance",
+      "value": 0.0631,
+      "unit": "log1p-rate units",
+      "description": "stable-distance MAE of D_P, selected pairs, origin 2022-12",
+      "source": "steps/21_divergence_forecast/separation_metrics.csv"
+    },
+    {
+      "key": "mae_DP_selected_MS_2023-12_best_learner",
+      "value": 0.0628,
+      "unit": "log1p-rate units",
+      "description": "lowest learner MAE of D_P, selected pairs, MS, origin 2023-12",
+      "source": "steps/21_divergence_forecast/separation_metrics.csv"
+    },
+    {
+      "key": "mae_DP_selected_MS_2023-12_stable_distance",
+      "value": 0.0383,
+      "unit": "log1p-rate units",
+      "description": "stable-distance MAE of D_P, selected pairs, origin 2023-12",
+      "source": "steps/21_divergence_forecast/separation_metrics.csv"
+    },
+    {
+      "key": "mae_DP_selected_MS_2024-12_best_learner",
+      "value": 0.0529,
+      "unit": "log1p-rate units",
+      "description": "lowest learner MAE of D_P, selected pairs, MS, origin 2024-12",
+      "source": "steps/21_divergence_forecast/separation_metrics.csv"
+    },
+    {
+      "key": "mae_DP_selected_MS_2024-12_stable_distance",
+      "value": 0.0476,
+      "unit": "log1p-rate units",
+      "description": "stable-distance MAE of D_P, selected pairs, origin 2024-12",
+      "source": "steps/21_divergence_forecast/separation_metrics.csv"
+    }
+  ],
+  "notes": [
+    "2022-12: learner selected by the inner validation = lasso",
+    "2023-12: learner selected by the inner validation = lasso",
+    "2024-12: learner selected by the inner validation = lasso"
+  ],
+  "artifacts": [
+    {
+      "path": "steps/21_divergence_forecast/forecasts.parquet",
+      "description": "every forecast (MS, H1) of every method",
+      "bytes": 121049,
+      "sha256": "394d95c213f13b563c731e0f6ca46d462a9f3465d019c7311e7f1b072b88e0f1",
+      "rows": 14400,
+      "columns": [
+        "origin",
+        "protocol",
+        "method",
+        "REGION",
+        "DATE",
+        "h",
+        "y_true",
+        "y_pred",
+        "fit_end",
+        "fit_policy"
+      ]
+    },
+    {
+      "path": "steps/21_divergence_forecast/monthly_metrics.csv",
+      "description": "MAE of y and of the monthly rate per origin, protocol and method",
+      "bytes": 4649,
+      "sha256": "8781d715ef34cd730c9723a5af5502a553cd5b56779052c0f868ad3f7d67aa61",
+      "rows": 48,
+      "columns": [
+        "origin",
+        "protocol",
+        "method",
+        "kind",
+        "n",
+        "mae_y",
+        "mae_rate",
+        "bias_y"
+      ]
+    },
+    {
+      "path": "steps/21_divergence_forecast/separation_metrics.csv",
+      "description": "error of the predicted separation D_P (selected and all pairs) and ranking of predicted vs observed dD; descriptive (3 overlapping origins)",
+      "bytes": 24581,
+      "sha256": "09b5901fc0abef59459dee1209d26d04b580b9db0ce4c0435c8d8a20536dbe18",
+      "rows": 180,
+      "columns": [
+        "origin",
+        "protocol",
+        "method",
+        "kind",
+        "estimator",
+        "pairs",
+        "n_pairs",
+        "mae_DP",
+        "bias_DP",
+        "spearman_pred_vs_obs_dD"
+      ]
+    },
+    {
+      "path": "steps/21_divergence_forecast/pair_forecasts.csv",
+      "description": "predicted and observed D_P per pair",
+      "bytes": 1465641,
+      "sha256": "ae004ce1d6e456cbd6adb7053dceaac4f9a622c2208ba7dfabbf8705f16fb24c",
+      "rows": 14400,
+      "columns": [
+        "origin",
+        "protocol",
+        "method",
+        "a",
+        "b",
+        "selected",
+        "D_W",
+        "D_P",
+        "Dhat_P"
+      ]
+    },
+    {
+      "path": "steps/21_divergence_forecast/interval_coverage.csv",
+      "description": "coverage and width of the 90 % intervals of D_P (joint block draws of calibration errors)",
+      "bytes": 6534,
+      "sha256": "25385c16e5241dad5de8a864237284dea6e1f386aa6259f929f4156fa388dbc9",
+      "rows": 48,
+      "columns": [
+        "origin",
+        "method",
+        "kind",
+        "inner_validation_choice",
+        "pairs",
+        "level",
+        "coverage",
+        "mean_width",
+        "n_pairs",
+        "draws",
+        "block_months",
+        "calibration_status"
+      ]
+    },
+    {
+      "path": "steps/21_divergence_forecast/hyperparameters.csv",
+      "description": "hyperparameters chosen in T-23..T-12; T-11..T reserved for calibration (A2)",
+      "bytes": 1212,
+      "sha256": "7f7da72d62da7510c7e5a41929588f572362ea774bc3b8c99fd6851b1d87d691",
+      "rows": 15,
+      "columns": [
+        "origin",
+        "method",
+        "params",
+        "inner_val_mae_y"
+      ]
+    },
+    {
+      "path": "steps/21_divergence_forecast/pair_predictive_intervals.csv",
+      "description": "A1 and predictive interval per pair, primary and block sensitivity; all chronology and seeds",
+      "bytes": 8419963,
+      "sha256": "66eda255636109ec026a01edfa002c80fa7f84b1f0c1948bb80472f54998fbc0",
+      "rows": 21600,
+      "columns": [
+        "origin",
+        "a",
+        "b",
+        "selected",
+        "D_W",
+        "D_P",
+        "protocol",
+        "method",
+        "kind",
+        "estimator",
+        "Dhat_P",
+        "lower",
+        "upper",
+        "covered",
+        "width",
+        "level",
+        "draws",
+        "seed",
+        "block_months",
+        "inner_validation_choice",
+        "selection_start",
+        "selection_end",
+        "inner_fit_end",
+        "fit_end",
+        "calibration_start",
+        "calibration_end",
+        "evaluation_start",
+        "evaluation_end",
+        "fit_policy",
+        "role"
+      ]
+    },
+    {
+      "path": "steps/21_divergence_forecast/calibration_residuals.parquet",
+      "description": "independent calibration year; frozen model; residual matrix recoverable by horizon and region",
+      "bytes": 78853,
+      "sha256": "79cc78aff633e823e8197783ae23b26f61c67ec0da03ee4ebd2abd22fabb7f89",
+      "rows": 7200,
+      "columns": [
+        "origin",
+        "method",
+        "DATE",
+        "h",
+        "REGION",
+        "residual",
+        "selection_start",
+        "selection_end",
+        "inner_fit_end",
+        "fit_end",
+        "calibration_start",
+        "calibration_end",
+        "evaluation_start",
+        "evaluation_end",
+        "fit_policy"
+      ]
+    },
+    {
+      "path": "steps/21_divergence_forecast/selection_audit.csv",
+      "description": "selection, model fit, independent calibration and test dates",
+      "bytes": 632,
+      "sha256": "74ca08aa7f9342cce7f2e91ab3b5f580c85652262d4682fbf45c92344f760ab8",
+      "rows": 3,
+      "columns": [
+        "origin",
+        "chosen_model",
+        "selection_metric",
+        "selection_start",
+        "selection_end",
+        "inner_fit_end",
+        "fit_end",
+        "calibration_start",
+        "calibration_end",
+        "evaluation_start",
+        "evaluation_end",
+        "fit_policy"
+      ]
+    },
+    {
+      "path": "steps/21_divergence_forecast/shap_values.parquet",
+      "description": "per-row contributions with independently obtained expected value and predictions",
+      "bytes": 11930,
+      "sha256": "feebd3a049579d51a765ff075a57b5e8ae0de8b5b94a6614bf08be5d7a1b1ffe",
+      "rows": 300,
+      "columns": [
+        "shap_lag0_rel",
+        "shap_lag1_rel",
+        "shap_lag2_rel",
+        "shap_mean3_rel",
+        "shap_slope12",
+        "shap_seas_rel",
+        "shap_msin",
+        "shap_mcos",
+        "shap_h",
+        "origin",
+        "method",
+        "REGION",
+        "h",
+        "DATE",
+        "expected_value",
+        "base",
+        "prediction"
+      ]
+    },
+    {
+      "path": "steps/21_divergence_forecast/interval_block_sensitivity.csv",
+      "description": "coverage, width and A1 MAE for predeclared block lengths; no data-driven block selection",
+      "bytes": 15940,
+      "sha256": "6bb5e32103847fb4f61896842558c7e9a7a54c7afc3a36a2bf2158e869b647cc",
+      "rows": 144,
+      "columns": [
+        "origin",
+        "method",
+        "pairs",
+        "role",
+        "block_months",
+        "level",
+        "coverage",
+        "mean_width",
+        "mae_DP",
+        "n_pairs",
+        "inner_validation_choice"
+      ]
+    },
+    {
+      "path": "steps/21_divergence_forecast/shap_features.csv",
+      "description": "mean |attribution| per feature of the MS forecasts (information used by the model, not causes)",
+      "bytes": 526,
+      "sha256": "cd17387852298d40f0170bf8f729f7b5074a05f02e6403b3f3cdfe37c3f06771",
+      "rows": 9,
+      "columns": [
+        "origin",
+        "method",
+        "feature",
+        "label",
+        "mean_abs",
+        "mean"
+      ]
+    },
+    {
+      "path": "steps/21_divergence_forecast/shap_pairs.csv",
+      "description": "decomposition of the predicted mean gap of each selected pair",
+      "bytes": 29528,
+      "sha256": "c1be9f0dbec13d070a93ae25d682a25fab3ae139c21cf7ad1c9055f533a26a8c",
+      "rows": 300,
+      "columns": [
+        "origin",
+        "method",
+        "a",
+        "b",
+        "component",
+        "value",
+        "predicted_mean_gap",
+        "observed_mean_gap"
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 16,
+    "colab": false,
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "statsmodels": null,
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "error": null
+}

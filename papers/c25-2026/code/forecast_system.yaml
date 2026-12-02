@@ -1,0 +1,106 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Jerremi Aron Chancan Labajos
+#
+# Configuration of the forecasting-system extension (stages 24-29).
+# Written before any of these stages was run; reasons in FORECAST_SYSTEM_PROTOCOL.md.
+# Hashed only into the keys of stages 24-29 (colab.yaml `stage_files`): editing it never
+# re-runs stages 01-23 (adding the extension itself changes _common.py, so its first run re-runs everything).
+
+question_es: >-
+  ¿Puede un sistema de pronóstico probabilístico, coherente entre niveles territoriales y
+  tipos de violencia, y calibrado de forma adaptativa, mejorar la precisión y la
+  confiabilidad de los pronósticos mensuales de casos registrados de violencia contra las
+  mujeres e integrantes del grupo familiar frente a reglas simples, y en qué niveles?
+question_en: >-
+  Can a probabilistic forecasting system that is coherent across territorial levels and
+  types of violence, and adaptively calibrated, improve the accuracy and reliability of
+  monthly forecasts of registered cases of violence against women and family-group members
+  relative to simple rules, and at which levels?
+
+hierarchy:
+  start: "2020-01"                 # first month after the 2019 retirement of the two combined types
+  end: "2026-03"                   # last month in the file; Jan-Mar 2026 is only context for the prospective origin (F8)
+  evaluation_end: "2025-12"        # no evaluation target after this month (check FE-04)
+  type_groups:                     # bottom level = department x type group
+    PSYCH: [VIOLENCIA PSICOLOGICA]
+    PHYS: [VIOLENCIA FISICA]
+    OTHER: [VIOLENCIA ECONOMICA O PATRIMONIAL, VIOLENCIA SEXUAL, AMENAZA GRAVE, COACCION GRAVE]
+  states: [observed, zero]         # inferred zeros count as 0 (primary absence policy); residual cells excluded
+
+rolling:
+  first_forecast_origin: "2020-12" # first origin with 12 months of history (features need 12 lags)
+  first_evaluation_origin: "2023-12"
+  last_evaluation_origin: "2024-12" # last origin whose 12 horizons are all observed (<= 2025-12)
+  prospective_origin: "2026-03"    # F8: forecasts for Apr 2026 - Mar 2027, frozen by stage 29 (never evaluated here)
+  horizons: 12
+  pool_paths: {full: 12, smoke: 2} # residual paths of the most recent origins whose 12 targets are all observed
+  block_months: 3                  # moving blocks of horizons when drawing residual paths
+  draws: {full: 500, smoke: 100}
+  smoke_origin_step: 6             # smoke: every 6th evaluation origin
+
+methods:
+  rules: [seasonal_naive, mean_12m, mean_3m]
+  ets: {use: true, trend: add, damped: true, seasonal: add, min_obs_seasonal: 24}
+  count_glm: {use: true, l2: 0.0001}           # pooled Poisson GLM with log(12-month mean) exposure, NB dispersion
+  lightgbm: {use: true, params: {num_leaves: 15, n_estimators: 300, learning_rate: 0.05, min_child_samples: 20,
+                                 subsample: 0.8, subsample_freq: 1, colsample_bytree: 0.8}, smoke_estimators: 60}
+  foundation:                      # zero-shot; stage 26; skipped (recorded) when the package or the weights are unavailable
+    models: {chronos_bolt_small: amazon/chronos-bolt-small, chronos_2: amazon/chronos-2}
+    package: chronos-forecasting==2.3.2
+    batch_size: 256
+
+reconciliation: [base, bottom_up, ols, wls_structural, mint_shrink]
+mint_covariance: one_step          # covariance of the one-month-ahead residuals of all earlier origins (standard MinT)
+path_variants:
+  primary: raw                     # residual paths as observed (their mean error carries over)
+  sensitivity: centred             # amendment F1 (added after the first results): each horizon's pool mean removed
+
+evaluation:
+  interval_levels: [0.80, 0.95]
+  wis_alphas: [0.02, 0.05, 0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90]
+  reference_method: seasonal_naive # skill scores relative to this method without reconciliation
+  dm_horizons: [1, 3]              # Diebold-Mariano per horizon h over the origins, Newey-West lag h-1, HLN correction
+                                   # (longer horizons overlap too much for 13 origins: reported descriptively)
+  holm_alpha: 0.05
+
+aci:
+  first_origin: "2021-12"          # one-month-ahead forecasts issued monthly
+  last_origin: "2025-11"
+  window: 12                       # trailing scores of the split-conformal radius
+  window_sensitivity: [24]         # amendment F2 (after the first results): fewer unbounded ACI intervals
+  target_coverage: 0.90
+  gamma: 0.05                      # primary step size (short sequences); sensitivity below
+  gamma_sensitivity: [0.01, 0.10]
+  evaluate_from: "2023-12"         # coverage counted over the last 24 issues
+  smoke: {first_origin: "2024-06", window: 6, evaluate_from: "2024-12"}
+
+figures:
+  first_main: 18                   # continues Fig11-Fig17
+  first_supplementary: 19          # continues FigS15-FigS18
+
+# --------------------------------------------------------------------------------------------
+# v7 amendments F3-F8: declared on 2026-11-28 AFTER the v6 Colab run (results of v6 known) and
+# BEFORE any v7 code ran. Rationale and decision rules: FORECAST_SYSTEM_PROTOCOL.md section 11.
+v7:
+  horizon_tests:                   # F3: every method vs EACH simple rule, per horizon
+    horizons: [1, 2, 3]
+    references: [seasonal_naive, mean_12m, mean_3m]
+    families: [national, all series scaled]
+  ensembles:                       # F4: no member chosen by looking at the evaluation period
+    equal_weight: ens_equal        # mean of the log paths of every base and foundation method
+    select_by_horizon: ens_select  # per origin, horizon and level: the method with the lowest mean
+    select_window: 12              #   |log error| over the last 12 origins whose target was observed
+    select_min_origins: 6          #   at the origin; fewer than 6 -> equal weight
+  chronos2_variants:               # F5: Chronos-2 using the hierarchy
+    grouped: chronos_2_grouped     # multivariate groups: national + 3 types; each department + its 3 cells
+    cross_learning: chronos_2_cross  # all 104 series of an origin in one batch with cross_learning=True
+  quantile_tracking:               # F6: bounded adaptive one-month-ahead intervals (conformal P-control)
+    lr: 0.1                        # step = lr x largest score of the trailing window (primary)
+    lr_sensitivity: [0.05, 0.2]
+  totals_conformal:                # F7: split-conformal interval of each series' 12-month total
+    level: 0.80                    # 12 past totals cannot support 95 % (the 13th order statistic)
+  prospective:                     # F8: forecasts issued now, frozen, for April 2026 - March 2027
+    origin: "2026-03"
+    reconciliations: [base, ols, mint_shrink]
+    primary_comparison: "ens_select vs every rule, CRPS at horizons 1-3 and 4-9, cells and departments"
+  figure_methods: [seasonal_naive, mean_3m, count_glm, lightgbm, chronos_bolt_small, chronos_2, ens_equal, ens_select]

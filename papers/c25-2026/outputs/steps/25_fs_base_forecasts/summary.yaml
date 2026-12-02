@@ -1,0 +1,114 @@
+stage: 25_fs_base_forecasts
+title: Rolling-origin base forecasts of every series (rules, exponential smoothing, pooled count GLM,
+  global LightGBM)
+rq:
+- FQ1
+status: ok
+mode: full
+results_version: 2
+started: '2026-11-30T01:45:36+00:00'
+finished: '2026-11-30T01:53:22+00:00'
+elapsed_s: 465.7
+depends_on:
+- stage: 24_fs_hierarchy
+  status: ok
+  mode: full
+  finished: '2026-11-30T01:45:34+00:00'
+  results_version: 2
+inputs:
+- path: steps/24_fs_hierarchy/hierarchy_counts.parquet
+  bytes: 23570
+  sha256: 56a19f0066791fa0a694c85dd4d2cf3f79a5cf01f34e59950f4b461181e967ba
+- path: steps/24_fs_hierarchy/summing_matrix.csv
+  bytes: 34401
+  sha256: 56e714293af7e0853974c4a0ba05d6827c34b457e90b9bc4c05d6321a947a11f
+declared_outputs:
+- steps/25_fs_base_forecasts/base_forecasts.npz
+- steps/25_fs_base_forecasts/forecast_rows.parquet
+- steps/25_fs_base_forecasts/fit_audit.csv
+steps:
+- step: FB-01 leakage
+  seconds: 0.03
+  status: ok
+- step: rules
+  seconds: 0.005
+  status: ok
+- step: ets
+  seconds: 405.017
+  status: ok
+- step: count_glm
+  seconds: 12.384
+  status: ok
+- step: lightgbm
+  seconds: 47.567
+  status: ok
+checks:
+  passed: 4
+  failed: 0
+  skipped: 0
+  items:
+  - codigo: FB-01
+    test: features unchanged when every month after the origin is altered
+    estado: PASA
+    detalle: ''
+  - codigo: FB-04
+    test: seasonal naive equals the value 12 months before
+    estado: PASA
+    detalle: ''
+  - codigo: FB-02
+    test: global models trained only on targets <= origin; one prediction per series and horizon
+    estado: PASA
+    detalle: ''
+  - codigo: FB-03
+    test: every method has a finite path for every needed origin
+    estado: PASA
+    detalle: 'seasonal_naive: 0 missing, mean_12m: 0 missing, mean_3m: 0 missing, ets: 0 missing, count_glm:
+      0 missing, lightgbm: 0 missing'
+key_results:
+- key: evaluation_origins
+  value: 13
+  unit: origins
+  description: rolling evaluation origins
+  source: steps/25_fs_base_forecasts/design.json
+- key: methods
+  value: 6
+  unit: methods
+  description: base methods of this stage
+  source: steps/25_fs_base_forecasts/fit_audit.csv
+notes:
+- 'ETS: 5096 fits, 0 fell back to the 12-month mean'
+artifacts:
+- path: steps/25_fs_base_forecasts/base_forecasts.npz
+  description: log1p point paths (origins x horizons x series) of every method; count-GLM means and dispersions
+  bytes: 1966239
+  sha256: 07451e56222eb58b34b78d2477de33cc558f2957d57606bb78ae0481d90f1302
+- path: steps/25_fs_base_forecasts/forecast_rows.parquet
+  description: base point forecasts (registered cases) of the evaluation origins
+  bytes: 624758
+  sha256: 4a8828d2b51e2f0f7f06376f3bbf60d80ef3eb28cb389e77a1fcc79ef79a815d
+  rows: 97344
+  columns:
+  - origin
+  - method
+  - series
+  - level
+  - h
+  - DATE
+  - y_true
+  - y_pred
+- path: steps/25_fs_base_forecasts/fit_audit.csv
+  description: fits, fallbacks and time per method
+  bytes: 142
+  sha256: a0cdf827ab4bccd2f000160c275aa21b36373b94708fc83ee223f40c1baea915
+  rows: 3
+  columns:
+  - method
+  - fits
+  - fallbacks_to_mean_12m
+  - seconds
+  - median_nb_dispersion
+- path: steps/25_fs_base_forecasts/design.json
+  description: origins of the evaluation, residual pools and the adaptive-calibration study
+  bytes: 4138
+  sha256: 3a594e239f090b1825bc64c98d4b2fc95f4b095ec4a5a3e8bc869c20146fd891
+error: null

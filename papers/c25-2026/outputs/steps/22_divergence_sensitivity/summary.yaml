@@ -1,0 +1,185 @@
+stage: 22_divergence_sensitivity
+title: Sensitivity (origins, windows, similarity, selection, counts, missing records, recording changes),
+  leave-one-department-out and types
+rq:
+- DQ4
+status: ok
+mode: full
+results_version: 2
+started: '2026-11-30T01:44:33+00:00'
+finished: '2026-11-30T01:44:49+00:00'
+elapsed_s: 16.6
+depends_on:
+- stage: 20_divergence_reference
+  status: ok
+  mode: full
+  finished: '2026-11-30T01:41:26+00:00'
+  results_version: 1
+inputs:
+- path: steps/18_trajectory_panel/series.parquet
+  bytes: 115145
+  sha256: d4faf498dc0c725398a3d68ed2532243166466475ad2c1ea85af9d8a21685525
+- path: steps/18_trajectory_panel/type_series.parquet
+  bytes: 107332
+  sha256: c23bbf805129f233dcd3c6a7f88c28fc20aaedaf260980a9bac3a326047658ea
+declared_outputs:
+- steps/22_divergence_sensitivity/sensitivity.csv
+- steps/22_divergence_sensitivity/leave_one_out.csv
+- steps/22_divergence_sensitivity/types.csv
+- steps/22_divergence_sensitivity/types_annual.csv
+steps:
+- step: S00_primary
+  seconds: 0.78
+  status: ok
+- step: S01_origin_2021
+  seconds: 0.222
+  status: ok
+- step: S02_window_12m
+  seconds: 0.442
+  status: ok
+- step: S03_window_36m
+  seconds: 0.593
+  status: ok
+- step: S04_shape_similarity
+  seconds: 0.636
+  status: ok
+- step: S05_quintile
+  seconds: 0.715
+  status: ok
+- step: S06_nearest_neighbour
+  seconds: 0.87
+  status: ok
+- step: S07_counts
+  seconds: 0.642
+  status: ok
+- step: S08_missing_imputed
+  seconds: 0.681
+  status: ok
+- step: S09_with_residual_types
+  seconds: 0.662
+  status: ok
+- step: S10_psych_phys_only
+  seconds: 0.65
+  status: ok
+- step: leave one department out
+  seconds: 7.273
+  status: ok
+- step: types
+  seconds: 2.302
+  status: ok
+checks:
+  passed: 3
+  failed: 0
+  skipped: 0
+  items:
+  - codigo: SENS-01
+    test: every configured scenario has results
+    estado: PASA
+    detalle: ''
+  - codigo: SENS-02
+    test: reference ranges are finite and ordered
+    estado: PASA
+    detalle: ''
+  - codigo: SENS-03
+    test: every requested omitted department, origin and reference is present
+    estado: PASA
+    detalle: ''
+key_results:
+- key: scenarios_same_verdict_share
+  value: 0.731
+  unit: share
+  description: share of scenario rows (with a primary counterpart) whose verdict equals the primary verdict
+  source: steps/22_divergence_sensitivity/sensitivity.csv
+notes: []
+artifacts:
+- path: steps/22_divergence_sensitivity/sensitivity.csv
+  description: 'each scenario: observed mean dD of the selected pairs against R1 / R2 (model-based reference
+    percentiles)'
+  bytes: 13522
+  sha256: eb46ffad2eca02140a424ca76f0c4457c25757130281d993926db47d8d3c0a85
+  rows: 60
+  columns:
+  - scenario
+  - origin
+  - variant
+  - n_pairs
+  - n_selected
+  - mean_DW_selected
+  - replicates
+  - observed_mean_dD
+  - reference_mean
+  - reference_q025
+  - reference_q975
+  - share_ge_observed
+  - share_le_observed
+  - excess
+  - verdict
+  - window_months
+  - similarity
+  - selection
+  - selection_fraction
+  - value
+  - missing
+  - include_residual
+  - types
+- path: steps/22_divergence_sensitivity/leave_one_out.csv
+  description: primary design without each department in turn
+  bytes: 29600
+  sha256: 59af1455cec146c4caa95e96a84c47bfdf0aa48843cbdf81d2c8b59bda77a720
+  rows: 150
+  columns:
+  - dropped
+  - origin
+  - variant
+  - n_pairs
+  - n_selected
+  - mean_DW_selected
+  - replicates
+  - observed_mean_dD
+  - reference_mean
+  - reference_q025
+  - reference_q975
+  - share_ge_observed
+  - share_le_observed
+  - excess
+  - verdict
+- path: steps/22_divergence_sensitivity/types.csv
+  description: 'per type: aggregation chosen by the count rule and, when possible, the divergence of the
+    selected pairs against R1 / R2'
+  bytes: 6315
+  sha256: 45b5f3d7a74b306867527628cf53ec2cef6fc873262ff693e5537756d8525b9d
+  rows: 23
+  columns:
+  - type
+  - median_department_month
+  - median_department_quarter
+  - share_department_months_zero
+  - aggregation
+  - decision
+  - origin
+  - variant
+  - n_pairs
+  - n_selected
+  - mean_DW_selected
+  - replicates
+  - observed_mean_dD
+  - reference_mean
+  - reference_q025
+  - reference_q975
+  - share_ge_observed
+  - share_le_observed
+  - excess
+  - verdict
+- path: steps/22_divergence_sensitivity/types_annual.csv
+  description: annual description of the types too sparse for trajectories
+  bytes: 1035
+  sha256: 3779fa22e5ea0957f9953eea83152415270d9068d822aebb6f0e672b01feca39
+  rows: 15
+  columns:
+  - type
+  - year
+  - departments_with_zero
+  - median_rate
+  - max_rate
+  - total_cases
+error: null

@@ -1,0 +1,10 @@
+{
+  "stage": "21_divergence_forecast",
+  "scheme": 3,
+  "key": "be7596c21d4e85cdbfc21c513287a2eaf88e3e39b3e92b02f78eeea3ce3e5b23",
+  "mode": "full",
+  "results_version": 4,
+  "code_sha": "183c0d5bd879600b8ebbacabd090260e573e6a91d8a2a0aa314db0cab3a9d13d",
+  "elapsed_s": 185.69,
+  "finished": "2026-11-30T01:44:32+00:00"
+}

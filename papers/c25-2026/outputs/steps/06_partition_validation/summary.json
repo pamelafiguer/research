@@ -1,0 +1,332 @@
+{
+  "stage": "06_partition_validation",
+  "title": "Bootstrap silhouette, null models, centroids, effect sizes and adjusted Rand agreement",
+  "rq": [
+    "RQ2",
+    "RQ4"
+  ],
+  "status": "ok",
+  "mode": "full",
+  "results_version": 4,
+  "started": "2026-11-30T01:22:31+00:00",
+  "finished": "2026-11-30T01:35:03+00:00",
+  "elapsed_s": 751.3,
+  "depends_on": [
+    {
+      "stage": "05_cluster_competition",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:22:29+00:00",
+      "results_version": 4
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/04_features_split/features.parquet",
+      "bytes": 475654,
+      "sha256": "95f787a2247f43ddb8fb34f1bacd54cb82e935e64e37b383cbf6ec9f67e9152f"
+    },
+    {
+      "path": "steps/05_cluster_competition/labels.parquet",
+      "bytes": 78685,
+      "sha256": "84ce295bc4f1bc38605cd0ce81cc88c15527ba80566e612c5a515cb3b6e113be"
+    }
+  ],
+  "declared_outputs": [
+    "steps/06_partition_validation/bootstrap_silhouette.csv",
+    "steps/06_partition_validation/null_tests.csv",
+    "steps/06_partition_validation/kruskal_dunn.json",
+    "steps/06_partition_validation/ari_matrix.csv",
+    "steps/06_partition_validation/ari_seed.csv",
+    "steps/06_partition_validation/cluster_profiles.csv",
+    "steps/06_partition_validation/centroids.csv"
+  ],
+  "steps": [
+    {
+      "step": "bootstrap silhouette",
+      "seconds": 492.606,
+      "status": "ok"
+    },
+    {
+      "step": "null models",
+      "seconds": 200.384,
+      "status": "ok"
+    },
+    {
+      "step": "kruskal-wallis",
+      "seconds": 0.028,
+      "status": "ok"
+    },
+    {
+      "step": "adjusted rand",
+      "seconds": 58.156,
+      "status": "ok"
+    },
+    {
+      "step": "profiles",
+      "seconds": 0.031,
+      "status": "ok"
+    },
+    {
+      "step": "centroids",
+      "seconds": 0.035,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "items": []
+  },
+  "key_results": [
+    {
+      "key": "boot_kmeans_mean",
+      "value": 0.29154089596656024,
+      "unit": "",
+      "description": "bootstrap mean silhouette, K-Means",
+      "source": "steps/06_partition_validation/bootstrap_silhouette.csv",
+      "ci": [
+        0.2843243075079296,
+        0.2992079752941825
+      ]
+    },
+    {
+      "key": "label_perm_p",
+      "value": 0.001,
+      "unit": "",
+      "description": "label-permutation p-value (weak null)",
+      "source": "steps/06_partition_validation/null_tests.csv"
+    },
+    {
+      "key": "column_null_p",
+      "value": 0.005,
+      "unit": "",
+      "description": "column-permutation p-value (strong null)",
+      "source": "steps/06_partition_validation/null_tests.csv",
+      "observed": 0.2970264381659337,
+      "null_p95": 0.14324430878390515
+    },
+    {
+      "key": "column_null_excess",
+      "value": 0.1575115690679859,
+      "unit": "",
+      "description": "observed minus mean null silhouette",
+      "source": "steps/06_partition_validation/null_tests.csv"
+    },
+    {
+      "key": "delta_bic_1_vs_2",
+      "value": 5890.281262322678,
+      "unit": "",
+      "description": "BIC(1 component) - BIC(2) on log rate",
+      "source": "steps/06_partition_validation/null_tests.csv"
+    },
+    {
+      "key": "kw_H",
+      "value": 5601.963642512303,
+      "unit": "",
+      "description": "Kruskal-Wallis H (circular)",
+      "source": "steps/06_partition_validation/kruskal_dunn.json"
+    },
+    {
+      "key": "kw_eta2",
+      "value": 0.7003830989761539,
+      "unit": "",
+      "description": "eta squared from H",
+      "source": "steps/06_partition_validation/kruskal_dunn.json"
+    },
+    {
+      "key": "ari_seed_kmeans",
+      "value": 0.9982985176236537,
+      "unit": "",
+      "description": "mean ARI across seeds, K-Means",
+      "source": "steps/06_partition_validation/ari_seed.csv",
+      "sd": 0.0020508819692999307
+    },
+    {
+      "key": "ari_seed_gmm",
+      "value": 0.5261046747717664,
+      "unit": "",
+      "description": "mean ARI across seeds, GMM",
+      "source": "steps/06_partition_validation/ari_seed.csv",
+      "sd": 0.0690812627063884
+    },
+    {
+      "key": "ari_kmeans_ward",
+      "value": 0.5753382343215023,
+      "unit": "",
+      "description": "ARI K-Means vs ward",
+      "source": "steps/06_partition_validation/ari_matrix.csv"
+    },
+    {
+      "key": "ari_kmeans_gmm",
+      "value": 0.03983014583513373,
+      "unit": "",
+      "description": "ARI K-Means vs gmm",
+      "source": "steps/06_partition_validation/ari_matrix.csv"
+    },
+    {
+      "key": "ari_kmeans_dbscan",
+      "value": 0.00939753953342804,
+      "unit": "",
+      "description": "ARI K-Means vs dbscan",
+      "source": "steps/06_partition_validation/ari_matrix.csv"
+    },
+    {
+      "key": "ari_kmeans_kprototypes",
+      "value": 0.3253711390312134,
+      "unit": "",
+      "description": "ARI K-Means vs kprototypes",
+      "source": "steps/06_partition_validation/ari_matrix.csv"
+    },
+    {
+      "key": "ari_persistence_2025",
+      "value": 0.8905391313139432,
+      "unit": "",
+      "description": "ARI between 2025 labels from the 2018-2023 model and a 2025 refit",
+      "source": "steps/06_partition_validation/ari_matrix.csv"
+    },
+    {
+      "key": "centroid_largest_separation",
+      "value": "TASA_100K",
+      "unit": "",
+      "description": "feature whose centroids differ most (in SD units)",
+      "source": "steps/06_partition_validation/centroids.csv",
+      "separation_sd": 1.7268309106516255
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/06_partition_validation/bootstrap_silhouette.csv",
+      "description": "silhouette with 95 % bootstrap interval (500 replicates, 3000 rows each)",
+      "bytes": 593,
+      "sha256": "73662620a39fd8783be08fae88c1e50115c1e490424f5936b20a6d57ab775356",
+      "rows": 6,
+      "columns": [
+        "algorithm",
+        "observed",
+        "boot_mean",
+        "ci_low",
+        "ci_high",
+        "replicates"
+      ]
+    },
+    {
+      "path": "steps/06_partition_validation/null_tests.csv",
+      "description": "observed silhouette against label-permutation and column-permutation nulls; 1 vs 2 components",
+      "bytes": 610,
+      "sha256": "8b0e9e75ed671399232b6777e1b9c6705ef096552c86b1257150c22c1fc5a6c0",
+      "rows": 3,
+      "columns": [
+        "test",
+        "statistic",
+        "observed",
+        "null_mean",
+        "null_p95",
+        "null_max",
+        "replicates",
+        "p_value",
+        "strength",
+        "bic_1",
+        "bic_2",
+        "bic_3"
+      ]
+    },
+    {
+      "path": "steps/06_partition_validation/column_null.npy",
+      "description": "column-permutation null silhouettes",
+      "bytes": 1720,
+      "sha256": "d77d14a08e5f4798369169fa91025ad3c86afec7417c13588342e1d62fe16852"
+    },
+    {
+      "path": "steps/06_partition_validation/label_null.npy",
+      "description": "label-permutation null silhouettes",
+      "bytes": 8120,
+      "sha256": "72f0640b4568879b5c019d680d5be7a47af771ebeeb57cb07ed9228e7865a50d"
+    },
+    {
+      "path": "steps/06_partition_validation/kruskal_dunn.json",
+      "description": "Kruskal-Wallis on the rate by K-Means cluster, effect sizes, Dunn-Holm",
+      "bytes": 321,
+      "sha256": "88f5a24b8c9775c3eca3255d485bfb9c271f7afe77fe200af6c6db23574e2333"
+    },
+    {
+      "path": "steps/06_partition_validation/ari_seed.csv",
+      "description": "ARI of single-initialisation refits with new seeds against the primary fit",
+      "bytes": 1441,
+      "sha256": "2c27d2a8d4b908537fc7b0ac809549c75c5f15a00610d7d7e95931c786d8793c",
+      "rows": 60,
+      "columns": [
+        "algorithm",
+        "seed",
+        "ari_vs_primary"
+      ]
+    },
+    {
+      "path": "steps/06_partition_validation/ari_matrix.csv",
+      "description": "pairwise ARI between families on training rows",
+      "bytes": 726,
+      "sha256": "d1ae1280a0985cc8ae89c57d957d0bac6a991014e2aaf894ce2b50814946ed75",
+      "rows": 6,
+      "columns": [
+        "algorithm",
+        "kmeans",
+        "quantile",
+        "gmm",
+        "ward",
+        "dbscan",
+        "kprototypes"
+      ]
+    },
+    {
+      "path": "steps/06_partition_validation/cluster_profiles.csv",
+      "description": "size, load and records of each K-Means cluster per period",
+      "bytes": 748,
+      "sha256": "7c73eace2d81b2e65b01b02b2669ac7283088c1dcadc2a2d181cd7091a8b8dae",
+      "rows": 6,
+      "columns": [
+        "split",
+        "cluster",
+        "n",
+        "share_pct",
+        "load_mean",
+        "load_median",
+        "records_mean",
+        "cases_mean",
+        "departments",
+        "types"
+      ]
+    },
+    {
+      "path": "steps/06_partition_validation/centroids.csv",
+      "description": "K-Means centroids (fit rows) in standard and original units (observation 7)",
+      "bytes": 651,
+      "sha256": "98cb4603d22edfdc38b593a240e9d376f28e5b06621907ae461101ab602f412f",
+      "rows": 12,
+      "columns": [
+        "cluster",
+        "feature",
+        "centroid_z",
+        "centroid_original_units"
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "colab": true,
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "statsmodels": "0.15.0",
+    "matplotlib": "3.10.0",
+    "pyarrow": "23.0.1"
+  },
+  "error": null
+}

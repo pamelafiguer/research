@@ -1,0 +1,10 @@
+{
+  "stage": "01_data_qc",
+  "scheme": 3,
+  "key": "f688e29d789841282d53db7eb99f74afd4702d00da5769e7474ab596ed2c6e80",
+  "mode": "full",
+  "results_version": 4,
+  "code_sha": "49b04996dded680d08552320958cad558ac89df4c2de54a48f39a9c80ab7d8d6",
+  "elapsed_s": 5.37,
+  "finished": "2026-11-30T01:19:42+00:00"
+}

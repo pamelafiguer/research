@@ -1,0 +1,40 @@
+C25-2026 — VERSIÓN FINAL v7.2 (30-11-2026)
+
+ENFOQUE
+Pronóstico mensual probabilístico de casos registrados de violencia contra la mujer e integrantes
+del grupo familiar (SIDPOL, enero 2018 - marzo 2026).
+Pregunta: ¿En qué niveles territoriales los modelos de aprendizaje automático que comparten
+información entre series mejoran los pronósticos mensuales de casos registrados frente a métodos
+sencillos, y qué tan confiables son sus intervalos de incertidumbre?
+Núcleo: etapas 24-30. Las etapas 01-23 son preparación de datos y análisis complementarios.
+Base única: Base_datos_DenunciasViolenciaMujer_Marzo2026.csv (registros por modalidad).
+No se mezclan los archivos posteriores (mayo y julio 2026), que cuentan denuncias sin modalidad.
+
+SI YA TIENES LA CORRIDA v7 EN DRIVE (29-11-2026)
+1. En Mi unidad/paper-code/c25-2026-corregido/ reemplaza code/, experiments.ipynb,
+   MANIFEST_SHA256.json y este archivo por los del ZIP. Conserva data/ y outputs/.
+2. Abre experiments.ipynb y ejecuta solo:  step("30")
+   Esto solo regenera el informe (corrección v7.1 de la línea "mejor modelo vs mejor regla").
+   Ninguna otra etapa cambia.
+3. NO vuelvas a ejecutar la etapa 29. outputs/steps/29_fs_prospective/ y protocol_freeze.json
+   son el registro de los pronósticos congelados (29-11-2026 23:04:52 UTC). Guarda una copia.
+
+SI EMPIEZAS DESDE CERO
+Entorno de ejecución -> GPU T4 (recomendado para Chronos), MODE = "full", Ejecutar todo
+(30 etapas). Los pronósticos de la etapa 29 se congelarán con la fecha de esa corrida.
+
+QUÉ REVISAR
+- code/README.md: pregunta, resultados principales y lo que queda pendiente.
+- outputs/rag/forecast_system/FORECAST_SYSTEM_REPORT.md y
+  outputs/steps/30_fs_report/figures_with_captions.pdf.
+- code/FORECAST_SYSTEM_PROTOCOL.md: decisiones y enmiendas F1-F9.
+
+EVALUACIÓN DESPUÉS DE MARZO 2026
+La evaluación principal de los pronósticos congelados queda pendiente hasta que se publique un
+archivo comparable, con MODALIDAD. Entonces se ejecuta:
+  python code/tools/evaluate_prospective.py --frozen outputs/steps/29_fs_prospective/frozen_forecasts.parquet \
+      --counts <conteos en la misma unidad> --out outputs/prospective_eval
+La comprobación secundaria F9, con unidades convertidas, se reporta como limitación.
+
+VERIFICAR EL PAQUETE
+  python code/verify_delivery.py      (desde la carpeta c25-2026-corregido)

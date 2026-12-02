@@ -1,0 +1,53 @@
+{
+  "basis": "rates",
+  "basis_note": "registered cases per 100,000 inhabitants (primary denominator present)",
+  "primary": "kmeans",
+  "primary_reason": "pre-specified by the manuscript; compared, not chosen post hoc",
+  "chosen": {
+    "kmeans": {
+      "k": 2,
+      "criteria_agree": false,
+      "k_by_dbi": 10,
+      "k_by_ch": 2,
+      "k_on_border": true
+    },
+    "quantile": {
+      "k": 2,
+      "cuts_on": "TASA_100K",
+      "cut_values": [
+        4.771163090282333
+      ],
+      "rule": "fit-year quantiles of LOAD, same number of groups as K-Means"
+    },
+    "gmm": {
+      "k": 20,
+      "covariance": "full",
+      "k_on_border": true
+    },
+    "ward": {
+      "k": 2,
+      "later_rows": "nearest fit row"
+    },
+    "dbscan": {
+      "eps": 1.5,
+      "min_samples": 10,
+      "rule": "max silhouette with >= 2 clusters and noise <= 10.0 %",
+      "k": 2
+    },
+    "kprototypes": {
+      "k": 5,
+      "rule": "knee of the cost curve"
+    }
+  },
+  "validation_winners": {
+    "silhouette": "dbscan",
+    "dbi": "dbscan",
+    "ch": "kmeans"
+  },
+  "high_cluster": 1,
+  "high_share_pct": {
+    "train": 39.86748343542943,
+    "validation": 46.55601659751037,
+    "test": 47.655583972719526
+  }
+}

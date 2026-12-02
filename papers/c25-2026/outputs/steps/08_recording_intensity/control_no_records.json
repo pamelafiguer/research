@@ -1,0 +1,34 @@
+{
+  "basis": "rates",
+  "features": [
+    "TASA_100K",
+    "TASA_MAX",
+    "MES_SIN",
+    "MES_COS",
+    "YEAR"
+  ],
+  "ari_test": 0.9561229686703713,
+  "ari_fit": 0.820813418990669,
+  "reassigned_test_pct": 1.1082693947144073,
+  "silhouette_test_main": 0.344244750960197,
+  "silhouette_test_control": 0.32765601610602035,
+  "imbalance_main": 1.0983899821109124,
+  "imbalance_control": 1.125,
+  "priority_main": [
+    "MOQUEGUA",
+    "PASCO",
+    "TACNA",
+    "TUMBES",
+    "AYACUCHO",
+    "MADRE DE DIOS"
+  ],
+  "priority_control": [
+    "MOQUEGUA",
+    "PASCO",
+    "TACNA",
+    "TUMBES",
+    "AYACUCHO",
+    "MADRE DE DIOS"
+  ],
+  "priority_jaccard": 1.0
+}

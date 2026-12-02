@@ -1,0 +1,305 @@
+stage: 12_forecast_models
+title: Information audit and fair forecasting competition on identical observations; legacy protocol replicated
+rq:
+- RQ6
+status: ok
+mode: full
+results_version: 4
+started: '2026-11-30T01:36:19+00:00'
+finished: '2026-11-30T01:38:44+00:00'
+elapsed_s: 145.4
+depends_on:
+- stage: 02_population_rates
+  status: ok
+  mode: full
+  finished: '2026-11-30T01:19:45+00:00'
+  results_version: 5
+inputs:
+- path: steps/02_population_rates/panel_rates.parquet
+  bytes: 170719
+  sha256: e006d2e93473de6d49b69d568e69da19b714fbce96cf499e40afb54f30f8a04c
+- path: steps/02_population_rates/panel_states.parquet
+  bytes: 179144
+  sha256: de629787dd52b0a67862ad0710740beeb284983f3c08ca2b9d5a32f18b0d0c2a
+declared_outputs:
+- steps/12_forecast_models/predictions.parquet
+- steps/12_forecast_models/metrics.csv
+- steps/12_forecast_models/legacy_protocol_metrics.csv
+- steps/12_forecast_models/metrics_by_group.csv
+- steps/12_forecast_models/info_audit.csv
+- steps/12_forecast_models/absence_sensitivity.csv
+- steps/12_forecast_models/absence_sensitivity_predictions.parquet
+steps:
+- step: grid
+  seconds: 0.055
+  status: ok
+- step: information audit
+  seconds: 0.611
+  status: ok
+- step: protocol H1
+  seconds: 32.513
+  status: ok
+- step: protocol MS
+  seconds: 84.816
+  status: ok
+- step: metrics
+  seconds: 1.017
+  status: ok
+- step: errors by group
+  seconds: 0.307
+  status: ok
+- step: absence-policy sensitivity
+  seconds: 23.787
+  status: ok
+- step: legacy protocol
+  seconds: 2.189
+  status: ok
+checks:
+  passed: 7
+  failed: 0
+  skipped: 0
+  items:
+  - codigo: FC-01
+    test: grid conserves every report of observed and zero cells
+    estado: PASA
+    detalle: ''
+  - codigo: FC-06
+    test: state inference is invariant to future count changes
+    estado: PASA
+    detalle: ''
+  - codigo: FC-04
+    test: no feature reads the month forecast or later
+    estado: PASA
+    detalle: 0 feature-months use the future
+  - codigo: FC-05
+    test: selection < calibration < test
+    estado: PASA
+    detalle: ''
+  - codigo: FC-03
+    test: every method scored on exactly the same observations
+    estado: PASA
+    detalle: ''
+  - codigo: FC-02
+    test: no scored prediction is negative
+    estado: PASA
+    detalle: ''
+  - codigo: FC-07
+    test: absence policies compared against identical target values
+    estado: PASA
+    detalle: ''
+key_results:
+- key: features_used
+  value:
+  - lag1
+  - lag2
+  - lag3
+  - lag12
+  - roll3
+  - roll12
+  - max12
+  - msin
+  - mcos
+  - trend
+  - region_code
+  - type_code
+  unit: ''
+  description: forecasting inputs (all from months before the target)
+  source: steps/12_forecast_models/info_audit.csv
+- key: h1_2024_best_model
+  value: ridge
+  unit: ''
+  description: lowest MAE among learners, H1 2024
+  source: steps/12_forecast_models/metrics.csv
+  mae: 16.665271385586305
+- key: h1_2024_best_baseline
+  value: moving_average_3
+  unit: ''
+  description: lowest MAE among baselines, H1 2024
+  source: steps/12_forecast_models/metrics.csv
+  mae: 17.249160369437448
+- key: h1_2024_mae_ratio
+  value: 0.9661497156182921
+  unit: ''
+  description: 'MAE best learner / best baseline, H1 2024 (< 1: learner better)'
+  source: steps/12_forecast_models/metrics.csv
+- key: h1_2025_best_model
+  value: ridge
+  unit: ''
+  description: lowest MAE among learners, H1 2025
+  source: steps/12_forecast_models/metrics.csv
+  mae: 16.938271516423406
+- key: h1_2025_best_baseline
+  value: moving_average_3
+  unit: ''
+  description: lowest MAE among baselines, H1 2025
+  source: steps/12_forecast_models/metrics.csv
+  mae: 16.29086229086229
+- key: h1_2025_mae_ratio
+  value: 1.0397406358240628
+  unit: ''
+  description: 'MAE best learner / best baseline, H1 2025 (< 1: learner better)'
+  source: steps/12_forecast_models/metrics.csv
+- key: ms_o202412_best_model
+  value: xgboost
+  unit: ''
+  description: lowest MAE among learners, MS origin 2024-12
+  source: steps/12_forecast_models/metrics.csv
+  mae: 22.689949591232953
+- key: ms_o202412_best_baseline
+  value: seasonal_naive
+  unit: ''
+  description: lowest MAE among baselines, MS origin 2024-12
+  source: steps/12_forecast_models/metrics.csv
+  mae: 25.325063613231553
+- key: ms_o202412_mae_ratio
+  value: 0.8959483750073648
+  unit: ''
+  description: 'MAE best learner / best baseline, MS origin 2024-12 (< 1: learner better)'
+  source: steps/12_forecast_models/metrics.csv
+- key: h1_test_departments_learner_better
+  value: 3
+  unit: departments
+  description: departments where the best learner beats the best baseline (H1, 2025)
+  source: steps/12_forecast_models/metrics_by_group.csv
+  of: 25
+- key: legacy_mae_ma3
+  value: 22.006032547699213
+  unit: cases
+  description: legacy protocol MAE, 3-month moving average
+  source: steps/12_forecast_models/legacy_protocol_metrics.csv
+- key: legacy_mae_xgboost
+  value: 37.16176200046496
+  unit: cases
+  description: legacy protocol MAE, XGBoost without lags
+  source: steps/12_forecast_models/legacy_protocol_metrics.csv
+notes:
+- grid 200 pairs x 99 months (2018-01..2026-03); 3900 cells not recorded/residual kept as missing, not
+  zero
+- 0 prediction rows dropped because some method had no forecast for that cell
+artifacts:
+- path: steps/12_forecast_models/info_audit.csv
+  description: 'per feature: months it reads, and change when the target month and later are overwritten'
+  bytes: 2432
+  sha256: 0b8cb8a05e15619f9555375bd8884b6fe49540ad56805d7e1283bb5b54e6c4b0
+  rows: 72
+  columns:
+  - target_month
+  - feature
+  - reads
+  - max_change_when_future_overwritten
+  - uses_future
+- path: steps/12_forecast_models/predictions.parquet
+  description: cell forecasts of every method, protocol, origin and horizon
+  bytes: 1447759
+  sha256: e469abfcc8bc15ea6b0ac811aac71721de82e5701ace1900b24e498bc1aaee76
+  rows: 123588
+  columns:
+  - protocol
+  - origin
+  - training_end
+  - method
+  - pair
+  - DATE
+  - horizon
+  - y_true
+  - y_pred
+  - scale
+  - REGION
+  - MODALIDAD
+  - scored
+- path: steps/12_forecast_models/metrics.csv
+  description: MAE, RMSE, R2, MAPE, WAPE and bias by protocol, period and method
+  bytes: 17201
+  sha256: 0c35ebcdc9efb0385b77e8f83a404f5cc3e7f5681eec9dd1a1abea2272beb7ec
+  rows: 72
+  columns:
+  - protocol
+  - period
+  - method
+  - kind
+  - definition
+  - n
+  - mae
+  - rmse
+  - r2
+  - mape_pct
+  - wape_pct
+  - bias
+  - national_monthly_mae
+  - months
+- path: steps/12_forecast_models/metrics_by_group.csv
+  description: MAE by department, type and period for every method (H1 2025 and MS from Dec 2024)
+  bytes: 48357
+  sha256: 448baea95f41dd781d9bee02125770c159ee317c2607562f30480c9ab0835f3b
+  rows: 630
+  columns:
+  - protocol
+  - group_type
+  - group
+  - method
+  - kind
+  - n
+  - mae
+  - cases
+  - learner_better
+- path: steps/12_forecast_models/absence_sensitivity.csv
+  description: absence policies evaluated on common cells; eligibility loss reported
+  bytes: 6218
+  sha256: 884c9bb42526aaa8b0ae4c3b10de6163d7b0282793f7ad763078fb18a9ba10ff
+  rows: 36
+  columns:
+  - protocol
+  - method
+  - absence_policy
+  - primary_eligible_n
+  - common_n
+  - primary_cases
+  - common_cases
+  - n
+  - mae
+  - rmse
+  - r2
+  - mape_pct
+  - wape_pct
+  - bias
+- path: steps/12_forecast_models/absence_sensitivity_predictions.parquet
+  description: paired predictions for independently checking absence sensitivity
+  bytes: 447962
+  sha256: 6b6fe1e3b75e9adc4f53eeffab35bd49c04db7dc902d56ca8acd4fdc80473acb
+  rows: 17043
+  columns:
+  - protocol
+  - origin
+  - training_end_primary
+  - method
+  - pair
+  - DATE
+  - horizon_primary
+  - y_true_primary
+  - y_pred_primary
+  - scale_primary
+  - REGION
+  - MODALIDAD
+  - scored
+  - training_end_strict
+  - horizon_strict
+  - y_true_strict
+  - y_pred_strict
+  - scale_strict
+- path: steps/12_forecast_models/legacy_protocol_metrics.csv
+  description: 'manuscript protocol replicated: no-history learners vs history-based rules'
+  bytes: 1249
+  sha256: 7df4a635515a3b99d26df926f1fc73bf7aaad05301934519baf5351474763a66
+  rows: 7
+  columns:
+  - method
+  - information
+  - n
+  - mae
+  - rmse
+  - r2
+  - mape_pct
+  - wape_pct
+  - bias
+  - note
+error: null

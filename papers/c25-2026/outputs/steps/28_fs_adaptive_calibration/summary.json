@@ -1,0 +1,292 @@
+{
+  "stage": "28_fs_adaptive_calibration",
+  "title": "One-month-ahead intervals, static split conformal vs adaptive conformal inference, 2023-12 to 2025-11",
+  "rq": [
+    "FQ4"
+  ],
+  "status": "ok",
+  "mode": "full",
+  "results_version": 2,
+  "started": "2026-11-30T01:58:56+00:00",
+  "finished": "2026-11-30T01:59:00+00:00",
+  "elapsed_s": 4.2,
+  "depends_on": [
+    {
+      "stage": "25_fs_base_forecasts",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:53:22+00:00",
+      "results_version": 2
+    },
+    {
+      "stage": "26_fs_foundation",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:54:19+00:00",
+      "results_version": 2
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/25_fs_base_forecasts/base_forecasts.npz",
+      "bytes": 1966239,
+      "sha256": "07451e56222eb58b34b78d2477de33cc558f2957d57606bb78ae0481d90f1302"
+    },
+    {
+      "path": "steps/26_fs_foundation/foundation_status.json",
+      "bytes": 802,
+      "sha256": "c10d0d014d1785bb90331da615b3d6eac546aae493a99b6a3513c54afde4f135"
+    }
+  ],
+  "declared_outputs": [
+    "steps/28_fs_adaptive_calibration/aci_coverage.csv",
+    "steps/28_fs_adaptive_calibration/aci_paths.parquet"
+  ],
+  "steps": [
+    {
+      "step": "seasonal_naive",
+      "seconds": 0.217,
+      "status": "ok"
+    },
+    {
+      "step": "mean_12m",
+      "seconds": 0.243,
+      "status": "ok"
+    },
+    {
+      "step": "mean_3m",
+      "seconds": 0.249,
+      "status": "ok"
+    },
+    {
+      "step": "ets",
+      "seconds": 0.271,
+      "status": "ok"
+    },
+    {
+      "step": "count_glm",
+      "seconds": 0.235,
+      "status": "ok"
+    },
+    {
+      "step": "lightgbm",
+      "seconds": 0.235,
+      "status": "ok"
+    },
+    {
+      "step": "chronos_bolt_small",
+      "seconds": 0.252,
+      "status": "ok"
+    },
+    {
+      "step": "chronos_2",
+      "seconds": 0.221,
+      "status": "ok"
+    },
+    {
+      "step": "chronos_2_grouped",
+      "seconds": 0.387,
+      "status": "ok"
+    },
+    {
+      "step": "chronos_2_cross",
+      "seconds": 0.399,
+      "status": "ok"
+    },
+    {
+      "step": "ens_equal",
+      "seconds": 0.48,
+      "status": "ok"
+    },
+    {
+      "step": "ens_select",
+      "seconds": 0.391,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "items": [
+      {
+        "codigo": "FA-00",
+        "test": "one-month-ahead origins are consecutive and all have forecasts",
+        "estado": "PASA",
+        "detalle": "48 issues"
+      },
+      {
+        "codigo": "FA-01",
+        "test": "radius at issue t uses only the errors of issues before t (static rule reproduced)",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "FA-02",
+        "test": "static and adaptive rules scored on the same issues and series",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "FA-03",
+        "test": "quantile-tracking intervals are always bounded (F6)",
+        "estado": "PASA",
+        "detalle": ""
+      }
+    ]
+  },
+  "key_results": [
+    {
+      "key": "coverage_gap_qt_national",
+      "value": 0.0535,
+      "unit": "fraction",
+      "description": "mean |coverage - 0.90| of quantile tracking (F6), averaged over methods, national",
+      "source": "steps/28_fs_adaptive_calibration/aci_coverage.csv"
+    },
+    {
+      "key": "unbounded_share_aci_national",
+      "value": 0.191,
+      "unit": "fraction",
+      "description": "share of unbounded ACI intervals (primary), national",
+      "source": "steps/28_fs_adaptive_calibration/aci_coverage.csv"
+    },
+    {
+      "key": "coverage_gap_static_national",
+      "value": 0.0528,
+      "unit": "fraction",
+      "description": "mean |coverage - 0.90| of the static rule, averaged over methods, national",
+      "source": "steps/28_fs_adaptive_calibration/aci_coverage.csv"
+    },
+    {
+      "key": "coverage_gap_aci_national",
+      "value": 0.0292,
+      "unit": "fraction",
+      "description": "mean |coverage - 0.90| of ACI (primary gamma), averaged over methods, national",
+      "source": "steps/28_fs_adaptive_calibration/aci_coverage.csv"
+    },
+    {
+      "key": "coverage_gap_qt_department",
+      "value": 0.0509,
+      "unit": "fraction",
+      "description": "mean |coverage - 0.90| of quantile tracking (F6), averaged over methods, department",
+      "source": "steps/28_fs_adaptive_calibration/aci_coverage.csv"
+    },
+    {
+      "key": "unbounded_share_aci_department",
+      "value": 0.0914,
+      "unit": "fraction",
+      "description": "share of unbounded ACI intervals (primary), department",
+      "source": "steps/28_fs_adaptive_calibration/aci_coverage.csv"
+    },
+    {
+      "key": "coverage_gap_static_department",
+      "value": 0.0408,
+      "unit": "fraction",
+      "description": "mean |coverage - 0.90| of the static rule, averaged over methods, department",
+      "source": "steps/28_fs_adaptive_calibration/aci_coverage.csv"
+    },
+    {
+      "key": "coverage_gap_aci_department",
+      "value": 0.0294,
+      "unit": "fraction",
+      "description": "mean |coverage - 0.90| of ACI (primary gamma), averaged over methods, department",
+      "source": "steps/28_fs_adaptive_calibration/aci_coverage.csv"
+    },
+    {
+      "key": "coverage_gap_qt_bottom",
+      "value": 0.0578,
+      "unit": "fraction",
+      "description": "mean |coverage - 0.90| of quantile tracking (F6), averaged over methods, bottom",
+      "source": "steps/28_fs_adaptive_calibration/aci_coverage.csv"
+    },
+    {
+      "key": "unbounded_share_aci_bottom",
+      "value": 0.0995,
+      "unit": "fraction",
+      "description": "share of unbounded ACI intervals (primary), bottom",
+      "source": "steps/28_fs_adaptive_calibration/aci_coverage.csv"
+    },
+    {
+      "key": "coverage_gap_static_bottom",
+      "value": 0.0408,
+      "unit": "fraction",
+      "description": "mean |coverage - 0.90| of the static rule, averaged over methods, bottom",
+      "source": "steps/28_fs_adaptive_calibration/aci_coverage.csv"
+    },
+    {
+      "key": "coverage_gap_aci_bottom",
+      "value": 0.0313,
+      "unit": "fraction",
+      "description": "mean |coverage - 0.90| of ACI (primary gamma), averaged over methods, bottom",
+      "source": "steps/28_fs_adaptive_calibration/aci_coverage.csv"
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/28_fs_adaptive_calibration/aci_coverage.csv",
+      "description": "coverage, gap to 90 %, width and unbounded share of one-month-ahead intervals, static vs adaptive, by method and level (issues Dec 2023 - Nov 2025)",
+      "bytes": 74240,
+      "sha256": "c49d5eee676a0a627645355e81cbc207bdd9b623b10128aa458072c6a09f232e",
+      "rows": 528,
+      "columns": [
+        "method",
+        "rule",
+        "gamma",
+        "lr",
+        "window",
+        "role",
+        "level",
+        "issues",
+        "series",
+        "coverage",
+        "mean_abs_coverage_gap",
+        "series_within_5pp",
+        "median_width_cases",
+        "share_unbounded"
+      ]
+    },
+    {
+      "path": "steps/28_fs_adaptive_calibration/aci_paths.parquet",
+      "description": "issue-by-issue intervals of the national and type series",
+      "bytes": 299890,
+      "sha256": "cf8fed8da2b51ce4fde463d4382a63f202f775e783445745328505df739b3dff",
+      "rows": 25344,
+      "columns": [
+        "method",
+        "rule",
+        "gamma",
+        "lr",
+        "window",
+        "series",
+        "issue",
+        "target",
+        "y",
+        "pred",
+        "lower",
+        "upper",
+        "radius",
+        "alpha_t",
+        "covered",
+        "evaluated"
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "colab": true,
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "statsmodels": "0.15.0",
+    "matplotlib": "3.10.0",
+    "pyarrow": "23.0.1"
+  },
+  "error": null
+}

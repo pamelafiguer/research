@@ -1,0 +1,173 @@
+{
+  "stage": "09_explainability",
+  "title": "Surrogate random forest with held-out fidelity, SHAP, permutation and impurity",
+  "rq": [
+    "RQ4"
+  ],
+  "status": "ok",
+  "mode": "smoke",
+  "results_version": 4,
+  "started": "2026-11-26T22:04:13-05:00",
+  "finished": "2026-11-26T22:04:21-05:00",
+  "elapsed_s": 7.5,
+  "depends_on": [
+    {
+      "stage": "05_cluster_competition",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:02:40-05:00",
+      "results_version": 4
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/04_features_split/features.parquet",
+      "bytes": 475654,
+      "sha256": "a56fd7ff31be03b943d962901fc236f58ec3d06f19b33b472471b477af8c7f30"
+    },
+    {
+      "path": "steps/05_cluster_competition/labels.parquet",
+      "bytes": 77616,
+      "sha256": "502befd83d1ddc8d219437c30b8d31714883bdc0e9a6d621cec1a3466926d627"
+    }
+  ],
+  "declared_outputs": [
+    "steps/09_explainability/surrogate_fidelity.json",
+    "steps/09_explainability/importance_consensus.csv",
+    "steps/09_explainability/shap_sample.parquet"
+  ],
+  "steps": [
+    {
+      "step": "surrogate",
+      "seconds": 0.291,
+      "status": "ok"
+    },
+    {
+      "step": "attributions",
+      "seconds": 7.04,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "items": []
+  },
+  "key_results": [
+    {
+      "key": "fidelity_train_pct",
+      "value": 99.94999374921866,
+      "unit": "%",
+      "description": "surrogate fidelity on training rows (in-sample)",
+      "source": "steps/09_explainability/surrogate_fidelity.json"
+    },
+    {
+      "key": "fidelity_2024_pct",
+      "value": 99.5850622406639,
+      "unit": "%",
+      "description": "surrogate fidelity on 2024 rows (later year)",
+      "source": "steps/09_explainability/surrogate_fidelity.json"
+    },
+    {
+      "key": "fidelity_val_pct",
+      "value": 98.29497016197783,
+      "unit": "%",
+      "description": "surrogate fidelity on 2025 rows (later year)",
+      "source": "steps/09_explainability/surrogate_fidelity.json"
+    },
+    {
+      "key": "spearman_shap_permutation",
+      "value": 0.7952384429746019,
+      "unit": "",
+      "description": "Spearman between SHAP and permutation rankings",
+      "source": "steps/09_explainability/importance_consensus.csv"
+    },
+    {
+      "key": "spearman_shap_impurity",
+      "value": 0.9761904761904763,
+      "unit": "",
+      "description": "Spearman between SHAP and impurity rankings",
+      "source": "steps/09_explainability/importance_consensus.csv"
+    },
+    {
+      "key": "top_feature",
+      "value": "TASA_100K",
+      "unit": "",
+      "description": "highest consensus importance",
+      "source": "steps/09_explainability/importance_consensus.csv"
+    },
+    {
+      "key": "identity_max_consensus",
+      "value": 0.11447325287992145,
+      "unit": "",
+      "description": "largest consensus importance of department/type codes",
+      "source": "steps/09_explainability/importance_consensus.csv"
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/09_explainability/surrogate_fidelity.json",
+      "description": "surrogate random forest fidelity, in-sample, 2024 and 2025",
+      "bytes": 498,
+      "sha256": "b2cbffc48688268ebf09ce711f69c33a3154b03228c3d2cc83b5730145ab8c0a"
+    },
+    {
+      "path": "steps/09_explainability/shap_sample.parquet",
+      "description": "SHAP values (high-cluster output) for a 2025 sample",
+      "bytes": 28281,
+      "sha256": "17a595e8f0d91be7f890a8c87ba484576c977a2470dead30bd8532ae65438003",
+      "rows": 200,
+      "columns": [
+        "SHAP_TASA_100K",
+        "SHAP_TASA_MAX",
+        "SHAP_NUM_REGISTROS",
+        "SHAP_MES_SIN",
+        "SHAP_MES_COS",
+        "SHAP_YEAR",
+        "SHAP_REGION_CODE",
+        "SHAP_MODALIDAD_CODE",
+        "TASA_100K",
+        "TASA_MAX",
+        "NUM_REGISTROS",
+        "MES_SIN",
+        "MES_COS",
+        "YEAR",
+        "REGION_CODE",
+        "MODALIDAD_CODE"
+      ]
+    },
+    {
+      "path": "steps/09_explainability/importance_consensus.csv",
+      "description": "normalised SHAP, permutation and impurity importance and their mean",
+      "bytes": 684,
+      "sha256": "3428b32cb49eaa27cc077788758e31e5da3232ced1d05781ed8e9d02522eed5b",
+      "rows": 8,
+      "columns": [
+        "feature",
+        "shap",
+        "permutation",
+        "impurity",
+        "consensus"
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 16,
+    "colab": false,
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "statsmodels": null,
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "error": null
+}

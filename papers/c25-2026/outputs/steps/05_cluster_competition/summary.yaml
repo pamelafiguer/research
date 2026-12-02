@@ -1,0 +1,186 @@
+stage: 05_cluster_competition
+title: Five clustering families and a quantile classification, explicit rules, metrics on fit, validation
+  and test years
+rq:
+- RQ2
+status: ok
+mode: full
+results_version: 4
+started: '2026-11-30T01:19:53+00:00'
+finished: '2026-11-30T01:22:29+00:00'
+elapsed_s: 156.4
+depends_on:
+- stage: 04_features_split
+  status: ok
+  mode: full
+  finished: '2026-11-30T01:19:50+00:00'
+  results_version: 4
+inputs:
+- path: steps/04_features_split/features.parquet
+  bytes: 475654
+  sha256: 95f787a2247f43ddb8fb34f1bacd54cb82e935e64e37b383cbf6ec9f67e9152f
+declared_outputs:
+- steps/05_cluster_competition/search.csv
+- steps/05_cluster_competition/comparison.csv
+- steps/05_cluster_competition/labels.parquet
+- steps/05_cluster_competition/selection.json
+- steps/05_cluster_competition/dbscan_grid.csv
+steps:
+- step: kmeans
+  seconds: 10.985
+  status: ok
+- step: quantile baseline
+  seconds: 0.001
+  status: ok
+- step: gmm
+  seconds: 20.338
+  status: ok
+- step: ward
+  seconds: 16.471
+  status: ok
+- step: dbscan
+  seconds: 19.823
+  status: ok
+- step: kprototypes
+  seconds: 81.666
+  status: ok
+- step: comparison
+  seconds: 6.938
+  status: ok
+- step: labels
+  seconds: 0.063
+  status: ok
+checks:
+  passed: 1
+  failed: 0
+  skipped: 0
+  items:
+  - codigo: CL-01
+    test: labels align with the feature rows
+    estado: PASA
+    detalle: ''
+key_results:
+- key: kmeans_k
+  value: 2
+  unit: clusters
+  description: K-Means clusters (max fit silhouette)
+  source: steps/05_cluster_competition/comparison.csv
+  basis: rates
+- key: kmeans_sil_train
+  value: 0.29154254931262896
+  unit: ''
+  description: K-Means silhouette, train period
+  source: steps/05_cluster_competition/comparison.csv
+  basis: rates
+- key: kmeans_sil_val
+  value: 0.36274077646340275
+  unit: ''
+  description: K-Means silhouette, validation period
+  source: steps/05_cluster_competition/comparison.csv
+  basis: rates
+- key: kmeans_sil_test
+  value: 0.344244750960197
+  unit: ''
+  description: K-Means silhouette, test period
+  source: steps/05_cluster_competition/comparison.csv
+  basis: rates
+- key: kmeans_high_share_pct
+  value: 39.86748343542943
+  unit: '%'
+  description: fit cells in the highest-load K-Means cluster
+  source: steps/05_cluster_competition/selection.json
+- key: kmeans_high_share_test_pct
+  value: 47.655583972719526
+  unit: '%'
+  description: 2025 cells in the highest-load K-Means cluster
+  source: steps/05_cluster_competition/selection.json
+- key: gmm_k
+  value: 20
+  unit: components
+  description: GMM components (min BIC)
+  source: steps/05_cluster_competition/search.csv
+  covariance: full
+- key: validation_winner_silhouette
+  value: dbscan
+  unit: ''
+  description: family with the best 2024 silhouette
+  source: steps/05_cluster_competition/comparison.csv
+notes:
+- 'basis: rates - registered cases per 100,000 inhabitants (primary denominator present)'
+- 'K-Means: silhouette -> k=2, DBI -> k=10, CH -> k=2'
+- 'GMM BIC minimum on the border of the grid (k=20): the optimum may lie outside it'
+- '2024 (validation) winners: {''silhouette'': ''dbscan'', ''dbi'': ''dbscan'', ''ch'': ''kmeans''}'
+artifacts:
+- path: steps/05_cluster_competition/dbscan_grid.csv
+  description: DBSCAN eps x min_samples grid on fit rows
+  bytes: 1214
+  sha256: ad0769c84a1d0c5fd0d32b0ef43557707857ea39b04a863cfafb333b8e612784
+  rows: 30
+  columns:
+  - eps
+  - min_samples
+  - clusters
+  - noise_pct
+  - silhouette
+- path: steps/05_cluster_competition/comparison.csv
+  description: silhouette, Davies-Bouldin, Calinski-Harabasz and noise per family and period
+  bytes: 1578
+  sha256: d0c750ab4733f8ba08199759f8f0308f13d9076265ee32b4980465f016e57fa5
+  rows: 18
+  columns:
+  - algorithm
+  - split
+  - k
+  - noise_pct
+  - n
+  - silhouette
+  - dbi
+  - ch
+- path: steps/05_cluster_competition/group_sizes.csv
+  description: size of every group (noise = excluded) per family and period
+  bytes: 4180
+  sha256: c8b911192982ceec6ef7551e132c10c35d1d9b65fc76040ded6ec70b5e6efd9c
+  rows: 95
+  columns:
+  - algorithm
+  - split
+  - group
+  - n
+  - share_pct
+  - excluded_noise
+- path: steps/05_cluster_competition/search.csv
+  description: every configuration tried by each family
+  bytes: 3461
+  sha256: fdd12044bd521561a7a865d8287eed2418550a29222b14f15974f7bd888bdfa8
+  rows: 65
+  columns:
+  - algorithm
+  - k
+  - param
+  - inertia
+  - train_silhouette
+  - train_dbi
+  - train_ch
+  - imbalance
+  - bic
+  - cost
+- path: steps/05_cluster_competition/labels.parquet
+  description: group label of every cell for each family (0 = lowest load)
+  bytes: 78685
+  sha256: 84ce295bc4f1bc38605cd0ce81cc88c15527ba80566e612c5a515cb3b6e113be
+  rows: 10377
+  columns:
+  - ROW
+  - SPLIT
+  - kmeans
+  - quantile
+  - gmm
+  - ward
+  - dbscan
+  - kprototypes
+  - HIGH
+- path: steps/05_cluster_competition/selection.json
+  description: chosen configuration of each family and the primary model
+  bytes: 1219
+  sha256: 30f2b6d931c9de17a64c389de33ff7bb4a17757ff9807d27ef14ddd9f62c837f
+error: null

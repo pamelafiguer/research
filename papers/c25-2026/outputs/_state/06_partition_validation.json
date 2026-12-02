@@ -1,0 +1,10 @@
+{
+  "stage": "06_partition_validation",
+  "scheme": 3,
+  "key": "5522a8386b82d45dadd31a073bbf49b42488a62117f459521f07e305d414e234",
+  "mode": "full",
+  "results_version": 4,
+  "code_sha": "c250f7c5d9c018988deb38abcea9462da4fb2da88e9e5fcb79839495b0f0176d",
+  "elapsed_s": 753.1,
+  "finished": "2026-11-30T01:35:03+00:00"
+}

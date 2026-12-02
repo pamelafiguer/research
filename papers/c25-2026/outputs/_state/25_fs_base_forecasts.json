@@ -1,0 +1,10 @@
+{
+  "stage": "25_fs_base_forecasts",
+  "scheme": 3,
+  "key": "2ea150b2e026a70fe70276c2b71c0e8e1256de53e970338d80a6c6b9e0a6516c",
+  "mode": "full",
+  "results_version": 2,
+  "code_sha": "c311dfc1794f20a2d291890c4243bb42dac6d60a5fe12644722497da70f547d4",
+  "elapsed_s": 467.77,
+  "finished": "2026-11-30T01:53:23+00:00"
+}

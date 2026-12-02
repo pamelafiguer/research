@@ -1,0 +1,176 @@
+{
+  "stage": "15_manuscript_audit",
+  "title": "Manuscript numbers against pipeline results, and internal contradictions",
+  "rq": [
+    "RQ8"
+  ],
+  "status": "ok",
+  "mode": "smoke",
+  "results_version": 4,
+  "started": "2026-11-26T22:05:04-05:00",
+  "finished": "2026-11-26T22:05:04-05:00",
+  "elapsed_s": 0.1,
+  "depends_on": [
+    {
+      "stage": "03_descriptives",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:01:21-05:00",
+      "results_version": 4
+    },
+    {
+      "stage": "06_partition_validation",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:03:52-05:00",
+      "results_version": 4
+    },
+    {
+      "stage": "07_temporal_stability",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:04:03-05:00",
+      "results_version": 4
+    },
+    {
+      "stage": "08_recording_intensity",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:04:09-05:00",
+      "results_version": 4
+    },
+    {
+      "stage": "09_explainability",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:04:21-05:00",
+      "results_version": 4
+    },
+    {
+      "stage": "10_spatial",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:04:24-05:00",
+      "results_version": 4
+    },
+    {
+      "stage": "11_equity",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:04:29-05:00",
+      "results_version": 4
+    },
+    {
+      "stage": "13_forecast_uncertainty",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:04:56-05:00",
+      "results_version": 4
+    }
+  ],
+  "inputs": [],
+  "declared_outputs": [
+    "steps/15_manuscript_audit/manuscript_vs_pipeline.csv",
+    "steps/15_manuscript_audit/internal_inconsistencies.yaml"
+  ],
+  "steps": [
+    {
+      "step": "compare",
+      "seconds": 0.067,
+      "status": "ok"
+    },
+    {
+      "step": "contradictions",
+      "seconds": 0.013,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "items": []
+  },
+  "key_results": [
+    {
+      "key": "manuscript_reproduced",
+      "value": 17,
+      "unit": "numbers",
+      "description": "manuscript numbers reproduced",
+      "source": "steps/15_manuscript_audit/manuscript_vs_pipeline.csv",
+      "total": 33
+    },
+    {
+      "key": "manuscript_discrepant",
+      "value": 16,
+      "unit": "numbers",
+      "description": "manuscript numbers discrepant",
+      "source": "steps/15_manuscript_audit/manuscript_vs_pipeline.csv",
+      "total": 33
+    },
+    {
+      "key": "manuscript_not_computed",
+      "value": 0,
+      "unit": "numbers",
+      "description": "manuscript numbers not computed",
+      "source": "steps/15_manuscript_audit/manuscript_vs_pipeline.csv",
+      "total": 33
+    },
+    {
+      "key": "manuscript_contradictions",
+      "value": 17,
+      "unit": "items",
+      "description": "internal contradictions listed",
+      "source": "steps/15_manuscript_audit/internal_inconsistencies.yaml"
+    }
+  ],
+  "notes": [
+    "stages ran in mode(s) ['smoke']: comparisons are meaningful only for a full run on the real data"
+  ],
+  "artifacts": [
+    {
+      "path": "steps/15_manuscript_audit/manuscript_vs_pipeline.csv",
+      "description": "each manuscript number next to the pipeline value that should reproduce it",
+      "bytes": 5436,
+      "sha256": "9456012c346a1a1d0fc188092f5583529e9bdb7989b442ccf448427073b397b8",
+      "rows": 33,
+      "columns": [
+        "id",
+        "section",
+        "quantity",
+        "manuscript",
+        "pipeline",
+        "difference",
+        "relative_difference",
+        "status",
+        "source",
+        "mode",
+        "pipeline_basis",
+        "comparability_note"
+      ]
+    },
+    {
+      "path": "steps/15_manuscript_audit/internal_inconsistencies.yaml",
+      "description": "contradictions inside the manuscript, with the sections involved",
+      "bytes": 5007,
+      "sha256": "f25ee95937e6b06b6dc02a16f158243b6d3b3b06414ebc8ea6f855eb46868c7d"
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 16,
+    "colab": false,
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "statsmodels": null,
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "error": null
+}

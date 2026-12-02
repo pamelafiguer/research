@@ -1,0 +1,10 @@
+{
+  "primary": "rates",
+  "available": [
+    "counts",
+    "rates"
+  ],
+  "rates_complete": true,
+  "load_column": "TASA_100K",
+  "note": "registered cases per 100,000 inhabitants (primary denominator present)"
+}

@@ -1,0 +1,39 @@
+Fig18_crps_skill: 'Fig. 18. Probabilistic accuracy of every method by level of the hierarchy: CRPS skill
+  relative to the seasonal naive rule without reconciliation (0 = equal, 10 % = CRPS 10 % lower), over
+  13 monthly origins (2023-12 to 2024-12) and horizons 1–12, from residual-path predictive distributions
+  of each method. Markers: base forecasts and two reconciliations (OLS, MinT-shrink). Evaluation targets
+  2024–2025 had been examined by earlier stages: the comparison is retrospective.'
+Fig19_skill_by_horizon: Fig. 19. CRPS skill by forecast horizon, base forecasts without reconciliation,
+  (a) national series and (b) the 75 department × type-group cells; the methods listed in forecast_system.yaml
+  (v7.figure_methods), fixed before the v7 run. At one month ahead the seasonal naive rule is a weak reference;
+  the advantage of the other methods narrows as the horizon approaches 12 months.
+Fig20_coverage: 'Fig. 20. Coverage of 95 % predictive intervals, base forecasts: (a) monthly national
+  values, (b) monthly values of the 75 cells, (c) the national total of the 12 months after each origin.
+  Primary intervals add each method''s residual paths from the 12 most recent fully observed origins;
+  the centred variant (amendment F1, added after the first results) removes their mean. Errors of 2022–2023
+  transfer poorly to the declining registrations of 2024–2025.'
+Fig21_adaptive_calibration: 'Fig. 21. One-month-ahead 90 % intervals issued every month, radius from the
+  absolute errors of the previous 12 issues: static split conformal versus adaptive conformal inference
+  (ACI, step γ = 0.05). (a) National series with the method of lowest national CRPS; triangles mark issues
+  where ACI asked for more coverage than the past errors support (unbounded interval). (b) Mean absolute
+  gap between each series'' coverage and 90 %, averaged over methods, issues December 2023 to November
+  2025, including quantile tracking (amendment F6), whose intervals are always bounded.'
+FigS19_reconciliation: Fig. S19. Change of CRPS (%) when each reconciliation replaces the base forecasts,
+  (a) departments and (b) department × type cells; positive = lower CRPS after reconciliation (WLS = structural
+  weights). Every reconciled draw is coherent and non-negative (negative cells set to 0 and the hierarchy
+  re-summed).
+FigS20_national_fan: 'Fig. S20. National monthly registered cases (line: history; points: observed after
+  the origin) and the MinT-shrink reconciled forecast of 3-month mean (median, 80 % and 95 % ranges) at
+  the first and last evaluation origins.'
+FigS21_dm_tests: Fig. S21. Diebold-Mariano comparisons with the seasonal naive rule, CRPS of all series
+  scaled by their 2021–2022 seasonal variation, base forecasts; filled = Holm-adjusted p < 0.05 within
+  the family, open = not detected. 13 monthly origins (2023-12 to 2024-12); low power at these sample
+  sizes.
+FigS22_vs_every_rule: 'Fig. S22. Amendment F3: each method against each of the three simple rules (seasonal
+  naive, 12-month mean, 3-month mean), CRPS of all series scaled, base forecasts; the change shown is
+  the one against the rule that was hardest to beat; filled = better than all three rules after Holm''s
+  correction, open = not. 13 monthly origins (2023-12 to 2024-12).'
+FigS23_prospective_national: 'Fig. S23. Prospective forecasts frozen by stage 29 (amendment F8): national
+  monthly registered cases, April 2026 - March 2027, issued from March 2026 by the selected ensemble and
+  the 3-month mean (median and 80 % range, base). To be scored with tools/evaluate_prospective.py once
+  published.'

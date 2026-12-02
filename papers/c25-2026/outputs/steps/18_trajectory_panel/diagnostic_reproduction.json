@@ -1,0 +1,50 @@
+{
+  "status": "exploratory, computed on 2026-11-26 before the protocol; not used by stages 19-23",
+  "definition": "log (not log1p) of the monthly rate of all panel cells (residual reports included); RMS gap 2021-2022 vs mean of the yearly RMS gaps 2023, 2024, 2025; closest 10 % by the pandas quantile rule; 2021 vs 2022 with the same rule",
+  "values": {
+    "closest10_pre": {
+      "claimed": 0.109,
+      "reproduced": 0.109,
+      "match_3dp": true
+    },
+    "closest10_post": {
+      "claimed": 0.167,
+      "reproduced": 0.1674,
+      "match_3dp": true
+    },
+    "all_pre": {
+      "claimed": 0.41,
+      "reproduced": 0.4097,
+      "match_3dp": true
+    },
+    "all_post": {
+      "claimed": 0.419,
+      "reproduced": 0.4186,
+      "match_3dp": true
+    },
+    "placebo_pre": {
+      "claimed": 0.095,
+      "reproduced": 0.0945,
+      "match_3dp": true
+    },
+    "placebo_post": {
+      "claimed": 0.139,
+      "reproduced": 0.1388,
+      "match_3dp": true
+    },
+    "spearman_pre_post": {
+      "claimed": 0.827,
+      "reproduced": 0.8269,
+      "match_3dp": true
+    },
+    "spearman_pre_2025": {
+      "claimed": 0.691,
+      "reproduced": 0.6909,
+      "match_3dp": true
+    }
+  },
+  "n_pairs": 300,
+  "n_closest": 30,
+  "all_match": true,
+  "why_not_evidence": "the 2021 -> 2022 comparison of two observed years cannot separate regression to the mean from real divergence and the two percentages refer to different windows; the extension uses the reference simulation of stage 20 instead"
+}

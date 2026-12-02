@@ -1,0 +1,244 @@
+{
+  "stage": "01_data_qc",
+  "title": "Load the MININTER records, normalise columns and departments, integrity checks",
+  "rq": [
+    "RQ0"
+  ],
+  "status": "ok",
+  "mode": "smoke",
+  "results_version": 4,
+  "started": "2026-11-26T22:01:12-05:00",
+  "finished": "2026-11-26T22:01:14-05:00",
+  "elapsed_s": 2.8,
+  "depends_on": [],
+  "inputs": [],
+  "declared_outputs": [
+    "steps/01_data_qc/records_clean.parquet",
+    "steps/01_data_qc/coverage_by_year.csv",
+    "steps/01_data_qc/data_quality.json",
+    "steps/01_data_qc/data_dictionary.yaml"
+  ],
+  "steps": [
+    {
+      "step": "read and fingerprint",
+      "seconds": 0.314,
+      "status": "ok"
+    },
+    {
+      "step": "types and ranges",
+      "seconds": 0.594,
+      "status": "ok"
+    },
+    {
+      "step": "period and totals",
+      "seconds": 0.126,
+      "status": "ok"
+    },
+    {
+      "step": "departments and types",
+      "seconds": 1.212,
+      "status": "ok"
+    },
+    {
+      "step": "dictionary",
+      "seconds": 0.112,
+      "status": "ok"
+    },
+    {
+      "step": "save",
+      "seconds": 0.418,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "items": [
+      {
+        "codigo": "QC-00",
+        "test": "SHA-256 equals config.yaml data.sha256",
+        "estado": "PASA",
+        "detalle": "9f63a08349aed3e7bbf33e8423fa9536ef0f86b79aacc4b308377717cc2748d5"
+      },
+      {
+        "codigo": "QC-01",
+        "test": "194425 rows",
+        "estado": "PASA",
+        "detalle": "194425 rows"
+      },
+      {
+        "codigo": "QC-02",
+        "test": "no record excluded by integrity rules",
+        "estado": "PASA",
+        "detalle": "0 excluded: {'null_key': 0, 'month_out_of_range': 0, 'non_positive_count': 0, 'exact_duplicates': 0}"
+      },
+      {
+        "codigo": "QC-03",
+        "test": "period 2018-01 .. 2026-03",
+        "estado": "PASA",
+        "detalle": "file covers 2018-01 .. 2026-03"
+      },
+      {
+        "codigo": "QC-04",
+        "test": "every month of the period present",
+        "estado": "PASA",
+        "detalle": "missing: none"
+      },
+      {
+        "codigo": "QC-05",
+        "test": "report totals equal config.yaml data.expected",
+        "estado": "PASA",
+        "detalle": "total 2,610,178, 2018-2025 2,538,277, 2026 71,901"
+      },
+      {
+        "codigo": "QC-06",
+        "test": "25 departments after unifying Lima and Callao",
+        "estado": "PASA",
+        "detalle": "26 raw units -> 25"
+      },
+      {
+        "codigo": "QC-07",
+        "test": "8 types",
+        "estado": "PASA",
+        "detalle": "8 types"
+      },
+      {
+        "codigo": "QC-08",
+        "test": "every department is a known territorial unit",
+        "estado": "PASA",
+        "detalle": "unknown: []"
+      },
+      {
+        "codigo": "QC-09",
+        "test": "official dictionary reference supplied (contents require source verification)",
+        "estado": "PASA",
+        "detalle": "https://www.datosabiertos.gob.pe/dataset/violencia-contra-la-mujer-e-integrantes-del-grupo-familiar-enero-2025 (resource: Diccionario de datos Violencia contra la Mujer e Integrantes del Grupo Familiar, xlsx)"
+      }
+    ]
+  },
+  "key_results": [
+    {
+      "key": "rows_raw",
+      "value": 194425,
+      "unit": "rows",
+      "description": "rows in the MININTER CSV",
+      "source": "data/raw",
+      "sha256": "9f63a08349aed3e7bbf33e8423fa9536ef0f86b79aacc4b308377717cc2748d5"
+    },
+    {
+      "key": "period",
+      "value": "2018-01..2026-03",
+      "unit": "",
+      "description": "months covered by the file",
+      "source": "steps/01_data_qc/coverage_by_year.csv"
+    },
+    {
+      "key": "cases_2018_2025",
+      "value": 2538277,
+      "unit": "cases",
+      "description": "registered cases 2018-2025",
+      "source": "steps/01_data_qc/coverage_by_year.csv"
+    },
+    {
+      "key": "cases_2026",
+      "value": 71901,
+      "unit": "cases",
+      "description": "registered cases in 2026, months [1, 2, 3]",
+      "source": "steps/01_data_qc/coverage_by_year.csv"
+    },
+    {
+      "key": "rows_2018_2025",
+      "value": 188863,
+      "unit": "rows",
+      "description": "rows 2018-2025",
+      "source": "steps/01_data_qc/coverage_by_year.csv"
+    },
+    {
+      "key": "n_departments",
+      "value": 25,
+      "unit": "departments",
+      "description": "analysis units",
+      "source": "steps/01_data_qc/data_dictionary.yaml"
+    },
+    {
+      "key": "n_types",
+      "value": 8,
+      "unit": "types",
+      "description": "types (MODALIDAD)",
+      "source": "steps/01_data_qc/data_dictionary.yaml"
+    },
+    {
+      "key": "mean_cases_per_row",
+      "value": 13.425,
+      "unit": "cases/row",
+      "description": "mean registered cases per district-month-type row",
+      "source": "steps/01_data_qc/data_quality.json"
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/01_data_qc/coverage_by_year.csv",
+      "description": "rows, registered cases, months, types and districts per year",
+      "bytes": 298,
+      "sha256": "a1e0d0a92a46a18d2edd1bcfd41d4e969fb07131341489ff86effcc3dfdd3dde",
+      "rows": 9,
+      "columns": [
+        "YEAR",
+        "rows",
+        "cases",
+        "months",
+        "types",
+        "districts"
+      ]
+    },
+    {
+      "path": "steps/01_data_qc/data_dictionary.yaml",
+      "description": "what a record and CANTIDAD represent, source and scope (observation 2)",
+      "bytes": 4332,
+      "sha256": "8783fe810e97e6523eecbbc354367e58d7d40132d44dfdcad6c772a269ccf039"
+    },
+    {
+      "path": "steps/01_data_qc/records_clean.parquet",
+      "description": "clean MININTER records, one row per district x month x type",
+      "bytes": 1493532,
+      "sha256": "ee616b4110ac3111982ea7af5388d6c7f83a551e0a90e34e129534d5c85242db",
+      "rows": 194425,
+      "columns": [
+        "MODALIDAD",
+        "PROV_HECHO",
+        "DIST_HECHO",
+        "UBIGEO_HECHO",
+        "YEAR",
+        "MONTH",
+        "DPTO_RAW",
+        "REGION",
+        "CANTIDAD"
+      ]
+    },
+    {
+      "path": "steps/01_data_qc/data_quality.json",
+      "description": "integrity record: hash, period, exclusions, units and types",
+      "bytes": 1087,
+      "sha256": "cb8211f2492f79c781edd3ccb3710ca0a449fdadcaf24bfb72411bdc2616129f"
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 16,
+    "colab": false,
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "statsmodels": null,
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "error": null
+}

@@ -1,0 +1,254 @@
+{
+  "stage": "07_temporal_stability",
+  "title": "Annual refits, rolling window, composition drift, priority persistence, stress tests",
+  "rq": [
+    "RQ2",
+    "RQ3"
+  ],
+  "status": "ok",
+  "mode": "full",
+  "results_version": 4,
+  "started": "2026-11-30T01:35:04+00:00",
+  "finished": "2026-11-30T01:35:28+00:00",
+  "elapsed_s": 24.0,
+  "depends_on": [
+    {
+      "stage": "05_cluster_competition",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:22:29+00:00",
+      "results_version": 4
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/04_features_split/features.parquet",
+      "bytes": 475654,
+      "sha256": "95f787a2247f43ddb8fb34f1bacd54cb82e935e64e37b383cbf6ec9f67e9152f"
+    },
+    {
+      "path": "steps/05_cluster_competition/labels.parquet",
+      "bytes": 78685,
+      "sha256": "84ce295bc4f1bc38605cd0ce81cc88c15527ba80566e612c5a515cb3b6e113be"
+    }
+  ],
+  "declared_outputs": [
+    "steps/07_temporal_stability/annual_models.csv",
+    "steps/07_temporal_stability/rolling_window.csv",
+    "steps/07_temporal_stability/composition_drift.csv",
+    "steps/07_temporal_stability/priority_by_year.csv",
+    "steps/07_temporal_stability/stress_tests.csv"
+  ],
+  "steps": [
+    {
+      "step": "annual models",
+      "seconds": 0.376,
+      "status": "ok"
+    },
+    {
+      "step": "rolling window",
+      "seconds": 0.434,
+      "status": "ok"
+    },
+    {
+      "step": "composition",
+      "seconds": 0.084,
+      "status": "ok"
+    },
+    {
+      "step": "priority persistence",
+      "seconds": 0.089,
+      "status": "ok"
+    },
+    {
+      "step": "stress tests",
+      "seconds": 22.956,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "items": []
+  },
+  "key_results": [
+    {
+      "key": "annual_ari_mean",
+      "value": 0.8546702050858745,
+      "unit": "",
+      "description": "mean ARI of annual refits",
+      "source": "steps/07_temporal_stability/annual_models.csv",
+      "min": 0.5346064756922115,
+      "max": 0.9966409111046649
+    },
+    {
+      "key": "high_share_first_year_pct",
+      "value": 27.735849056603772,
+      "unit": "%",
+      "description": "high-cluster share in 2018",
+      "source": "steps/07_temporal_stability/composition_drift.csv"
+    },
+    {
+      "key": "high_share_last_train_year_pct",
+      "value": 45.884270578647104,
+      "unit": "%",
+      "description": "high-cluster share in 2023",
+      "source": "steps/07_temporal_stability/composition_drift.csv"
+    },
+    {
+      "key": "high_share_drift_fixed_types_pp",
+      "value": 22.36541959121443,
+      "unit": "pp",
+      "description": "change of the high-cluster share when only types present every year are kept",
+      "source": "steps/07_temporal_stability/composition_drift.csv"
+    },
+    {
+      "key": "high_share_drift_all_types_pp",
+      "value": 18.148421522043332,
+      "unit": "pp",
+      "description": "change of the high-cluster share with all types",
+      "source": "steps/07_temporal_stability/composition_drift.csv"
+    },
+    {
+      "key": "cases_change_fixed_types_pct",
+      "value": 136.91749674445876,
+      "unit": "%",
+      "description": "change in registered cases of the types recorded every year, 2018 to 2023",
+      "source": "steps/07_temporal_stability/composition_drift.csv"
+    },
+    {
+      "key": "departments_top_n_every_year",
+      "value": 1,
+      "unit": "departments",
+      "description": "departments in the top-6 in all 6 training years",
+      "source": "steps/07_temporal_stability/priority_by_year.csv"
+    },
+    {
+      "key": "departments_any_cell_high_6plus",
+      "value": 23,
+      "unit": "departments",
+      "description": "departments with >= 1 high cell in at least 5 of 6 years",
+      "source": "steps/07_temporal_stability/priority_by_year.csv"
+    },
+    {
+      "key": "departments_majority_high_6plus",
+      "value": 1,
+      "unit": "departments",
+      "description": "departments with a majority of high cells in at least 5 of 6 years",
+      "source": "steps/07_temporal_stability/priority_by_year.csv"
+    },
+    {
+      "key": "priority_jaccard_consecutive_mean",
+      "value": 0.4666666666666666,
+      "unit": "",
+      "description": "mean Jaccard of consecutive yearly top-N lists",
+      "source": "steps/07_temporal_stability/priority_by_year.csv"
+    },
+    {
+      "key": "stress_min_mean_ari",
+      "value": 0.4689864410251921,
+      "unit": "",
+      "description": "lowest mean ARI across T1-T4",
+      "source": "steps/07_temporal_stability/stress_tests.csv",
+      "worst": "T2_uniform_30pct"
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/07_temporal_stability/annual_models.csv",
+      "description": "K-Means refitted per training year vs the primary labels",
+      "bytes": 454,
+      "sha256": "3482a0dfc964ab6f85ae4800d4fc44bfdd69b58e53496f3b7e95375943c478d0",
+      "rows": 6,
+      "columns": [
+        "year",
+        "cells",
+        "ari_vs_primary",
+        "silhouette",
+        "high_share_pct_refit"
+      ]
+    },
+    {
+      "path": "steps/07_temporal_stability/rolling_window.csv",
+      "description": "3-year rolling window: silhouette and consistency in the next year",
+      "bytes": 435,
+      "sha256": "536765d6d1787562f2415726dd9f01cc62000856de06470a55d26469ae1a8da0",
+      "rows": 5,
+      "columns": [
+        "test_year",
+        "window",
+        "silhouette_test",
+        "ari_vs_refit_on_test_year",
+        "high_share_pct"
+      ]
+    },
+    {
+      "path": "steps/07_temporal_stability/composition_drift.csv",
+      "description": "per-year cells, active types, load inside/outside the high cluster, high share and registered cases with all types and with only the types recorded every year",
+      "bytes": 2057,
+      "sha256": "3ee66eb8da18a6f82df4bf169585ddbb331aa6dcd89a2decf3b55a0312af9a53",
+      "rows": 8,
+      "columns": [
+        "year",
+        "cells",
+        "active_types",
+        "high_share_pct",
+        "load_mean_high",
+        "load_mean_rest",
+        "high_share_pct_fixed_types",
+        "cases_all_types",
+        "cases_fixed_types",
+        "composition_effect_pp",
+        "fixed_types"
+      ]
+    },
+    {
+      "path": "steps/07_temporal_stability/priority_by_year.csv",
+      "description": "per year: department share of cells in the high cluster and top-6 membership",
+      "bytes": 9268,
+      "sha256": "f0c7a7a214402b2e1f0ab55af08ccb4ed09d1602b18e6faea884d049fb447504",
+      "rows": 200,
+      "columns": [
+        "year",
+        "REGION",
+        "in_top_n",
+        "high_share",
+        "any_cell_high",
+        "majority_high"
+      ]
+    },
+    {
+      "path": "steps/07_temporal_stability/stress_tests.csv",
+      "description": "T1-T4 perturbations: ARI on the real training rows and silhouette of the fitted set",
+      "bytes": 8977,
+      "sha256": "b189a9844c1b93fa9077a53d2c9b0dd832872a3f9d039278d27e3fd55c5cfbdf",
+      "rows": 120,
+      "columns": [
+        "test",
+        "replicate",
+        "ari_real_rows",
+        "silhouette_fit_set",
+        "high_share_pct"
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "colab": true,
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "statsmodels": "0.15.0",
+    "matplotlib": "3.10.0",
+    "pyarrow": "23.0.1"
+  },
+  "error": null
+}

@@ -1,0 +1,394 @@
+{
+  "stage": "13_forecast_uncertainty",
+  "title": "Conformal coverage by cell size, annual coverage over successive origins, bias reconciliation, 2026 issuance",
+  "rq": [
+    "RQ7"
+  ],
+  "status": "ok",
+  "mode": "smoke",
+  "results_version": 4,
+  "started": "2026-11-26T22:04:54-05:00",
+  "finished": "2026-11-26T22:04:56-05:00",
+  "elapsed_s": 1.9,
+  "depends_on": [
+    {
+      "stage": "12_forecast_models",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:04:52-05:00",
+      "results_version": 4
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/02_population_rates/panel_rates.parquet",
+      "bytes": 170719,
+      "sha256": "a96ee86c34f2744947a0b04dfd56a46f8ff0529ce2672ce3b187813b81b3a158"
+    },
+    {
+      "path": "steps/12_forecast_models/predictions.parquet",
+      "bytes": 1364256,
+      "sha256": "5eb0d6c394f8741a22f96c7e99a8a4ac7773e8748e676003b1876a58a3b6de5c"
+    },
+    {
+      "path": "steps/12_forecast_models/metrics.csv",
+      "bytes": 17273,
+      "sha256": "87b8830bc59c2890b2e2e502e5fbb9192716686872d0c57c7e49bc0f25ea47da"
+    }
+  ],
+  "declared_outputs": [
+    "steps/13_forecast_uncertainty/conformal_cells.csv",
+    "steps/13_forecast_uncertainty/annual_interval.json",
+    "steps/13_forecast_uncertainty/forecast_2026.csv",
+    "steps/13_forecast_uncertainty/nowcast_check.csv",
+    "steps/13_forecast_uncertainty/annual_coverage.csv",
+    "steps/13_forecast_uncertainty/selection_audit.csv",
+    "steps/13_forecast_uncertainty/annual_reconciliation.csv"
+  ],
+  "steps": [
+    {
+      "step": "selection before calibration",
+      "seconds": 0.01,
+      "status": "ok"
+    },
+    {
+      "step": "cell conformal",
+      "seconds": 0.038,
+      "status": "ok"
+    },
+    {
+      "step": "annual coverage over successive origins",
+      "seconds": 0.157,
+      "status": "ok"
+    },
+    {
+      "step": "issuance Dec 2025: out-of-sample Jan-Mar 2026",
+      "seconds": 1.424,
+      "status": "ok"
+    },
+    {
+      "step": "retrospective Mar 2026 update",
+      "seconds": 0.068,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "items": [
+      {
+        "codigo": "UNC-01",
+        "test": "selection precedes calibration and test",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "UNC-02",
+        "test": "calibration and test use the same fitted model on disjoint years",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "UNC-03",
+        "test": "annual selection precedes calibration and target",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "UNC-04",
+        "test": "eligible subtotal reconciles with full total",
+        "estado": "PASA",
+        "detalle": ""
+      }
+    ]
+  },
+  "key_results": [
+    {
+      "key": "selected_h1_method",
+      "value": "moving_average_3",
+      "unit": "",
+      "description": "lowest H1 MAE in selection year 2023",
+      "source": "steps/13_forecast_uncertainty/selection_audit.csv"
+    },
+    {
+      "key": "selected_ms_method",
+      "value": "seasonal_naive",
+      "unit": "",
+      "description": "method selected before calibration year",
+      "source": "steps/13_forecast_uncertainty/selection_audit.csv"
+    },
+    {
+      "key": "issuance_method",
+      "value": "seasonal_moving_average_3",
+      "unit": "",
+      "description": "method selected before reserved calibration year",
+      "source": "steps/13_forecast_uncertainty/selection_audit.csv"
+    },
+    {
+      "key": "cell_coverage_pct",
+      "value": 95.43114543114544,
+      "unit": "%",
+      "description": "2025 coverage, constant-width conformal",
+      "source": "steps/13_forecast_uncertainty/conformal_cells.csv",
+      "method": "moving_average_3",
+      "width": 92.62934362934368
+    },
+    {
+      "key": "cell_coverage_scaled_pct",
+      "value": 95.04504504504504,
+      "unit": "%",
+      "description": "2025 coverage, scaled-width conformal",
+      "source": "steps/13_forecast_uncertainty/conformal_cells.csv",
+      "width": 53.001831540824654
+    },
+    {
+      "key": "coverage_spread_absolute_pp",
+      "value": 13.7065637065637,
+      "unit": "pp",
+      "description": "coverage range across size terciles, constant width",
+      "source": "steps/13_forecast_uncertainty/conformal_cells.csv"
+    },
+    {
+      "key": "coverage_spread_scaled_pp",
+      "value": 13.320463320463318,
+      "unit": "pp",
+      "description": "coverage range across size terciles, scaled width",
+      "source": "steps/13_forecast_uncertainty/conformal_cells.csv"
+    },
+    {
+      "key": "annual_block_coverage",
+      "value": "0/3",
+      "unit": "years",
+      "description": "years whose observed total falls inside the block interval",
+      "source": "steps/13_forecast_uncertainty/annual_coverage.csv",
+      "years": [
+        2023,
+        2024,
+        2025
+      ]
+    },
+    {
+      "key": "annual_independent_coverage",
+      "value": "0/3",
+      "unit": "years",
+      "description": "years whose observed total falls inside the independent-cells interval",
+      "source": "steps/13_forecast_uncertainty/annual_coverage.csv"
+    },
+    {
+      "key": "retro_2025_observed_in_block_interval",
+      "value": false,
+      "unit": "",
+      "description": "observed 2025 total inside the block interval",
+      "source": "steps/13_forecast_uncertainty/annual_coverage.csv"
+    },
+    {
+      "key": "width_ratio_block_vs_independent",
+      "value": 2.4793304062365373,
+      "unit": "x",
+      "description": "how many times wider the block interval is",
+      "source": "steps/13_forecast_uncertainty/annual_coverage.csv"
+    },
+    {
+      "key": "nowcast_error_pct",
+      "value": 21.41287415155224,
+      "unit": "%",
+      "description": "error of the seasonal_moving_average_3 total for the observed 2026 months (issued 2025-12)",
+      "source": "steps/13_forecast_uncertainty/nowcast_check.csv"
+    },
+    {
+      "key": "nowcast_best_method",
+      "value": "ridge",
+      "unit": "",
+      "description": "lowest cell MAE on the observed 2026 months",
+      "source": "steps/13_forecast_uncertainty/nowcast_check.csv",
+      "ranking": {
+        "ridge": 17.13,
+        "lasso": 17.21,
+        "random_forest": 17.79,
+        "moving_average_3": 22.09,
+        "historical_mean_12m": 22.57,
+        "lightgbm": 25.47,
+        "xgboost": 28.53,
+        "seasonal_naive": 33.23,
+        "seasonal_moving_average_3": 41.31
+      }
+    },
+    {
+      "key": "annual_2026_range_by_method",
+      "value": [
+        271690.95491702296,
+        311718.0
+      ],
+      "unit": "cases",
+      "description": "2026 total across all methods (observed months + each method's forecast)",
+      "source": "steps/13_forecast_uncertainty/annual_interval.json",
+      "spread_pct": 14.583703339081811
+    },
+    {
+      "key": "annual_2026_point_sum",
+      "value": 311718.0,
+      "unit": "cases",
+      "description": "2026 total: observed months + forecasts",
+      "source": "steps/13_forecast_uncertainty/annual_interval.json"
+    },
+    {
+      "key": "annual_2026_median",
+      "value": 282771.0,
+      "unit": "cases",
+      "description": "2026 total, bias-corrected",
+      "source": "steps/13_forecast_uncertainty/annual_interval.json",
+      "interval": [
+        279102.31666666665,
+        291894.6666666667
+      ]
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/13_forecast_uncertainty/conformal_cells.csv",
+      "description": "split-conformal coverage and width on 2025, overall and by cell-size tercile",
+      "bytes": 1585,
+      "sha256": "312cd4d649409c0303c58b6a50f4c232039c06be45c4682da65e1497292b972c",
+      "rows": 8,
+      "columns": [
+        "score",
+        "group",
+        "coverage_pct",
+        "mean_width",
+        "n",
+        "method",
+        "fit",
+        "calibration",
+        "evaluation",
+        "selection_year",
+        "coverage_status",
+        "nominal_pct"
+      ]
+    },
+    {
+      "path": "steps/13_forecast_uncertainty/annual_reconciliation.csv",
+      "description": "full totals and excluded cases alongside evaluated subtotals",
+      "bytes": 343,
+      "sha256": "ef01beed005e44b8406355a9f3ff9ad94536822ebf2127e1fcd5155b4002d7a2",
+      "rows": 3,
+      "columns": [
+        "target_year",
+        "official_total",
+        "observed",
+        "excluded_cases",
+        "universe"
+      ]
+    },
+    {
+      "path": "steps/13_forecast_uncertainty/annual_coverage.csv",
+      "description": "annual national total: point sum, bias-corrected total, block and independent intervals, coverage per year",
+      "bytes": 1687,
+      "sha256": "a168c8d058fe526b8cc37a9f4d5843a4d0b3d1e071d960a02d259154df636c63",
+      "rows": 3,
+      "columns": [
+        "target_year",
+        "origin",
+        "method",
+        "calibration_origins",
+        "selection_target_year",
+        "calibration_target_year",
+        "selection_rule",
+        "official_total",
+        "excluded_cases",
+        "universe",
+        "point_sum",
+        "bias_corrected",
+        "observed",
+        "block_low",
+        "block_high",
+        "observed_in_block",
+        "independent_low",
+        "independent_high",
+        "observed_in_independent",
+        "block_width_pct",
+        "independent_width_pct",
+        "error_point_sum_pct",
+        "error_bias_corrected_pct",
+        "note"
+      ]
+    },
+    {
+      "path": "steps/13_forecast_uncertainty/nowcast_check.csv",
+      "description": "Jan-Mar 2026 forecast issued at the close of 2025-12 against observed registered cases",
+      "bytes": 5840,
+      "sha256": "797e8ea16f0faa7e4ee4fab8f676a86451a42674298d39b686ddede8cca50081",
+      "rows": 27,
+      "columns": [
+        "method",
+        "DATE",
+        "horizon",
+        "observed",
+        "forecast",
+        "error_pct",
+        "cell_mae",
+        "low_same_horizon",
+        "high_same_horizon",
+        "range_n",
+        "range_status",
+        "official_total",
+        "excluded_cases",
+        "selected",
+        "chosen_for_test",
+        "observed_in_range"
+      ]
+    },
+    {
+      "path": "steps/13_forecast_uncertainty/selection_audit.csv",
+      "description": "selection/calibration/target chronology for every decision",
+      "bytes": 534,
+      "sha256": "a1a1e2873ed0174db611356b58fb804899bf8c0995028b54dbaa352702187401",
+      "rows": 5,
+      "columns": [
+        "protocol",
+        "target_year",
+        "method",
+        "selection_target_year",
+        "calibration_target_year",
+        "selection_rule"
+      ]
+    },
+    {
+      "path": "steps/13_forecast_uncertainty/forecast_2026.csv",
+      "description": "national monthly forecast for the remaining months of 2026 (issued 2026-03)",
+      "bytes": 559,
+      "sha256": "c3aa01fdeb38ec7127b1805bf75db708a9d8c42a17bfc0d8eca56bf42a24d327",
+      "rows": 9,
+      "columns": [
+        "DATE",
+        "forecast",
+        "method",
+        "issued"
+      ]
+    },
+    {
+      "path": "steps/13_forecast_uncertainty/annual_interval.json",
+      "description": "2026 national total: point, bias-corrected, block and independent intervals",
+      "bytes": 5052,
+      "sha256": "f70b3cd75bddc14b025ac688a1d9ab99643ab91706d7b0456cc02915bf5c12a2"
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 16,
+    "colab": false,
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "statsmodels": null,
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "error": null
+}

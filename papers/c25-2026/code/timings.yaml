@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Jerremi Aron Chancan Labajos
+# papers/c25-2026/experiments/timings.yaml
+#
+# A-priori time estimates for this pipeline, in seconds, per stage. The runtime
+# writes outputs/timings.json (measured) and outputs/timings.md (the human view)
+# from these plus the run history; see `_colab_runtime.Timings`. Each stage also
+# prints its estimate before it starts so the progress bar has a denominator.
+#
+# These numbers are a YARDSTICK, not a measurement, and are never overwritten
+# from measurements. Update them by hand, with a note below, when a real run
+# contradicts them.
+#
+# by: agent 2026-11-24. Measured on a local 4-core CPU with the OFFICIAL file
+#   (194,425 rows; 7,999 fit cells): full run 10.5 min, of which stage 06
+#   (bootstrap 500 x 6 classifications, 199 column-null refits) took 424 s,
+#   stage 05 72 s and stage 12 38 s. Colab's 2-core CPU is expected to be
+#   ~1.5-2x slower (about 15-20 min).
+# Fields per stage: min_s / typical_s / max_s, plus optional `unit` (what one
+#   unit of work is) and `unit_typical_s`.
+
+session:
+  mount: {min_s: 5, typical_s: 15, max_s: 120}
+  deps: {min_s: 30, typical_s: 90, max_s: 300}
+  data: {min_s: 2, typical_s: 10, max_s: 60}
+
+stages:
+  01_data_qc: {min_s: 2, typical_s: 8, max_s: 60}
+  02_population_rates: {min_s: 1, typical_s: 3, max_s: 60}
+  03_descriptives: {min_s: 1, typical_s: 2, max_s: 30}
+  04_features_split: {min_s: 1, typical_s: 6, max_s: 60}
+  05_cluster_competition: {min_s: 40, typical_s: 110, max_s: 600,
+                           unit: configuration, unit_typical_s: 2}
+  06_partition_validation: {min_s: 200, typical_s: 650, max_s: 1800,
+                            unit: replicate, unit_typical_s: 0.15}
+  07_temporal_stability: {min_s: 5, typical_s: 20, max_s: 180}
+  08_recording_intensity: {min_s: 2, typical_s: 8, max_s: 120}
+  09_explainability: {min_s: 10, typical_s: 35, max_s: 300}
+  10_spatial: {min_s: 2, typical_s: 6, max_s: 60}
+  11_equity: {min_s: 1, typical_s: 3, max_s: 60}
+  12_forecast_models: {min_s: 20, typical_s: 70, max_s: 600,
+                       unit: origin, unit_typical_s: 15}
+  13_forecast_uncertainty: {min_s: 1, typical_s: 2, max_s: 60}
+  14_statistical_inference: {min_s: 8, typical_s: 30, max_s: 300}
+  15_manuscript_audit: {min_s: 1, typical_s: 1, max_s: 30}
+  16_figures: {min_s: 8, typical_s: 25, max_s: 180,
+               unit: figure, unit_typical_s: 1}
+  17_rq_synthesis: {min_s: 1, typical_s: 2, max_s: 30}

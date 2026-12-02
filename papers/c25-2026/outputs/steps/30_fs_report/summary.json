@@ -1,0 +1,440 @@
+{
+  "stage": "30_fs_report",
+  "title": "Figures (Fig18-, FigS19-), answers FQ0-FQ6 and the report of the forecasting-system extension",
+  "rq": [
+    "FQ0",
+    "FQ1",
+    "FQ2",
+    "FQ3",
+    "FQ4",
+    "FQ5",
+    "FQ6"
+  ],
+  "status": "ok",
+  "mode": "full",
+  "results_version": 3,
+  "started": "2026-11-30T01:59:10+00:00",
+  "finished": "2026-11-30T01:59:37+00:00",
+  "elapsed_s": 27.3,
+  "depends_on": [
+    {
+      "stage": "24_fs_hierarchy",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:45:34+00:00",
+      "results_version": 2
+    },
+    {
+      "stage": "25_fs_base_forecasts",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:53:22+00:00",
+      "results_version": 2
+    },
+    {
+      "stage": "26_fs_foundation",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:54:19+00:00",
+      "results_version": 2
+    },
+    {
+      "stage": "27_fs_evaluate",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:58:54+00:00",
+      "results_version": 2
+    },
+    {
+      "stage": "28_fs_adaptive_calibration",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:59:00+00:00",
+      "results_version": 2
+    },
+    {
+      "stage": "29_fs_prospective",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:59:08+00:00",
+      "results_version": 1
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/27_fs_evaluate/scores_by_level.csv",
+      "bytes": 53780,
+      "sha256": "3b7c32f42d29b80a87bca8fc955d19a834bfac419f827ddef40571c2a8c252a0"
+    },
+    {
+      "path": "steps/28_fs_adaptive_calibration/aci_coverage.csv",
+      "bytes": 74240,
+      "sha256": "c49d5eee676a0a627645355e81cbc207bdd9b623b10128aa458072c6a09f232e"
+    }
+  ],
+  "declared_outputs": [
+    "steps/30_fs_report/fsys_answers.yaml",
+    "steps/30_fs_report/FORECAST_SYSTEM_REPORT.md"
+  ],
+  "steps": [
+    {
+      "step": "f_skill",
+      "seconds": 1.919,
+      "status": "ok"
+    },
+    {
+      "step": "f_horizon",
+      "seconds": 2.199,
+      "status": "ok"
+    },
+    {
+      "step": "f_coverage",
+      "seconds": 2.5,
+      "status": "ok"
+    },
+    {
+      "step": "f_aci",
+      "seconds": 1.843,
+      "status": "ok"
+    },
+    {
+      "step": "s_recon",
+      "seconds": 1.641,
+      "status": "ok"
+    },
+    {
+      "step": "s_fan",
+      "seconds": 1.703,
+      "status": "ok"
+    },
+    {
+      "step": "s_dm",
+      "seconds": 1.106,
+      "status": "ok"
+    },
+    {
+      "step": "s_vs_rules",
+      "seconds": 1.263,
+      "status": "ok"
+    },
+    {
+      "step": "s_prospective",
+      "seconds": 1.07,
+      "status": "ok"
+    },
+    {
+      "step": "answers",
+      "seconds": 0.196,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "items": [
+      {
+        "codigo": "FIG-F01",
+        "test": "Fig18_crps_skill drawn with no overlapping or misplaced text",
+        "estado": "PASA",
+        "detalle": "layout checked"
+      },
+      {
+        "codigo": "FIG-F02",
+        "test": "Fig19_skill_by_horizon drawn with no overlapping or misplaced text",
+        "estado": "PASA",
+        "detalle": "layout checked"
+      },
+      {
+        "codigo": "FIG-F03",
+        "test": "Fig20_coverage drawn with no overlapping or misplaced text",
+        "estado": "PASA",
+        "detalle": "layout checked"
+      },
+      {
+        "codigo": "FIG-F04",
+        "test": "Fig21_adaptive_calibration drawn with no overlapping or misplaced text",
+        "estado": "PASA",
+        "detalle": "layout checked"
+      },
+      {
+        "codigo": "FIG-F05",
+        "test": "FigS19_reconciliation drawn with no overlapping or misplaced text",
+        "estado": "PASA",
+        "detalle": "layout checked"
+      },
+      {
+        "codigo": "FIG-F06",
+        "test": "FigS20_national_fan drawn with no overlapping or misplaced text",
+        "estado": "PASA",
+        "detalle": "layout checked"
+      },
+      {
+        "codigo": "FIG-F07",
+        "test": "FigS21_dm_tests drawn with no overlapping or misplaced text",
+        "estado": "PASA",
+        "detalle": "layout checked"
+      },
+      {
+        "codigo": "FIG-F08",
+        "test": "FigS22_vs_every_rule drawn with no overlapping or misplaced text",
+        "estado": "PASA",
+        "detalle": "layout checked"
+      },
+      {
+        "codigo": "FIG-F09",
+        "test": "FigS23_prospective_national drawn with no overlapping or misplaced text",
+        "estado": "PASA",
+        "detalle": "layout checked"
+      }
+    ]
+  },
+  "key_results": [
+    {
+      "key": "figures",
+      "value": 9,
+      "unit": "figures",
+      "description": "forecasting-system figures drawn",
+      "source": "steps/30_fs_report/figure_index.csv"
+    },
+    {
+      "key": "run_mode",
+      "value": "full",
+      "unit": "",
+      "description": "smoke = verification only",
+      "source": "steps/30_fs_report/fsys_answers.yaml"
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/30_fs_report/figures/Fig18_crps_skill.png",
+      "description": "Fig18_crps_skill: png",
+      "bytes": 313897,
+      "sha256": "5c00de167f0144a3a16191b8c97c5d45b34194775c65a16c3b1e0a8fb886a3bb"
+    },
+    {
+      "path": "steps/30_fs_report/figures/Fig18_crps_skill.pdf",
+      "description": "Fig18_crps_skill: pdf",
+      "bytes": 26502,
+      "sha256": "5c46fa967eca862334f2711ac33244b00d04d55512ee357d70d5d0a590d2acaa"
+    },
+    {
+      "path": "steps/30_fs_report/figures/Fig18_crps_skill_data.csv",
+      "description": "Fig18_crps_skill: csv",
+      "bytes": 52698,
+      "sha256": "07b5658931b63120bbaf2e623b4b5f0a3b34eee631de375bca1e1487ca15e628"
+    },
+    {
+      "path": "steps/30_fs_report/figures/Fig19_skill_by_horizon.png",
+      "description": "Fig19_skill_by_horizon: png",
+      "bytes": 556858,
+      "sha256": "0a89db9e4bb1fd5ebeb5eb1bc99b359963dc48256c5b2fa5343cb5dc223ee120"
+    },
+    {
+      "path": "steps/30_fs_report/figures/Fig19_skill_by_horizon.pdf",
+      "description": "Fig19_skill_by_horizon: pdf",
+      "bytes": 29896,
+      "sha256": "cb5ba2c1e163e11c1ad3cf60abc9edf393892982fea83ad880e8fa21725e9aaa"
+    },
+    {
+      "path": "steps/30_fs_report/figures/Fig19_skill_by_horizon_data.csv",
+      "description": "Fig19_skill_by_horizon: csv",
+      "bytes": 67484,
+      "sha256": "e81ddd1c2998a7fe57794f17b15c9117b2bfa1956333597debdfabf8b5975324"
+    },
+    {
+      "path": "steps/30_fs_report/figures/Fig20_coverage.png",
+      "description": "Fig20_coverage: png",
+      "bytes": 327751,
+      "sha256": "32120bfa31188ba207c57bcd9cb18eb0b7573de601d605ac5afe96295165405a"
+    },
+    {
+      "path": "steps/30_fs_report/figures/Fig20_coverage.pdf",
+      "description": "Fig20_coverage: pdf",
+      "bytes": 24820,
+      "sha256": "445cafa3d7130ec2e3285182f75d1d9946e1cbf21f784f1f9adf37a76f858767"
+    },
+    {
+      "path": "steps/30_fs_report/figures/Fig20_coverage_data.csv",
+      "description": "Fig20_coverage: csv",
+      "bytes": 17459,
+      "sha256": "7724d795404f292ac1f28e0dff04cebe8194ed66f28043d23de749bead7b1062"
+    },
+    {
+      "path": "steps/30_fs_report/figures/Fig21_adaptive_calibration.png",
+      "description": "Fig21_adaptive_calibration: png",
+      "bytes": 285215,
+      "sha256": "8c3b58f2e18be4da35bdd097ac08ff05827f482780a5a4dca164e8d5736ac824"
+    },
+    {
+      "path": "steps/30_fs_report/figures/Fig21_adaptive_calibration.pdf",
+      "description": "Fig21_adaptive_calibration: pdf",
+      "bytes": 24830,
+      "sha256": "dc4ba91a1ca2af336e3c2f6f8d42bf52ed7b0b68098e0f79c0145c334fdb71ea"
+    },
+    {
+      "path": "steps/30_fs_report/figures/Fig21_adaptive_calibration_data.csv",
+      "description": "Fig21_adaptive_calibration: csv",
+      "bytes": 72349,
+      "sha256": "8ffd60efd58c26e8ad80e37c39eb617a4b09fa1a5a67b9a88017e3dd35dd1ef6"
+    },
+    {
+      "path": "steps/30_fs_report/figures/FigS19_reconciliation.png",
+      "description": "FigS19_reconciliation: png",
+      "bytes": 466677,
+      "sha256": "d5ec954e852e734f2b7b5971c4345e93f23cf532ef8727a6610ac5492d304e32"
+    },
+    {
+      "path": "steps/30_fs_report/figures/FigS19_reconciliation.pdf",
+      "description": "FigS19_reconciliation: pdf",
+      "bytes": 23967,
+      "sha256": "92a6d5b89957e82265e795badace558d5f1347c99e1b9d5072a9633abbf84acf"
+    },
+    {
+      "path": "steps/30_fs_report/figures/FigS19_reconciliation_data.csv",
+      "description": "FigS19_reconciliation: csv",
+      "bytes": 52698,
+      "sha256": "07b5658931b63120bbaf2e623b4b5f0a3b34eee631de375bca1e1487ca15e628"
+    },
+    {
+      "path": "steps/30_fs_report/figures/FigS20_national_fan.png",
+      "description": "FigS20_national_fan: png",
+      "bytes": 304278,
+      "sha256": "b53ee61b8f438e547b875c55cf0ccaf73c9c67a6f451859c7723cdeb96e24e03"
+    },
+    {
+      "path": "steps/30_fs_report/figures/FigS20_national_fan.pdf",
+      "description": "FigS20_national_fan: pdf",
+      "bytes": 19245,
+      "sha256": "322afee37aac1fc1095842a24c729c68e86eb82ed77abb9c6ff13631a925b971"
+    },
+    {
+      "path": "steps/30_fs_report/figures/FigS20_national_fan_data.csv",
+      "description": "FigS20_national_fan: csv",
+      "bytes": 2270754,
+      "sha256": "11c4331a0eb99ca6f736a412f1c4298c553a4d053754a22598ffe9f9108cf431"
+    },
+    {
+      "path": "steps/30_fs_report/figures/FigS21_dm_tests.png",
+      "description": "FigS21_dm_tests: png",
+      "bytes": 234665,
+      "sha256": "165fe46f8b3665e6989d2cfb5a445d2f1b3fb9f6e0d229b81664ee109b6ba6d9"
+    },
+    {
+      "path": "steps/30_fs_report/figures/FigS21_dm_tests.pdf",
+      "description": "FigS21_dm_tests: pdf",
+      "bytes": 20468,
+      "sha256": "994e8c36ba26083a55b3b04ecdf914b67925956b750cc941eef9098c31d700d3"
+    },
+    {
+      "path": "steps/30_fs_report/figures/FigS21_dm_tests_data.csv",
+      "description": "FigS21_dm_tests: csv",
+      "bytes": 4193,
+      "sha256": "374593b01ac34067d902740831d5616e7a084161e74ba869489863bbb059e0f2"
+    },
+    {
+      "path": "steps/30_fs_report/figures/FigS22_vs_every_rule.png",
+      "description": "FigS22_vs_every_rule: png",
+      "bytes": 261482,
+      "sha256": "92fbcd47277e5d82c0a6cfe21e931165b438e29d03af00ad355be2139682cf50"
+    },
+    {
+      "path": "steps/30_fs_report/figures/FigS22_vs_every_rule.pdf",
+      "description": "FigS22_vs_every_rule: pdf",
+      "bytes": 20631,
+      "sha256": "d5065bd1ef3e7b3b04f1cf80e568c3d016ea32e405e8de7bf241ff6515620c6b"
+    },
+    {
+      "path": "steps/30_fs_report/figures/FigS22_vs_every_rule_data.csv",
+      "description": "FigS22_vs_every_rule: csv",
+      "bytes": 1793,
+      "sha256": "fcaf14b05f2663fda3f2ee0bd6d7540defc791fc39ebf5e68373c2015673de3c"
+    },
+    {
+      "path": "steps/30_fs_report/figures/FigS23_prospective_national.png",
+      "description": "FigS23_prospective_national: png",
+      "bytes": 299078,
+      "sha256": "7b5fa03a1421b44b87d5f69d6add0935c691b1174a72a024183acb63fcb829d1"
+    },
+    {
+      "path": "steps/30_fs_report/figures/FigS23_prospective_national.pdf",
+      "description": "FigS23_prospective_national: pdf",
+      "bytes": 13168,
+      "sha256": "3b69d505daf73e69dc79006d5391d63e30eb442c9c1a8c57a707cedfcd0dc527"
+    },
+    {
+      "path": "steps/30_fs_report/figures/FigS23_prospective_national_data.csv",
+      "description": "FigS23_prospective_national: csv",
+      "bytes": 19802,
+      "sha256": "173c99feed24b770379d69d0f65220b64bf0074f9cefb0bf9ee05c058829bad5"
+    },
+    {
+      "path": "steps/30_fs_report/figure_index.csv",
+      "description": "forecasting-system figures: role, caption, question, files",
+      "bytes": 5202,
+      "sha256": "5cf8e4790c0d6e078a541c9ea7e115abc4a3be13a583ba68b848fd3064ad599c",
+      "rows": 9,
+      "columns": [
+        "figure",
+        "role",
+        "rq",
+        "caption",
+        "layout_issues",
+        "files"
+      ]
+    },
+    {
+      "path": "steps/30_fs_report/captions.yaml",
+      "description": "captions of the forecasting-system figures",
+      "bytes": 3634,
+      "sha256": "1423a01058999b570094b660fb52566699d128bc3170e9f98a26bbf83f5a7d38"
+    },
+    {
+      "path": "steps/30_fs_report/figure_text.csv",
+      "description": "every string drawn in these figures (spelling review)",
+      "bytes": 7669,
+      "sha256": "c3f5f6f4391bad2635818f61800dfac40c39c21ac3343b8eb06dfeba2d89b070",
+      "rows": 226,
+      "columns": [
+        "figure",
+        "text"
+      ]
+    },
+    {
+      "path": "steps/30_fs_report/figures_with_captions.pdf",
+      "description": "forecasting-system figures with captions, one A4 page each",
+      "bytes": 782637,
+      "sha256": "e6801fd5d4e3a48326f524fa94cdee6ef9726bba83748a94ae4c670616564d3b"
+    },
+    {
+      "path": "steps/30_fs_report/fsys_answers.yaml",
+      "description": "answers FQ0-FQ5 with type of evidence, limitations and pending work",
+      "bytes": 9204,
+      "sha256": "b0dd47ac163cbbd031740cadacff0994b55c381d2b90111398e4a56f9570304c"
+    },
+    {
+      "path": "steps/30_fs_report/FORECAST_SYSTEM_REPORT.md",
+      "description": "report of the forecasting-system extension",
+      "bytes": 7769,
+      "sha256": "9f03f927eb174e6a163d80a1f017345cb7af9f4f3e9489ebc286b21d98decf8b"
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "colab": true,
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "statsmodels": "0.15.0",
+    "matplotlib": "3.10.0",
+    "pyarrow": "23.0.1"
+  },
+  "error": null
+}

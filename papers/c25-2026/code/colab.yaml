@@ -1,0 +1,88 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Jerremi Aron Chancan Labajos
+# Colab spec for c25-2026. The notebook is generated from this file:
+#   python scripts/paper_notebook.py --slug c25-2026
+# Never edit notebooks/experiments.ipynb by hand. Rules: COLAB.md (repo root).
+
+title: "c25-2026: Territorial stratification and monthly forecasting of registered cases of violence against women and family-group members in Peru"
+drive_folder: paper-code/c25-2026-corregido # MyDrive/<drive_folder>/{code,data,outputs}
+
+# required | optional | none. Everything runs on CPU (the full run takes tens
+# of minutes, dominated by the null models of stage 06 and the stress tests).
+gpu: optional   # only stage 26 (zero-shot foundation models) uses a GPU; every other stage runs on CPU
+
+# Installed once per runtime (cell 2); same set as requirements.txt.
+pip: [scikit-learn==1.6.1, xgboost==3.4.1, lightgbm==4.6.0, shap==0.54.1, kmodes==0.12.2, statsmodels, pyarrow, pyyaml]
+# chronos-forecasting (stage 26) is installed by that stage itself when missing, so a failed install can
+# never stop the notebook: the stage records why and stages 27-29 run without the foundation models.
+
+# Commands run in order before the pipeline (cell 2); a non-zero exit stops the
+# notebook. setup = verify the MININTER CSV and the INEI denominator, naming the
+# Drive path when one is missing.
+setup:
+  - [colab_run.py, --check-data]
+probes: []
+
+# The pipeline entry point (cell 3). It must accept --mode full|smoke, --force,
+# --only STAGE..., --from/--to, and report failures through _colab_runtime
+# (COLAB.md, "The pipeline contract").
+run: [colab_run.py]
+report: []
+# figures: outputs/steps/16_figures/figures/*.png
+# machine-readable synthesis (RAG): outputs/rag/{rq_answers.yaml,claims.yaml,index.json}
+
+# Files hashed into every stage fingerprint (paths under data/ or outputs/).
+# The denominator files of both options are listed: an absent file enters the key
+# as "absent", so switching between options re-runs everything.
+state_inputs:
+  - data/raw/Base_datos_DenunciasViolenciaMujer_Marzo2026.csv
+  - data/raw/population_total.csv
+  - data/raw/population_female.csv
+  - data/raw/population_female_15plus.csv
+# Code hashed into every fingerprint besides the stage file itself (globs).
+# pipeline.yaml declares each stage's dependencies, inputs and outputs.
+shared_modules: ["_*.py", "config.yaml", "pipeline.yaml"]
+# Config read only by the extension (stages 18-23): hashed into the key of 18 and the
+# stages after it, so editing it never re-runs 01-17 (pipeline.yaml/config.yaml are untouched).
+stage_files:
+  18_trajectory_panel: [divergence.yaml, pipeline_divergence.yaml]
+  # forecasting-system extension: its config and contracts enter the keys of 24-29 only
+  24_fs_hierarchy: [forecast_system.yaml, pipeline_forecast_system.yaml]
+# First stage whose work changes in smoke mode (EXP_FAST=1); earlier stages are
+# shared by smoke and full runs. 01-04 are identical in both modes.
+smoke_from: 05_cluster_competition
+
+# Stage -> what it writes, shown in notebooks/README.md.
+stages:
+  01_data_qc: outputs/steps/01_data_qc/records_clean.parquet
+  02_population_rates: outputs/steps/02_population_rates/panel_rates.parquet
+  03_descriptives: outputs/steps/03_descriptives/annual_totals.csv
+  04_features_split: outputs/steps/04_features_split/features.parquet
+  05_cluster_competition: outputs/steps/05_cluster_competition/comparison.csv
+  06_partition_validation: outputs/steps/06_partition_validation/null_tests.csv
+  07_temporal_stability: outputs/steps/07_temporal_stability/priority_by_year.csv
+  08_recording_intensity: outputs/steps/08_recording_intensity/control_no_records.json
+  09_explainability: outputs/steps/09_explainability/importance_consensus.csv
+  10_spatial: outputs/steps/10_spatial/moran_global.csv
+  11_equity: outputs/steps/11_equity/mcfadden.csv
+  12_forecast_models: outputs/steps/12_forecast_models/metrics.csv
+  13_forecast_uncertainty: outputs/steps/13_forecast_uncertainty/annual_interval.json
+  14_statistical_inference: outputs/steps/14_statistical_inference/forecast_tests.csv
+  15_manuscript_audit: outputs/steps/15_manuscript_audit/manuscript_vs_pipeline.csv
+  16_figures: outputs/steps/16_figures/figure_index.csv
+  17_rq_synthesis: outputs/rag/rq_answers.yaml
+  # trajectory-divergence extension (DIVERGENCE_PROTOCOL.md): run only these with step_range("18", "23")
+  18_trajectory_panel: outputs/steps/18_trajectory_panel/series.parquet
+  19_similarity_divergence: outputs/steps/19_similarity_divergence/pairs_all.csv
+  20_divergence_reference: outputs/steps/20_divergence_reference/reference_summary.csv
+  21_divergence_forecast: outputs/steps/21_divergence_forecast/separation_metrics.csv
+  22_divergence_sensitivity: outputs/steps/22_divergence_sensitivity/sensitivity.csv
+  23_divergence_report: outputs/steps/23_divergence_report/DIVERGENCE_REPORT.md
+  # forecasting-system extension (FORECAST_SYSTEM_PROTOCOL.md): run only these with step_range("24", "30")
+  24_fs_hierarchy: outputs/steps/24_fs_hierarchy/audit.yaml
+  25_fs_base_forecasts: outputs/steps/25_fs_base_forecasts/base_forecasts.npz
+  26_fs_foundation: outputs/steps/26_fs_foundation/foundation_status.json
+  27_fs_evaluate: outputs/steps/27_fs_evaluate/scores_by_level.csv
+  28_fs_adaptive_calibration: outputs/steps/28_fs_adaptive_calibration/aci_coverage.csv
+  29_fs_prospective: outputs/steps/29_fs_prospective/protocol_freeze.json
+  30_fs_report: outputs/steps/30_fs_report/FORECAST_SYSTEM_REPORT.md

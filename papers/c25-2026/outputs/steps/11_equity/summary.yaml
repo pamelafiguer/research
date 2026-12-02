@@ -1,0 +1,124 @@
+stage: 11_equity
+title: Descriptive association of high-load assignment with department and type (no fairness or significance
+  claim)
+rq:
+- RQ5
+status: ok
+mode: full
+results_version: 4
+started: '2026-11-30T01:36:18+00:00'
+finished: '2026-11-30T01:36:18+00:00'
+elapsed_s: 0.3
+depends_on:
+- stage: 05_cluster_competition
+  status: ok
+  mode: full
+  finished: '2026-11-30T01:22:29+00:00'
+  results_version: 4
+inputs:
+- path: steps/04_features_split/features.parquet
+  bytes: 475654
+  sha256: 95f787a2247f43ddb8fb34f1bacd54cb82e935e64e37b383cbf6ec9f67e9152f
+- path: steps/05_cluster_competition/labels.parquet
+  bytes: 78685
+  sha256: 84ce295bc4f1bc38605cd0ce81cc88c15527ba80566e612c5a515cb3b6e113be
+declared_outputs:
+- steps/11_equity/equity_tests.csv
+- steps/11_equity/mcfadden.csv
+- steps/11_equity/alignment.csv
+steps:
+- step: association
+  seconds: 0.077
+  status: ok
+- step: mcfadden
+  seconds: 0.065
+  status: ok
+- step: alignment
+  seconds: 0.032
+  status: ok
+checks:
+  passed: 1
+  failed: 0
+  skipped: 0
+  items:
+  - codigo: ASSOC-01
+    test: unjustified association p-values are not exported
+    estado: PASA
+    detalle: ''
+key_results:
+- key: high_share_test_pct
+  value: 47.655583972719526
+  unit: '%'
+  description: 2025 cells in the high cluster
+  source: steps/11_equity/alignment.csv
+- key: cramers_v_region
+  value: 0.260948308794333
+  unit: ''
+  description: Cramér's V, HIGH vs REGION
+  source: steps/11_equity/equity_tests.csv
+  conditional: 0.8996684320806138
+- key: cramers_v_modalidad
+  value: 0.9234658999015662
+  unit: ''
+  description: Cramér's V, HIGH vs MODALIDAD
+  source: steps/11_equity/equity_tests.csv
+  conditional: 0.4780259407762605
+- key: mcfadden_base
+  value: 0.8857385890615116
+  unit: ''
+  description: McFadden R2, HIGH ~ log rate
+  source: steps/11_equity/mcfadden.csv
+- key: mcfadden_delta_region
+  value: 0.09291213724129965
+  unit: ''
+  description: increase of McFadden R2 when adding REGION
+  source: steps/11_equity/mcfadden.csv
+  lr_p: null
+- key: mcfadden_delta_modalidad
+  value: 0.028768261098654047
+  unit: ''
+  description: increase of McFadden R2 when adding MODALIDAD
+  source: steps/11_equity/mcfadden.csv
+  lr_p: null
+notes: []
+artifacts:
+- path: steps/11_equity/equity_tests.csv
+  description: chi-square and Cramér's V (marginal and conditional on rate quintile), 2025
+  bytes: 291
+  sha256: 368d0d769473ca1a70f04129f82e89afa8bb78becb5d229b467ea64bac364092
+  rows: 2
+  columns:
+  - variable
+  - chi2
+  - df
+  - p_value
+  - inference_status
+  - cramers_v
+  - cramers_v_conditional_on_rate_quintile
+- path: steps/11_equity/mcfadden.csv
+  description: McFadden pseudo-R2 of HIGH ~ log rate (+ department / + type), LR tests
+  bytes: 626
+  sha256: d66d5e77be98adfc9eea1ec64a221d675f7c4d126f21f974f98cb55033324f0a
+  rows: 3
+  columns:
+  - model
+  - loglik
+  - mcfadden_r2
+  - added_params
+  - lr_stat
+  - lr_p
+  - delta_r2
+  - penalty
+  - inference_status
+- path: steps/11_equity/alignment.csv
+  description: share of 2025 cells in the high cluster by department and by type
+  bytes: 1754
+  sha256: 3972bc5b5f32a9b1bc922ea418d745e92cf2442099f65ed7b0f2b9d59b8a559b
+  rows: 31
+  columns:
+  - variable
+  - group
+  - cells
+  - high_share
+  - load_mean
+error: null

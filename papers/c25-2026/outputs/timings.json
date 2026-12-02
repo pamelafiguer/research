@@ -1,0 +1,853 @@
+{
+  "schema_version": 1,
+  "paper": "c25-2026-corregido",
+  "modes": {
+    "full": {
+      "01_data_qc": {
+        "stats": {
+          "n": 1,
+          "median_s": 5.37,
+          "p90_s": 5.37,
+          "min_s": 5.37,
+          "max_s": 5.37
+        },
+        "stale_n": 0,
+        "estimate": {
+          "min_s": 2,
+          "typical_s": 8,
+          "max_s": 60
+        },
+        "expected_s": 5.37,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:19:42+00:00",
+            "elapsed_s": 5.37,
+            "status": "ok",
+            "key": "f688e29d789841282d53db7eb99f74afd4702d00da5769e7474ab596ed2c6e80",
+            "code_sha": "49b04996dded680d08552320958cad558ac89df4c2de54a48f39a9c80ab7d8d6",
+            "fresh": true,
+            "seeded": false,
+            "outside_estimate": false
+          }
+        ]
+      },
+      "02_population_rates": {
+        "stats": {
+          "n": 1,
+          "median_s": 3.1,
+          "p90_s": 3.1,
+          "min_s": 3.1,
+          "max_s": 3.1
+        },
+        "stale_n": 0,
+        "estimate": {
+          "min_s": 1,
+          "typical_s": 3,
+          "max_s": 60
+        },
+        "expected_s": 3.1,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:19:46+00:00",
+            "elapsed_s": 3.1,
+            "status": "ok",
+            "key": "c1224476cc503aa942b6c88936aef17a11e2c4f94f1ba8181d4f503734deafcd",
+            "code_sha": "51bb01dcf5c2e19b45d9e7ad9405b81adfbc94ab59a106e077c40c865dd795ad",
+            "fresh": true,
+            "seeded": false,
+            "outside_estimate": false
+          }
+        ]
+      },
+      "03_descriptives": {
+        "stats": {
+          "n": 1,
+          "median_s": 1.35,
+          "p90_s": 1.35,
+          "min_s": 1.35,
+          "max_s": 1.35
+        },
+        "stale_n": 0,
+        "estimate": {
+          "min_s": 1,
+          "typical_s": 2,
+          "max_s": 30
+        },
+        "expected_s": 1.35,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:19:47+00:00",
+            "elapsed_s": 1.35,
+            "status": "ok",
+            "key": "23a129d4c9a3cda6fc565f0a23a5b933d23fcbb5eef200de5afbae4cd36f2b72",
+            "code_sha": "5e7d48cd8bd5526547b0476cc944d00ef17c7d5108d2e0aa311afc7933e7ef52",
+            "fresh": true,
+            "seeded": false,
+            "outside_estimate": false
+          }
+        ]
+      },
+      "04_features_split": {
+        "stats": {
+          "n": 1,
+          "median_s": 3.22,
+          "p90_s": 3.22,
+          "min_s": 3.22,
+          "max_s": 3.22
+        },
+        "stale_n": 0,
+        "estimate": {
+          "min_s": 1,
+          "typical_s": 6,
+          "max_s": 60
+        },
+        "expected_s": 3.22,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:19:51+00:00",
+            "elapsed_s": 3.22,
+            "status": "ok",
+            "key": "e862af328623852c24880d8c017ed9b62b2391117049e5cefbc438ebcdad43e3",
+            "code_sha": "94abda1bc11b305933cb7daab1b13eccf14c03f0d2ba7e3e19e7d128001f4207",
+            "fresh": true,
+            "seeded": false,
+            "outside_estimate": false
+          }
+        ]
+      },
+      "05_cluster_competition": {
+        "stats": {
+          "n": 1,
+          "median_s": 158.43,
+          "p90_s": 158.43,
+          "min_s": 158.43,
+          "max_s": 158.43
+        },
+        "stale_n": 0,
+        "estimate": {
+          "min_s": 40,
+          "typical_s": 110,
+          "max_s": 600,
+          "unit": "configuration",
+          "unit_typical_s": 2
+        },
+        "expected_s": 158.43,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:22:29+00:00",
+            "elapsed_s": 158.43,
+            "status": "ok",
+            "key": "2eb6fe5eae95c56b15ecf13b8cac1826f598925fff954509f018ba080803ff83",
+            "code_sha": "d9782090d4b048f95a993b31cfc77eb59aa75dc492f969d22472d0bc41dae46f",
+            "fresh": true,
+            "seeded": false,
+            "outside_estimate": false
+          }
+        ]
+      },
+      "06_partition_validation": {
+        "stats": {
+          "n": 1,
+          "median_s": 753.1,
+          "p90_s": 753.1,
+          "min_s": 753.1,
+          "max_s": 753.1
+        },
+        "stale_n": 0,
+        "estimate": {
+          "min_s": 200,
+          "typical_s": 650,
+          "max_s": 1800,
+          "unit": "replicate",
+          "unit_typical_s": 0.15
+        },
+        "expected_s": 753.1,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:35:03+00:00",
+            "elapsed_s": 753.1,
+            "status": "ok",
+            "key": "5522a8386b82d45dadd31a073bbf49b42488a62117f459521f07e305d414e234",
+            "code_sha": "c250f7c5d9c018988deb38abcea9462da4fb2da88e9e5fcb79839495b0f0176d",
+            "fresh": true,
+            "seeded": false,
+            "outside_estimate": false
+          }
+        ]
+      },
+      "07_temporal_stability": {
+        "stats": {
+          "n": 1,
+          "median_s": 25.75,
+          "p90_s": 25.75,
+          "min_s": 25.75,
+          "max_s": 25.75
+        },
+        "stale_n": 0,
+        "estimate": {
+          "min_s": 5,
+          "typical_s": 20,
+          "max_s": 180
+        },
+        "expected_s": 25.75,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:35:29+00:00",
+            "elapsed_s": 25.75,
+            "status": "ok",
+            "key": "b26abf48d5d31f419c96a4254097acba4f2687f0ee1b2a750bf46526419b905b",
+            "code_sha": "68f98443c826713419d93ce0789271ed5471244e3accef0b359f2e17b73e0dc7",
+            "fresh": true,
+            "seeded": false,
+            "outside_estimate": false
+          }
+        ]
+      },
+      "08_recording_intensity": {
+        "stats": {
+          "n": 1,
+          "median_s": 8.98,
+          "p90_s": 8.98,
+          "min_s": 8.98,
+          "max_s": 8.98
+        },
+        "stale_n": 0,
+        "estimate": {
+          "min_s": 2,
+          "typical_s": 8,
+          "max_s": 120
+        },
+        "expected_s": 8.98,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:35:38+00:00",
+            "elapsed_s": 8.98,
+            "status": "ok",
+            "key": "820f847ae405be1dac45a057e27b2b46602d14beeeaa4b3d1ff57cb85b0a9991",
+            "code_sha": "6dde6c36ca664f843428342d5cbde02bf32b114c94e5ae81ff000dcf6101bbd7",
+            "fresh": true,
+            "seeded": false,
+            "outside_estimate": false
+          }
+        ]
+      },
+      "09_explainability": {
+        "stats": {
+          "n": 1,
+          "median_s": 27.93,
+          "p90_s": 27.93,
+          "min_s": 27.93,
+          "max_s": 27.93
+        },
+        "stale_n": 0,
+        "estimate": {
+          "min_s": 10,
+          "typical_s": 35,
+          "max_s": 300
+        },
+        "expected_s": 27.93,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:36:06+00:00",
+            "elapsed_s": 27.93,
+            "status": "ok",
+            "key": "243da6bab294a3bd9cb6fc1fcfc741e312c6aebcb19b2cacb154233fbb9c19cd",
+            "code_sha": "6be21511788388134c8426059c6e384a6d1e03e8d24663d54900f8d6d3ad0f26",
+            "fresh": true,
+            "seeded": false,
+            "outside_estimate": false
+          }
+        ]
+      },
+      "10_spatial": {
+        "stats": {
+          "n": 1,
+          "median_s": 9.75,
+          "p90_s": 9.75,
+          "min_s": 9.75,
+          "max_s": 9.75
+        },
+        "stale_n": 0,
+        "estimate": {
+          "min_s": 2,
+          "typical_s": 6,
+          "max_s": 60
+        },
+        "expected_s": 9.75,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:36:16+00:00",
+            "elapsed_s": 9.75,
+            "status": "ok",
+            "key": "d6dea8cb45264d8ca34874c95e0637ea5da6744410224094d41597ff48f9c0d3",
+            "code_sha": "b7255980c91bd1331000ca6c8354ab8d7a88404a343ef3b1b35da7fe30c2f6f9",
+            "fresh": true,
+            "seeded": false,
+            "outside_estimate": false
+          }
+        ]
+      },
+      "11_equity": {
+        "stats": {
+          "n": 1,
+          "median_s": 1.86,
+          "p90_s": 1.86,
+          "min_s": 1.86,
+          "max_s": 1.86
+        },
+        "stale_n": 0,
+        "estimate": {
+          "min_s": 1,
+          "typical_s": 3,
+          "max_s": 60
+        },
+        "expected_s": 1.86,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:36:18+00:00",
+            "elapsed_s": 1.86,
+            "status": "ok",
+            "key": "77d7f1d2dea10db83c6e3d2407a65b9452a164cc6583caf0b5f6c23b935a8555",
+            "code_sha": "49a76835777f2e1c4e18e1b8550eea9dcdac0eb5684d11ab3bc54f3ec705b752",
+            "fresh": true,
+            "seeded": false,
+            "outside_estimate": false
+          }
+        ]
+      },
+      "12_forecast_models": {
+        "stats": {
+          "n": 1,
+          "median_s": 148.12,
+          "p90_s": 148.12,
+          "min_s": 148.12,
+          "max_s": 148.12
+        },
+        "stale_n": 0,
+        "estimate": {
+          "min_s": 20,
+          "typical_s": 70,
+          "max_s": 600,
+          "unit": "origin",
+          "unit_typical_s": 15
+        },
+        "expected_s": 148.12,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:38:47+00:00",
+            "elapsed_s": 148.12,
+            "status": "ok",
+            "key": "5c6ef97fbcf7eba96cabab3a5eb5071ac06aa26f5be5dd4ae8d54664c92635b0",
+            "code_sha": "49d06c1c61503bf46f2975d408b559305a2a75ceccc8cdde4b9434e49cfa1a77",
+            "fresh": true,
+            "seeded": false,
+            "outside_estimate": false
+          }
+        ]
+      },
+      "13_forecast_uncertainty": {
+        "stats": {
+          "n": 1,
+          "median_s": 4.15,
+          "p90_s": 4.15,
+          "min_s": 4.15,
+          "max_s": 4.15
+        },
+        "stale_n": 0,
+        "estimate": {
+          "min_s": 1,
+          "typical_s": 2,
+          "max_s": 60
+        },
+        "expected_s": 4.15,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:38:51+00:00",
+            "elapsed_s": 4.15,
+            "status": "ok",
+            "key": "35cfba3c4ec13193d33e2fc8e0d3fc851bc42578f071cb15c5d7cfa2b84973f4",
+            "code_sha": "47c887c8823799ffd75ed669b758cf4590f2c63738c27002c4a8ecd29b71e940",
+            "fresh": true,
+            "seeded": false,
+            "outside_estimate": false
+          }
+        ]
+      },
+      "14_statistical_inference": {
+        "stats": {
+          "n": 1,
+          "median_s": 52.78,
+          "p90_s": 52.78,
+          "min_s": 52.78,
+          "max_s": 52.78
+        },
+        "stale_n": 0,
+        "estimate": {
+          "min_s": 8,
+          "typical_s": 30,
+          "max_s": 300
+        },
+        "expected_s": 52.78,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:39:44+00:00",
+            "elapsed_s": 52.78,
+            "status": "ok",
+            "key": "368f414c6dd1d86e198b6ed571763af18440f74355dffe80f37514431d87967f",
+            "code_sha": "b8a3606f80cf14632ed46656d8a03c9c1fe1675f681bbeaad0ccfbba33f416a0",
+            "fresh": true,
+            "seeded": false,
+            "outside_estimate": false
+          }
+        ]
+      },
+      "15_manuscript_audit": {
+        "stats": {
+          "n": 1,
+          "median_s": 1.08,
+          "p90_s": 1.08,
+          "min_s": 1.08,
+          "max_s": 1.08
+        },
+        "stale_n": 0,
+        "estimate": {
+          "min_s": 1,
+          "typical_s": 1,
+          "max_s": 30
+        },
+        "expected_s": 1.08,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:39:45+00:00",
+            "elapsed_s": 1.08,
+            "status": "ok",
+            "key": "cee533ddd27471ca77e4afc382d85658a8b7f01ed285fbac70a661dd766c9321",
+            "code_sha": "c9500cc55db8615e875b7330f38779d795769ac420494adf45f4ae7b85489745",
+            "fresh": true,
+            "seeded": false,
+            "outside_estimate": false
+          }
+        ]
+      },
+      "16_figures": {
+        "stats": {
+          "n": 1,
+          "median_s": 87.72,
+          "p90_s": 87.72,
+          "min_s": 87.72,
+          "max_s": 87.72
+        },
+        "stale_n": 0,
+        "estimate": {
+          "min_s": 8,
+          "typical_s": 25,
+          "max_s": 180,
+          "unit": "figure",
+          "unit_typical_s": 1
+        },
+        "expected_s": 87.72,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:41:13+00:00",
+            "elapsed_s": 87.72,
+            "status": "ok",
+            "key": "4ec68bbef9bbfa129f44ba27d391faf8a1fbedc24fc32729d8d0561cc384c5b1",
+            "code_sha": "7127463cd647bd5207beb92121ddd39c4ee336a56a5fa2260eea364ec3955ae7",
+            "fresh": true,
+            "seeded": false,
+            "outside_estimate": false
+          }
+        ]
+      },
+      "17_rq_synthesis": {
+        "stats": {
+          "n": 1,
+          "median_s": 1.64,
+          "p90_s": 1.64,
+          "min_s": 1.64,
+          "max_s": 1.64
+        },
+        "stale_n": 0,
+        "estimate": {
+          "min_s": 1,
+          "typical_s": 2,
+          "max_s": 30
+        },
+        "expected_s": 1.64,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:41:15+00:00",
+            "elapsed_s": 1.64,
+            "status": "ok",
+            "key": "a9a3c1e77298142e151e736ceb03b3caedeee7654e5ff220443e9ecaccd277a4",
+            "code_sha": "6ef66aee715db96e7ce1c0bb025713098b5b416c09c91ab79d93b1b3849c98ef",
+            "fresh": true,
+            "seeded": false,
+            "outside_estimate": false
+          }
+        ]
+      },
+      "18_trajectory_panel": {
+        "stats": {
+          "n": 1,
+          "median_s": 4.3,
+          "p90_s": 4.3,
+          "min_s": 4.3,
+          "max_s": 4.3
+        },
+        "stale_n": 0,
+        "expected_s": 4.3,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:41:20+00:00",
+            "elapsed_s": 4.3,
+            "status": "ok",
+            "key": "c6d584ea2c4effaaa52365d13ff12f2416dd8e24f055b210278ddf1bd0079c40",
+            "code_sha": "4ce1055cbd6d1847b731fb4b4a99a4a30ffdc0c60fdd77cb5e072ef76ba8e4a8",
+            "fresh": true,
+            "seeded": false
+          }
+        ]
+      },
+      "19_similarity_divergence": {
+        "stats": {
+          "n": 1,
+          "median_s": 1.62,
+          "p90_s": 1.62,
+          "min_s": 1.62,
+          "max_s": 1.62
+        },
+        "stale_n": 0,
+        "expected_s": 1.62,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:41:22+00:00",
+            "elapsed_s": 1.62,
+            "status": "ok",
+            "key": "87922f15fa27811a9b2eb65a2ac13a4fda3fa126f742e624e4f2f7a518fa6c3e",
+            "code_sha": "6d05b1a8d2c912ef9628edea1d5e9e36e65e3908f49ee89bb0cff31f1c893131",
+            "fresh": true,
+            "seeded": false
+          }
+        ]
+      },
+      "20_divergence_reference": {
+        "stats": {
+          "n": 1,
+          "median_s": 4.11,
+          "p90_s": 4.11,
+          "min_s": 4.11,
+          "max_s": 4.11
+        },
+        "stale_n": 0,
+        "expected_s": 4.11,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:41:26+00:00",
+            "elapsed_s": 4.11,
+            "status": "ok",
+            "key": "523b59a320b738bc73ab139632063e6a6f81a6d8a4ab692944a8adeb2184a9dd",
+            "code_sha": "df8c5381513db255ea88894a0bad3bf8dba99242257dba7b9a8214fccaa8ac60",
+            "fresh": true,
+            "seeded": false
+          }
+        ]
+      },
+      "21_divergence_forecast": {
+        "stats": {
+          "n": 1,
+          "median_s": 185.69,
+          "p90_s": 185.69,
+          "min_s": 185.69,
+          "max_s": 185.69
+        },
+        "stale_n": 0,
+        "expected_s": 185.69,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:44:32+00:00",
+            "elapsed_s": 185.69,
+            "status": "ok",
+            "key": "be7596c21d4e85cdbfc21c513287a2eaf88e3e39b3e92b02f78eeea3ce3e5b23",
+            "code_sha": "183c0d5bd879600b8ebbacabd090260e573e6a91d8a2a0aa314db0cab3a9d13d",
+            "fresh": true,
+            "seeded": false
+          }
+        ]
+      },
+      "22_divergence_sensitivity": {
+        "stats": {
+          "n": 1,
+          "median_s": 17.66,
+          "p90_s": 17.66,
+          "min_s": 17.66,
+          "max_s": 17.66
+        },
+        "stale_n": 0,
+        "expected_s": 17.66,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:44:50+00:00",
+            "elapsed_s": 17.66,
+            "status": "ok",
+            "key": "25a2e718f7a3616613f39ffd0e3eec3ae38df5c744cf1d649c45662d436c8a78",
+            "code_sha": "badcf7cb5d96d2e27b860ab9676b4ad20a01baf313742b5046d00e5d5ac383ae",
+            "fresh": true,
+            "seeded": false
+          }
+        ]
+      },
+      "23_divergence_report": {
+        "stats": {
+          "n": 1,
+          "median_s": 42.99,
+          "p90_s": 42.99,
+          "min_s": 42.99,
+          "max_s": 42.99
+        },
+        "stale_n": 0,
+        "expected_s": 42.99,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:45:33+00:00",
+            "elapsed_s": 42.99,
+            "status": "ok",
+            "key": "6e74d22215f69e6239b74b457a13fa70dd1403571144f3adfb0bf95bfa5e8bcd",
+            "code_sha": "4672150e00a1264d6e529eeee027921871279e061cef2654da2229815efb2e5b",
+            "fresh": true,
+            "seeded": false
+          }
+        ]
+      },
+      "24_fs_hierarchy": {
+        "stats": {
+          "n": 1,
+          "median_s": 1.72,
+          "p90_s": 1.72,
+          "min_s": 1.72,
+          "max_s": 1.72
+        },
+        "stale_n": 0,
+        "expected_s": 1.72,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:45:35+00:00",
+            "elapsed_s": 1.72,
+            "status": "ok",
+            "key": "b047644a7ce9e1645151148475c93cc45b96407d8a2090beadd14d9929ccaf06",
+            "code_sha": "992f499656ebf1b5fa1d33e1328a97f039c5fcac3bd132b95a1c2acb37d4bcf9",
+            "fresh": true,
+            "seeded": false
+          }
+        ]
+      },
+      "25_fs_base_forecasts": {
+        "stats": {
+          "n": 1,
+          "median_s": 467.77,
+          "p90_s": 467.77,
+          "min_s": 467.77,
+          "max_s": 467.77
+        },
+        "stale_n": 0,
+        "expected_s": 467.77,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:53:23+00:00",
+            "elapsed_s": 467.77,
+            "status": "ok",
+            "key": "2ea150b2e026a70fe70276c2b71c0e8e1256de53e970338d80a6c6b9e0a6516c",
+            "code_sha": "c311dfc1794f20a2d291890c4243bb42dac6d60a5fe12644722497da70f547d4",
+            "fresh": true,
+            "seeded": false
+          }
+        ]
+      },
+      "26_fs_foundation": {
+        "stats": {
+          "n": 1,
+          "median_s": 59.29,
+          "p90_s": 59.29,
+          "min_s": 59.29,
+          "max_s": 59.29
+        },
+        "stale_n": 0,
+        "expected_s": 59.29,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:54:22+00:00",
+            "elapsed_s": 59.29,
+            "status": "ok",
+            "key": "72ce256a087850f9ee6bed217f63e6b02e2c0be748904b6e1e31f82a80aed707",
+            "code_sha": "c7d1ecbf9329a895b4199de5379d53ad63d9006e5b77a99e0741fa98f1724a88",
+            "fresh": true,
+            "seeded": false
+          }
+        ]
+      },
+      "27_fs_evaluate": {
+        "stats": {
+          "n": 1,
+          "median_s": 271.9,
+          "p90_s": 271.9,
+          "min_s": 271.9,
+          "max_s": 271.9
+        },
+        "stale_n": 0,
+        "expected_s": 271.9,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:58:54+00:00",
+            "elapsed_s": 271.9,
+            "status": "ok",
+            "key": "ae21404b6eed27fc96b41431177505d59097933496764841c6a4b9a5fdc18a54",
+            "code_sha": "fc73c97208935320b55d531ec8f8c50e5e0b7a5ed80c4cf46cb883874bc527ac",
+            "fresh": true,
+            "seeded": false
+          }
+        ]
+      },
+      "28_fs_adaptive_calibration": {
+        "stats": {
+          "n": 1,
+          "median_s": 5.73,
+          "p90_s": 5.73,
+          "min_s": 5.73,
+          "max_s": 5.73
+        },
+        "stale_n": 0,
+        "expected_s": 5.73,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:59:00+00:00",
+            "elapsed_s": 5.73,
+            "status": "ok",
+            "key": "aa3a208e8d3222a6910c90cc804ec480e83c829b5824ac6aa7a625b13a132f7f",
+            "code_sha": "d9dbec8652ceb24788b6bb14765b342a219753996aec99c2507e259d07cfc6da",
+            "fresh": true,
+            "seeded": false
+          }
+        ]
+      },
+      "29_fs_prospective": {
+        "stats": {
+          "n": 1,
+          "median_s": 8.45,
+          "p90_s": 8.45,
+          "min_s": 8.45,
+          "max_s": 8.45
+        },
+        "stale_n": 0,
+        "expected_s": 8.45,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:59:09+00:00",
+            "elapsed_s": 8.45,
+            "status": "ok",
+            "key": "a00b1ded4e6f529e4b176c8c62fd939f8caf96166dae748bc103cdc8a1a5d132",
+            "code_sha": "c31a64d8bfd2dca432a90d6c71a0bf018ff853972c0be456e7f1f38107cec3fe",
+            "fresh": true,
+            "seeded": false
+          }
+        ]
+      },
+      "30_fs_report": {
+        "stats": {
+          "n": 1,
+          "median_s": 28.69,
+          "p90_s": 28.69,
+          "min_s": 28.69,
+          "max_s": 28.69
+        },
+        "stale_n": 0,
+        "expected_s": 28.69,
+        "expected_source": "measured",
+        "history": [
+          {
+            "run": "2026-11-30T01:59:37+00:00",
+            "elapsed_s": 28.69,
+            "status": "ok",
+            "key": "50907e65745f93e86f38a413bbf353a8d94e133ee205253857ec588ad6406d90",
+            "code_sha": "7837503882898f2b268a03307fb055481f062ecf44ac18142bbee9408aaf3737",
+            "fresh": true,
+            "seeded": false
+          }
+        ]
+      }
+    }
+  },
+  "session": {},
+  "current_run": {
+    "mode": "full",
+    "started": "2026-11-30T01:19:37+00:00",
+    "stages": [
+      "01_data_qc",
+      "02_population_rates",
+      "03_descriptives",
+      "04_features_split",
+      "05_cluster_competition",
+      "06_partition_validation",
+      "07_temporal_stability",
+      "08_recording_intensity",
+      "09_explainability",
+      "10_spatial",
+      "11_equity",
+      "12_forecast_models",
+      "13_forecast_uncertainty",
+      "14_statistical_inference",
+      "15_manuscript_audit",
+      "16_figures",
+      "17_rq_synthesis",
+      "18_trajectory_panel",
+      "19_similarity_divergence",
+      "20_divergence_reference",
+      "21_divergence_forecast",
+      "22_divergence_sensitivity",
+      "23_divergence_report",
+      "24_fs_hierarchy",
+      "25_fs_base_forecasts",
+      "26_fs_foundation",
+      "27_fs_evaluate",
+      "28_fs_adaptive_calibration",
+      "29_fs_prospective",
+      "30_fs_report"
+    ],
+    "pending": [],
+    "stage": null,
+    "stage_started": null,
+    "elapsed_s": null,
+    "eta_remaining_s": null,
+    "eta_source": null,
+    "over_estimate": false
+  },
+  "updated": "2026-11-30T01:59:37+00:00"
+}

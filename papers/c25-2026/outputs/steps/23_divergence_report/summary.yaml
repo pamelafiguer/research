@@ -1,0 +1,311 @@
+stage: 23_divergence_report
+title: Figures (Fig11 onwards, FigS15 onwards), answers DQ0-DQ5 and the extension report
+rq:
+- DQ0
+- DQ1
+- DQ2
+- DQ3
+- DQ4
+- DQ5
+status: ok
+mode: full
+results_version: 6
+started: '2026-11-30T01:44:51+00:00'
+finished: '2026-11-30T01:45:32+00:00'
+elapsed_s: 41.6
+depends_on:
+- stage: 21_divergence_forecast
+  status: ok
+  mode: full
+  finished: '2026-11-30T01:44:31+00:00'
+  results_version: 4
+- stage: 22_divergence_sensitivity
+  status: ok
+  mode: full
+  finished: '2026-11-30T01:44:49+00:00'
+  results_version: 2
+inputs:
+- path: steps/19_similarity_divergence/pairs_all.csv
+  bytes: 192836
+  sha256: 957c3ade9aaf047b39c8be50062e6b376722ee7748ca16ee18cd9508380b7785
+- path: steps/20_divergence_reference/reference_summary.csv
+  bytes: 2378
+  sha256: 6bc2d6a3bb6a4ddda110d0caf5d878610ede8c8cf2acf47bc589ba7a3ced5af3
+- path: steps/21_divergence_forecast/separation_metrics.csv
+  bytes: 24385
+  sha256: f17d8d10652367d334f7625fd35003d3383ab31b7dc8121f7a4306c10a582e22
+- path: steps/22_divergence_sensitivity/sensitivity.csv
+  bytes: 13522
+  sha256: eb46ffad2eca02140a424ca76f0c4457c25757130281d993926db47d8d3c0a85
+declared_outputs:
+- steps/23_divergence_report/figure_index.csv
+- steps/23_divergence_report/divergence_answers.yaml
+- steps/23_divergence_report/DIVERGENCE_REPORT.md
+steps:
+- step: f11
+  seconds: 2.957
+  status: ok
+- step: f12
+  seconds: 2.128
+  status: ok
+- step: f13
+  seconds: 0.97
+  status: ok
+- step: f14
+  seconds: 2.561
+  status: ok
+- step: f15
+  seconds: 2.785
+  status: ok
+- step: f16
+  seconds: 3.281
+  status: ok
+- step: f17
+  seconds: 1.8
+  status: ok
+- step: s15
+  seconds: 2.662
+  status: ok
+- step: s16
+  seconds: 2.925
+  status: ok
+- step: s17
+  seconds: 1.211
+  status: ok
+- step: s18
+  seconds: 1.958
+  status: ok
+- step: answers
+  seconds: 0.177
+  status: ok
+checks:
+  passed: 11
+  failed: 0
+  skipped: 0
+  items:
+  - codigo: FIG-D01
+    test: Fig11_similar_pairs_2024 drawn with no overlapping or misplaced text
+    estado: PASA
+    detalle: layout checked
+  - codigo: FIG-D02
+    test: Fig12_similarity_vs_distance drawn with no overlapping or misplaced text
+    estado: PASA
+    detalle: layout checked
+  - codigo: FIG-D03
+    test: Fig13_reference_comparison drawn with no overlapping or misplaced text
+    estado: PASA
+    detalle: layout checked
+  - codigo: FIG-D04
+    test: Fig14_distance_change drawn with no overlapping or misplaced text
+    estado: PASA
+    detalle: layout checked
+  - codigo: FIG-D05
+    test: Fig15_forecast_comparison drawn with no overlapping or misplaced text
+    estado: PASA
+    detalle: layout checked
+  - codigo: FIG-D06
+    test: Fig16_sensitivity drawn with no overlapping or misplaced text
+    estado: PASA
+    detalle: layout checked
+  - codigo: FIG-D07
+    test: Fig17_intervals_attribution drawn with no overlapping or misplaced text
+    estado: PASA
+    detalle: layout checked
+  - codigo: FIG-D08
+    test: FigS15_similar_pairs_2022 drawn with no overlapping or misplaced text
+    estado: PASA
+    detalle: layout checked
+  - codigo: FIG-D09
+    test: FigS16_similar_pairs_2023 drawn with no overlapping or misplaced text
+    estado: PASA
+    detalle: layout checked
+  - codigo: FIG-D10
+    test: FigS17_leave_one_out drawn with no overlapping or misplaced text
+    estado: PASA
+    detalle: layout checked
+  - codigo: FIG-D11
+    test: FigS18_types drawn with no overlapping or misplaced text
+    estado: PASA
+    detalle: layout checked
+key_results:
+- key: figures
+  value: 11
+  unit: figures
+  description: extension figures drawn
+  source: steps/23_divergence_report/figure_index.csv
+- key: run_mode
+  value: full
+  unit: ''
+  description: smoke = verification only
+  source: steps/23_divergence_report/divergence_answers.yaml
+notes: []
+artifacts:
+- path: steps/23_divergence_report/figures/Fig11_similar_pairs_2024.png
+  description: 'Fig11_similar_pairs_2024: png'
+  bytes: 877071
+  sha256: 805550e2d6329fc31206d64d7de4d45c2f36616ae1cf10581b751c0674ebbbaf
+- path: steps/23_divergence_report/figures/Fig11_similar_pairs_2024.pdf
+  description: 'Fig11_similar_pairs_2024: pdf'
+  bytes: 19771
+  sha256: 3d181a374bc8de53770c0c631ec328b7b0ee6217f8caaf9f0b7276d51b918a62
+- path: steps/23_divergence_report/figures/Fig11_similar_pairs_2024_data.csv
+  description: 'Fig11_similar_pairs_2024: csv'
+  bytes: 1685
+  sha256: c099143f4d05bad5faf0a9816247ac99eaad1bd716cc04aa4813a35a38ca5c4d
+- path: steps/23_divergence_report/figures/Fig12_similarity_vs_distance.png
+  description: 'Fig12_similarity_vs_distance: png'
+  bytes: 433706
+  sha256: 1d692fd6052058ec68aa380750b00236013b13a71d6aa4d1e2ea36a34f98ff38
+- path: steps/23_divergence_report/figures/Fig12_similarity_vs_distance.pdf
+  description: 'Fig12_similarity_vs_distance: pdf'
+  bytes: 36530
+  sha256: f2d4e9e7b22e1af3fe6587445c1457a1582574421dda70d814100e51c9299084
+- path: steps/23_divergence_report/figures/Fig12_similarity_vs_distance_data.csv
+  description: 'Fig12_similarity_vs_distance: csv'
+  bytes: 185712
+  sha256: 30893f6f7c97cf96d14e49b5f18c8b95118f15a3ee76bbbb1460ca9e5b10b068
+- path: steps/23_divergence_report/figures/Fig13_reference_comparison.png
+  description: 'Fig13_reference_comparison: png'
+  bytes: 278983
+  sha256: 5e53182b2d21ac9eeb0731e005980a546e1bfc811e66eb03011315b3e6a9e579
+- path: steps/23_divergence_report/figures/Fig13_reference_comparison.pdf
+  description: 'Fig13_reference_comparison: pdf'
+  bytes: 24579
+  sha256: 204f4280789bc609f794e99ae058a083f9058d342c845ba688759a8ed9810d1b
+- path: steps/23_divergence_report/figures/Fig13_reference_comparison_data.csv
+  description: 'Fig13_reference_comparison: csv'
+  bytes: 1189
+  sha256: 78d06bae0c48e618ff4ceeeed089502990340b45ea871bf92845c1ad36338d7c
+- path: steps/23_divergence_report/figures/Fig14_distance_change.png
+  description: 'Fig14_distance_change: png'
+  bytes: 159662
+  sha256: 5e3afd4277bc3036b99c654920dfe9046a2e96711419b0eba197a0c74ab9e1a6
+- path: steps/23_divergence_report/figures/Fig14_distance_change.pdf
+  description: 'Fig14_distance_change: pdf'
+  bytes: 21460
+  sha256: 6049ae90ac960d5ee5aaba440ce7ecd468377a553136cf4af1c5287941759ce3
+- path: steps/23_divergence_report/figures/Fig14_distance_change_data.csv
+  description: 'Fig14_distance_change: csv'
+  bytes: 185712
+  sha256: 30893f6f7c97cf96d14e49b5f18c8b95118f15a3ee76bbbb1460ca9e5b10b068
+- path: steps/23_divergence_report/figures/Fig15_forecast_comparison.png
+  description: 'Fig15_forecast_comparison: png'
+  bytes: 256064
+  sha256: e428f075ef351b9cd1bcbcb249ba4a9c698e83ce06b47acae54d8dcb73d46f53
+- path: steps/23_divergence_report/figures/Fig15_forecast_comparison.pdf
+  description: 'Fig15_forecast_comparison: pdf'
+  bytes: 26676
+  sha256: 79b3a74b0815b9eaa1b4fe12d87b4fee978eae083b0f72303e3ee857a5038f58
+- path: steps/23_divergence_report/figures/Fig15_forecast_comparison_data.csv
+  description: 'Fig15_forecast_comparison: csv'
+  bytes: 8003
+  sha256: fdd7df1caebcf31c333d1773c58b2b6d1cfbe1ea7a27e2827a58d6d29692789f
+- path: steps/23_divergence_report/figures/Fig16_sensitivity.png
+  description: 'Fig16_sensitivity: png'
+  bytes: 315266
+  sha256: 6e92b21003c0ba9d7d8c4e2105831af3c0255689b4ba13d84ac148907cbcbe2d
+- path: steps/23_divergence_report/figures/Fig16_sensitivity.pdf
+  description: 'Fig16_sensitivity: pdf'
+  bytes: 31653
+  sha256: d6713d0fcab789546336d1d0b9f1274144f2e94248a4a4c0f2e0aa658a678704
+- path: steps/23_divergence_report/figures/Fig16_sensitivity_data.csv
+  description: 'Fig16_sensitivity: csv'
+  bytes: 12965
+  sha256: f7c131e625f2cef4d64eaa7956873345e8d30d3dd3dca59b885ea9429903abbf
+- path: steps/23_divergence_report/figures/Fig17_intervals_attribution.png
+  description: 'Fig17_intervals_attribution: png'
+  bytes: 342662
+  sha256: 9a9d121572b816d265079bd7e6921db3fa28d64055cb491160d158051ad7f2d5
+- path: steps/23_divergence_report/figures/Fig17_intervals_attribution.pdf
+  description: 'Fig17_intervals_attribution: pdf'
+  bytes: 24386
+  sha256: d1f493d86b71ab6195194f3b42eadf27cbc17e760e08011ff91d60d080eb8724
+- path: steps/23_divergence_report/figures/Fig17_intervals_attribution_data.csv
+  description: 'Fig17_intervals_attribution: csv'
+  bytes: 7442
+  sha256: 4c700c34832a261547374ec6debeaa2cc686cb6a16e868eeade8fabd503da05f
+- path: steps/23_divergence_report/figures/FigS15_similar_pairs_2022.png
+  description: 'FigS15_similar_pairs_2022: png'
+  bytes: 887588
+  sha256: 3969182c504c2da460ad2507c9eea2673d8edb19b38e2517703f28d5a4a40210
+- path: steps/23_divergence_report/figures/FigS15_similar_pairs_2022.pdf
+  description: 'FigS15_similar_pairs_2022: pdf'
+  bytes: 19275
+  sha256: cdacd780cde8d888d01e668e6170ca5fa027a091c9c57472c60cc22146db173e
+- path: steps/23_divergence_report/figures/FigS15_similar_pairs_2022_data.csv
+  description: 'FigS15_similar_pairs_2022: csv'
+  bytes: 1657
+  sha256: 451674ae956ccb0581fe4c975cf0895b5a22c62a6518d0056cf738ed7ddadc79
+- path: steps/23_divergence_report/figures/FigS16_similar_pairs_2023.png
+  description: 'FigS16_similar_pairs_2023: png'
+  bytes: 903214
+  sha256: e5928d787efa7014ef328e8989d6c2de41404baeca4f612181ead50b05fee397
+- path: steps/23_divergence_report/figures/FigS16_similar_pairs_2023.pdf
+  description: 'FigS16_similar_pairs_2023: pdf'
+  bytes: 19217
+  sha256: 90e7b6848335ed68094e4beb73a418b3621fec135fb2a504d93baeadc1099cf2
+- path: steps/23_divergence_report/figures/FigS16_similar_pairs_2023_data.csv
+  description: 'FigS16_similar_pairs_2023: csv'
+  bytes: 1674
+  sha256: f66240129f0688ca2cfea0d6115bc9fc7808975e855ba65e192d48f454e6c692
+- path: steps/23_divergence_report/figures/FigS17_leave_one_out.png
+  description: 'FigS17_leave_one_out: png'
+  bytes: 127853
+  sha256: e918b549b68e456388f57d279fdbd1b3112a46a23073d84d70449bf4dccd26a8
+- path: steps/23_divergence_report/figures/FigS17_leave_one_out.pdf
+  description: 'FigS17_leave_one_out: pdf'
+  bytes: 14023
+  sha256: 5376aaae4b589de4cd4e8c7a389d5464f2ef88bebb4ba2cec72fdcb0da60fd50
+- path: steps/23_divergence_report/figures/FigS17_leave_one_out_data.csv
+  description: 'FigS17_leave_one_out: csv'
+  bytes: 28186
+  sha256: 0b41e1d62dc736de9a464bab2d587cdf8df7def9ba89edb1e9fea77daa8ad75f
+- path: steps/23_divergence_report/figures/FigS18_types.png
+  description: 'FigS18_types: png'
+  bytes: 174053
+  sha256: 7b0d6ba7d23112246ba43b8364b712d9aea84b5b2fbc35ba93b154c12d3dccf2
+- path: steps/23_divergence_report/figures/FigS18_types.pdf
+  description: 'FigS18_types: pdf'
+  bytes: 19524
+  sha256: 21b49239be05f9c1fd30d45258258380115007946ae6af5401c83ae0ef0e4751
+- path: steps/23_divergence_report/figures/FigS18_types_data.csv
+  description: 'FigS18_types: csv'
+  bytes: 6146
+  sha256: 0b91baf1588f51413261e27ffc17194c5476215edb1ef6e7ab6fb02175cb4b50
+- path: steps/23_divergence_report/figure_index.csv
+  description: 'extension figures: role, caption, question, layout check, files'
+  bytes: 8002
+  sha256: eb1bb430becf1457d184ec78b1ff47bfc5c2bd75a69c2f0cdd4da64eaa53f9d4
+  rows: 11
+  columns:
+  - figure
+  - role
+  - rq
+  - caption
+  - layout_issues
+  - files
+- path: steps/23_divergence_report/captions.yaml
+  description: captions of the extension figures
+  bytes: 5788
+  sha256: 3fc1bfbf79515980a34b69c2aa2bfd261237bfcbc10182c8ef0c3c43572cc2af
+- path: steps/23_divergence_report/figure_text.csv
+  description: every string drawn in the extension figures (spelling review)
+  bytes: 9415
+  sha256: 5a4c8bc84e722ad0990f57e2a790e6b3774667cbb0f445b32844aecabf573a9c
+  rows: 258
+  columns:
+  - figure
+  - text
+- path: steps/23_divergence_report/figures_with_captions.pdf
+  description: extension figures with captions, one A4 page each
+  bytes: 1166522
+  sha256: 32cb33caed067d3204cf894cf0eae423fcac887e0da2a7ef417690abc5e0add9
+- path: steps/23_divergence_report/divergence_answers.yaml
+  description: answers DQ0-DQ5 with type of evidence, limitations and pending work
+  bytes: 8100
+  sha256: 4789b135de9a421a1b85c91ac1c5cb19feda8949cbebae0af4662a561374ce2c
+- path: steps/23_divergence_report/DIVERGENCE_REPORT.md
+  description: report of the divergence extension
+  bytes: 6339
+  sha256: e10c4922535ec437ab4e0d9de5faef832810ded6304c00921920946b0d7600fe
+error: null

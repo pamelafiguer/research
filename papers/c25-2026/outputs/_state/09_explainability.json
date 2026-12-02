@@ -1,0 +1,10 @@
+{
+  "stage": "09_explainability",
+  "scheme": 3,
+  "key": "243da6bab294a3bd9cb6fc1fcfc741e312c6aebcb19b2cacb154233fbb9c19cd",
+  "mode": "full",
+  "results_version": 4,
+  "code_sha": "6be21511788388134c8426059c6e384a6d1e03e8d24663d54900f8d6d3ad0f26",
+  "elapsed_s": 27.93,
+  "finished": "2026-11-30T01:36:06+00:00"
+}

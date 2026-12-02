@@ -1,0 +1,182 @@
+stage: 24_fs_hierarchy
+title: Grouped hierarchy of monthly registered cases (national, 3 type groups, 25 departments, 75 cells),
+  2020-2025, and its audit
+rq:
+- FQ0
+status: ok
+mode: full
+results_version: 2
+started: '2026-11-30T01:45:34+00:00'
+finished: '2026-11-30T01:45:34+00:00'
+elapsed_s: 0.3
+depends_on:
+- stage: 02_population_rates
+  status: ok
+  mode: full
+  finished: '2026-11-30T01:19:45+00:00'
+  results_version: 5
+inputs:
+- path: steps/02_population_rates/panel_states.parquet
+  bytes: 179144
+  sha256: de629787dd52b0a67862ad0710740beeb284983f3c08ca2b9d5a32f18b0d0c2a
+declared_outputs:
+- steps/24_fs_hierarchy/hierarchy_counts.parquet
+- steps/24_fs_hierarchy/summing_matrix.csv
+- steps/24_fs_hierarchy/audit.yaml
+steps:
+- step: hierarchy
+  seconds: 0.058
+  status: ok
+- step: audit
+  seconds: 0.025
+  status: ok
+checks:
+  passed: 5
+  failed: 0
+  skipped: 0
+  items:
+  - codigo: FS-04
+    test: every recorded type belongs to a type group
+    estado: PASA
+    detalle: '[]'
+  - codigo: FS-01
+    test: every bottom cell present for every month
+    estado: PASA
+    detalle: 75 months x 75 cells
+  - codigo: FS-02
+    test: every aggregate equals the sum of its cells
+    estado: PASA
+    detalle: ''
+  - codigo: FS-03
+    test: national total equals the recorded cases of the panel (same states and months)
+    estado: PASA
+    detalle: 2,044,203 vs 2,044,203
+  - codigo: FS-05
+    test: evaluation ends in Dec 2025; months after it only as history of the prospective origin
+    estado: PASA
+    detalle: 2020-01 to 2026-03; evaluation to 2025-12
+key_results:
+- key: series_national
+  value: 1
+  unit: series
+  description: series at the national level
+  source: steps/24_fs_hierarchy/audit.yaml
+- key: series_type
+  value: 3
+  unit: series
+  description: series at the type level
+  source: steps/24_fs_hierarchy/audit.yaml
+- key: series_department
+  value: 25
+  unit: series
+  description: series at the department level
+  source: steps/24_fs_hierarchy/audit.yaml
+- key: series_bottom
+  value: 75
+  unit: series
+  description: series at the bottom level
+  source: steps/24_fs_hierarchy/audit.yaml
+- key: national_total_2020_2025
+  value: 1972302.0
+  unit: registered cases
+  description: registered cases in the hierarchy, 2020-2025
+  source: steps/24_fs_hierarchy/audit.yaml
+notes: []
+artifacts:
+- path: steps/24_fs_hierarchy/hierarchy_counts.parquet
+  description: monthly registered cases of every series of the hierarchy
+  bytes: 23570
+  sha256: 56a19f0066791fa0a694c85dd4d2cf3f79a5cf01f34e59950f4b461181e967ba
+  rows: 7800
+  columns:
+  - DATE
+  - series
+  - level
+  - count
+- path: steps/24_fs_hierarchy/summing_matrix.csv
+  description: summing matrix S (series x bottom cells)
+  bytes: 34401
+  sha256: 56e714293af7e0853974c4a0ba05d6827c34b457e90b9bc4c05d6321a947a11f
+  rows: 104
+  columns:
+  - series
+  - CELL|AMAZONAS|PSYCH
+  - CELL|AMAZONAS|PHYS
+  - CELL|AMAZONAS|OTHER
+  - CELL|ANCASH|PSYCH
+  - CELL|ANCASH|PHYS
+  - CELL|ANCASH|OTHER
+  - CELL|APURIMAC|PSYCH
+  - CELL|APURIMAC|PHYS
+  - CELL|APURIMAC|OTHER
+  - CELL|AREQUIPA|PSYCH
+  - CELL|AREQUIPA|PHYS
+  - CELL|AREQUIPA|OTHER
+  - CELL|AYACUCHO|PSYCH
+  - CELL|AYACUCHO|PHYS
+  - CELL|AYACUCHO|OTHER
+  - CELL|CAJAMARCA|PSYCH
+  - CELL|CAJAMARCA|PHYS
+  - CELL|CAJAMARCA|OTHER
+  - CELL|CALLAO|PSYCH
+  - CELL|CALLAO|PHYS
+  - CELL|CALLAO|OTHER
+  - CELL|CUSCO|PSYCH
+  - CELL|CUSCO|PHYS
+  - CELL|CUSCO|OTHER
+  - CELL|HUANCAVELICA|PSYCH
+  - CELL|HUANCAVELICA|PHYS
+  - CELL|HUANCAVELICA|OTHER
+  - CELL|HUANUCO|PSYCH
+  - CELL|HUANUCO|PHYS
+  - CELL|HUANUCO|OTHER
+  - CELL|ICA|PSYCH
+  - CELL|ICA|PHYS
+  - CELL|ICA|OTHER
+  - CELL|JUNIN|PSYCH
+  - CELL|JUNIN|PHYS
+  - CELL|JUNIN|OTHER
+  - CELL|LA LIBERTAD|PSYCH
+  - CELL|LA LIBERTAD|PHYS
+  - CELL|LA LIBERTAD|OTHER
+  - CELL|LAMBAYEQUE|PSYCH
+  - CELL|LAMBAYEQUE|PHYS
+  - CELL|LAMBAYEQUE|OTHER
+  - CELL|LIMA|PSYCH
+  - CELL|LIMA|PHYS
+  - CELL|LIMA|OTHER
+  - CELL|LORETO|PSYCH
+  - CELL|LORETO|PHYS
+  - CELL|LORETO|OTHER
+  - CELL|MADRE DE DIOS|PSYCH
+  - CELL|MADRE DE DIOS|PHYS
+  - CELL|MADRE DE DIOS|OTHER
+  - CELL|MOQUEGUA|PSYCH
+  - CELL|MOQUEGUA|PHYS
+  - CELL|MOQUEGUA|OTHER
+  - CELL|PASCO|PSYCH
+  - CELL|PASCO|PHYS
+  - CELL|PASCO|OTHER
+  - CELL|PIURA|PSYCH
+  - CELL|PIURA|PHYS
+  - CELL|PIURA|OTHER
+  - CELL|PUNO|PSYCH
+  - CELL|PUNO|PHYS
+  - CELL|PUNO|OTHER
+  - CELL|SAN MARTIN|PSYCH
+  - CELL|SAN MARTIN|PHYS
+  - CELL|SAN MARTIN|OTHER
+  - CELL|TACNA|PSYCH
+  - CELL|TACNA|PHYS
+  - CELL|TACNA|OTHER
+  - CELL|TUMBES|PSYCH
+  - CELL|TUMBES|PHYS
+  - CELL|TUMBES|OTHER
+  - CELL|UCAYALI|PSYCH
+  - CELL|UCAYALI|PHYS
+  - CELL|UCAYALI|OTHER
+- path: steps/24_fs_hierarchy/audit.yaml
+  description: audit of the hierarchy
+  bytes: 584
+  sha256: ac9552f7b229019a3f28b70eb3afa588b200dda7d09fec298ea2d5f30686619c
+error: null

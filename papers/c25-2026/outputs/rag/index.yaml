@@ -1,0 +1,1642 @@
+paper: c25-2026
+generated_utc: '2026-11-30T01:41:14+00:00'
+mode: full
+modes_of_inputs:
+- full
+title_en: Territorial stratification and monthly forecasting of registered cases of violence against women
+  and family-group members in Peru
+title_es: Estratificación territorial y pronóstico mensual de casos registrados de violencia contra la
+  mujer e integrantes del grupo familiar en Perú
+rate_meaning: registered cases per 100,000 inhabitants (not a percentage of victims, not unique persons)
+research_question: How stable and interpretable are the territorial priorities derived from clustering
+  the load of registered cases of violence against women and family-group members in Peru (2018-2025),
+  once population size and changes in administrative recording are taken into account; and to what extent
+  do machine-learning models improve monthly forecasts, and the coverage of their prediction intervals,
+  relative to simple reference methods evaluated on the same observations?
+research_question_es: ¿Qué tan estables e interpretables son las prioridades territoriales derivadas del
+  agrupamiento de la carga de casos registrados de violencia contra la mujer e integrantes del grupo familiar
+  en Perú (2018-2025), considerando el tamaño poblacional y los cambios en el registro administrativo,
+  y en qué medida los modelos de aprendizaje automático mejoran el pronóstico mensual y la cobertura de
+  sus intervalos frente a métodos simples de referencia evaluados sobre las mismas observaciones?
+research_question_plain_es: ¿Podemos identificar qué territorios presentan mayor carga de casos registrados
+  de violencia contra la mujer e integrantes del grupo familiar, comprobar que esa clasificación sea consistente
+  y anticipar los registros futuros mejor que con una regla sencilla, indicando qué tan confiables son
+  las estimaciones?
+decision_rule: supported = Holm-adjusted p < 0.05 with the claimed sign; contradicted = Holm p < 0.05
+  with the opposite sign; not_detected = otherwise, with interval and MDE, never equivalence; descriptive
+  = no test; incomplete = an input (the population denominator) is missing.
+how_to_use: Start at rq_answers.yaml (answers) or claims.yaml (citable numbers); every claim names its
+  source file, listed below with description and columns. steps/<stage>/summary.json holds checks, key
+  results, timings and errors.
+stages:
+- stage: 01_data_qc
+  title: Load the MININTER records, normalise columns and departments, integrity checks
+  rq:
+  - RQ0
+  status: ok
+  mode: full
+  elapsed_s: 4.4
+  checks:
+    passed: 10
+    failed: 0
+    skipped: 0
+  summary: steps/01_data_qc/summary.json
+- stage: 02_population_rates
+  title: Denominator compatible with the scope, panel with zero / absent / discontinued states, rates
+  rq:
+  - RQ0
+  - RQ1
+  - RQ3
+  status: ok
+  mode: full
+  elapsed_s: 2.3
+  checks:
+    passed: 9
+    failed: 0
+    skipped: 0
+  summary: steps/02_population_rates/summary.json
+- stage: 03_descriptives
+  title: Annual totals, type distribution, seasonality and rate distribution
+  rq:
+  - RQ0
+  - RQ3
+  status: ok
+  mode: full
+  elapsed_s: 0.3
+  checks:
+    passed: 0
+    failed: 0
+    skipped: 0
+  summary: steps/03_descriptives/summary.json
+- stage: 04_features_split
+  title: Features for counts and rates, chronological split 2018-2023 / 2024 / 2025, training-only scaling
+    and PCA
+  rq:
+  - RQ0
+  status: ok
+  mode: full
+  elapsed_s: 0.3
+  checks:
+    passed: 2
+    failed: 0
+    skipped: 0
+  summary: steps/04_features_split/summary.json
+- stage: 05_cluster_competition
+  title: Five clustering families and a quantile classification, explicit rules, metrics on fit, validation
+    and test years
+  rq:
+  - RQ2
+  status: ok
+  mode: full
+  elapsed_s: 156.4
+  checks:
+    passed: 1
+    failed: 0
+    skipped: 0
+  summary: steps/05_cluster_competition/summary.json
+- stage: 06_partition_validation
+  title: Bootstrap silhouette, null models, centroids, effect sizes and adjusted Rand agreement
+  rq:
+  - RQ2
+  - RQ4
+  status: ok
+  mode: full
+  elapsed_s: 751.3
+  checks:
+    passed: 0
+    failed: 0
+    skipped: 0
+  summary: steps/06_partition_validation/summary.json
+- stage: 07_temporal_stability
+  title: Annual refits, rolling window, composition drift, priority persistence, stress tests
+  rq:
+  - RQ2
+  - RQ3
+  status: ok
+  mode: full
+  elapsed_s: 24.0
+  checks:
+    passed: 0
+    failed: 0
+    skipped: 0
+  summary: steps/07_temporal_stability/summary.json
+- stage: 08_recording_intensity
+  title: Counts vs rates priorities, ablation, control without NUM_REGISTROS, quantile vs K-Means lists
+  rq:
+  - RQ1
+  - RQ3
+  - RQ4
+  status: ok
+  mode: full
+  elapsed_s: 6.8
+  checks:
+    passed: 1
+    failed: 0
+    skipped: 0
+  summary: steps/08_recording_intensity/summary.json
+- stage: 09_explainability
+  title: Surrogate random forest with held-out fidelity, SHAP, permutation and impurity
+  rq:
+  - RQ4
+  status: ok
+  mode: full
+  elapsed_s: 25.6
+  checks:
+    passed: 0
+    failed: 0
+    skipped: 0
+  summary: steps/09_explainability/summary.json
+- stage: 10_spatial
+  title: Global Moran's I, LISA and Getis-Ord Gi* under k-nearest-neighbour weights
+  rq:
+  - RQ5
+  status: ok
+  mode: full
+  elapsed_s: 9.0
+  checks:
+    passed: 0
+    failed: 0
+    skipped: 0
+  summary: steps/10_spatial/summary.json
+- stage: 11_equity
+  title: Descriptive association of high-load assignment with department and type (no fairness or significance
+    claim)
+  rq:
+  - RQ5
+  status: ok
+  mode: full
+  elapsed_s: 0.3
+  checks:
+    passed: 1
+    failed: 0
+    skipped: 0
+  summary: steps/11_equity/summary.json
+- stage: 12_forecast_models
+  title: Information audit and fair forecasting competition on identical observations; legacy protocol
+    replicated
+  rq:
+  - RQ6
+  status: ok
+  mode: full
+  elapsed_s: 145.4
+  checks:
+    passed: 7
+    failed: 0
+    skipped: 0
+  summary: steps/12_forecast_models/summary.json
+- stage: 13_forecast_uncertainty
+  title: Conformal coverage by cell size, annual coverage over successive origins, bias reconciliation,
+    2026 issuance
+  rq:
+  - RQ7
+  status: ok
+  mode: full
+  elapsed_s: 3.3
+  checks:
+    passed: 4
+    failed: 0
+    skipped: 0
+  summary: steps/13_forecast_uncertainty/summary.json
+- stage: 14_statistical_inference
+  title: Paired block-bootstrap tests with Holm correction and the decision rule
+  rq:
+  - RQ2
+  - RQ5
+  - RQ6
+  status: ok
+  mode: full
+  elapsed_s: 51.7
+  checks:
+    passed: 0
+    failed: 0
+    skipped: 0
+  summary: steps/14_statistical_inference/summary.json
+- stage: 15_manuscript_audit
+  title: Manuscript numbers against pipeline results, and internal contradictions
+  rq:
+  - RQ8
+  status: ok
+  mode: full
+  elapsed_s: 0.3
+  checks:
+    passed: 0
+    failed: 0
+    skipped: 0
+  summary: steps/15_manuscript_audit/summary.json
+- stage: 16_figures
+  title: Publication figures (black text, one palette, captions below), PNG + PDF + data
+  rq:
+  - RQ0
+  - RQ1
+  - RQ2
+  - RQ3
+  - RQ4
+  - RQ5
+  - RQ6
+  - RQ7
+  status: ok
+  mode: full
+  elapsed_s: 86.3
+  checks:
+    passed: 24
+    failed: 0
+    skipped: 0
+  summary: steps/16_figures/summary.json
+files:
+- stage: 01_data_qc
+  path: steps/01_data_qc/coverage_by_year.csv
+  description: rows, registered cases, months, types and districts per year
+  bytes: 288
+  sha256: a00c5da474696c066cee8793a16327b3d33d6446ef29850723d832ac75444fd4
+  rows: 9
+  columns:
+  - YEAR
+  - rows
+  - cases
+  - months
+  - types
+  - districts
+- stage: 01_data_qc
+  path: steps/01_data_qc/data_dictionary.yaml
+  description: what a record and CANTIDAD represent, source and scope (observation 2)
+  bytes: 4187
+  sha256: d6706975a1950aa4cded1a08fae57b422fab0b78b1fc8f4c5dc046ac13e2101c
+- stage: 01_data_qc
+  path: steps/01_data_qc/records_clean.parquet
+  description: clean MININTER records, one row per district x month x type
+  bytes: 1493532
+  sha256: 0c22b9532050828cd7c303ee5bf27b63219acc4724cf2a003366339319230ecf
+  rows: 194425
+  columns:
+  - MODALIDAD
+  - PROV_HECHO
+  - DIST_HECHO
+  - UBIGEO_HECHO
+  - YEAR
+  - MONTH
+  - DPTO_RAW
+  - REGION
+  - CANTIDAD
+- stage: 01_data_qc
+  path: steps/01_data_qc/data_quality.json
+  description: 'integrity record: hash, period, exclusions, units and types'
+  bytes: 1033
+  sha256: a6ec67f5607b01d5aaf5e536fde82bad1ab45d633e13a91e9ccfe54b8c0d2265
+- stage: 02_population_rates
+  path: steps/02_population_rates/denominator.csv
+  description: total population per department-year
+  bytes: 4681
+  sha256: ae01d1a99b466fe688d2aef24e4ba293e12e4f733f04260d69354dbd8472c6b1
+  rows: 225
+  columns:
+  - REGION
+  - YEAR
+  - POPULATION
+- stage: 02_population_rates
+  path: steps/02_population_rates/denominator_status.json
+  description: which denominator is used, why, and whether rates are complete
+  bytes: 1367
+  sha256: 77eed3b951bb6a5644a8ba8ca394acf32369b159deb05414a4eb85a5eba8d7cb
+- stage: 02_population_rates
+  path: steps/02_population_rates/absence_policy.json
+  description: explicit assumptions, frozen state cutoff and sensitivity outputs
+  bytes: 382
+  sha256: 03d7c41302a397515f637167c648d546623ef7093465b48d63a7d8180ed8cab0
+- stage: 02_population_rates
+  path: steps/02_population_rates/modality_states.csv
+  description: first month, discontinuation and residual cases of each type
+  bytes: 1243
+  sha256: d3c255ae5d944ac3746de87be1e53092410150825e78644bc59a7dec4c5e4833
+  rows: 8
+  columns:
+  - MODALIDAD
+  - first_month
+  - discontinued_from
+  - last_active_month
+  - reports_before
+  - residual_reports_after
+  - median_last_12_active
+  - state_fit_end
+  - status_evidence
+- stage: 02_population_rates
+  path: steps/02_population_rates/panel_states.parquet
+  description: every department x type x month with its state (observed/zero/not_recorded/residual)
+  bytes: 179144
+  sha256: de629787dd52b0a67862ad0710740beeb284983f3c08ca2b9d5a32f18b0d0c2a
+  rows: 19800
+  columns:
+  - REGION
+  - MODALIDAD
+  - YEAR
+  - MONTH
+  - TOTAL_CASOS
+  - NUM_REGISTROS
+  - PROM_CASOS
+  - MAX_CASOS
+  - STATE
+  - ZERO_INFERRED
+  - DATE
+  - POP
+  - TASA_100K
+- stage: 02_population_rates
+  path: steps/02_population_rates/panel_rates.parquet
+  description: observed cells (state = observed) with counts and, if available, rates
+  bytes: 170719
+  sha256: e006d2e93473de6d49b69d568e69da19b714fbce96cf499e40afb54f30f8a04c
+  rows: 10670
+  columns:
+  - REGION
+  - MODALIDAD
+  - YEAR
+  - MONTH
+  - TOTAL_CASOS
+  - NUM_REGISTROS
+  - PROM_CASOS
+  - MAX_CASOS
+  - ZERO_INFERRED
+  - DATE
+  - POP
+  - TASA_100K
+- stage: 03_descriptives
+  path: steps/03_descriptives/annual_totals.csv
+  description: registered cases and district rows per year (all states)
+  bytes: 470
+  sha256: fc6dc6857ae0cdbc2dd8d989886565d57914141242822077e1d1b772a1c3a13e
+  rows: 9
+  columns:
+  - YEAR
+  - cases
+  - records
+  - months
+  - complete_year
+  - change_pct
+- stage: 03_descriptives
+  path: steps/03_descriptives/type_distribution.csv
+  description: registered cases and share of each type per year (composition)
+  bytes: 3594
+  sha256: cb5b8f2cf2dcb2f3914931401d1c7ec79cb1efa6b9be48619696656d0e45ae8e
+  rows: 72
+  columns:
+  - YEAR
+  - MODALIDAD
+  - cases
+  - share_pct
+- stage: 03_descriptives
+  path: steps/03_descriptives/type_monthly_national.csv
+  description: national monthly registered cases per type (shows the 2019 reclassification)
+  bytes: 30004
+  sha256: b53e201cef60d3075240f5cd4845edfca07580d4da93f3de979e7d9a2881b09e
+  rows: 792
+  columns:
+  - DATE
+  - MODALIDAD
+  - TOTAL_CASOS
+- stage: 03_descriptives
+  path: steps/03_descriptives/cell_states_by_year.csv
+  description: cells per state and year (observed, zero, not_recorded, residual)
+  bytes: 218
+  sha256: c86faf0a6d9330158dfbd5f524da9035a240a606800ffb1888ea5c6d95fe462b
+  rows: 9
+  columns:
+  - YEAR
+  - not_recorded
+  - observed
+  - residual
+  - zero
+- stage: 03_descriptives
+  path: steps/03_descriptives/seasonality.csv
+  description: registered cases per year and month
+  bytes: 3412
+  sha256: 747edd086e3c1e1daa204de0911ce44c8b922800c92d4deddded0c9ce4bfa0a5
+  rows: 96
+  columns:
+  - YEAR
+  - MONTH
+  - TOTAL_CASOS
+  - share_of_year
+- stage: 03_descriptives
+  path: steps/03_descriptives/rate_distribution.json
+  description: distribution of the monthly cell load (counts, and rates if available)
+  bytes: 578
+  sha256: 061974cf94065a838a71bd2a96026473300d85f7227edb2005f3e8f9c9071473
+- stage: 04_features_split
+  path: steps/04_features_split/basis.json
+  description: primary clustering basis of this run and whether rates are complete
+  bytes: 213
+  sha256: 50b497902e1dee1c8e08e01ed301c91ad31213987804accd88289570cde0c3c8
+- stage: 04_features_split
+  path: steps/04_features_split/scaler.json
+  description: standardisation parameters (fit rows)
+  bytes: 814
+  sha256: e8e711b974016e534d99b1f20affaad8525c08b2ba5e060ae318d109e59dd00a
+- stage: 04_features_split
+  path: steps/04_features_split/features.parquet
+  description: clustering features (raw and Z_) with split, LOAD and ROW
+  bytes: 475654
+  sha256: 95f787a2247f43ddb8fb34f1bacd54cb82e935e64e37b383cbf6ec9f67e9152f
+  rows: 10377
+  columns:
+  - REGION
+  - MODALIDAD
+  - YEAR
+  - MONTH
+  - TOTAL_CASOS
+  - NUM_REGISTROS
+  - PROM_CASOS
+  - MAX_CASOS
+  - ZERO_INFERRED
+  - DATE
+  - POP
+  - TASA_100K
+  - SPLIT
+  - LOG_CASOS
+  - MES_SIN
+  - MES_COS
+  - LOG_CASOS_MAX
+  - TASA_MAX
+  - LOAD
+  - ROW
+  - Z_LOG_CASOS
+  - Z_LOG_CASOS_MAX
+  - Z_MES_COS
+  - Z_MES_SIN
+  - Z_NUM_REGISTROS
+  - Z_TASA_100K
+  - Z_TASA_MAX
+  - Z_YEAR
+- stage: 04_features_split
+  path: steps/04_features_split/pca_variance.csv
+  description: variance explained by each component (rates basis, fit rows)
+  bytes: 285
+  sha256: e9094dc624486d1fb8b8cab40a7b879676599addf22795fc7ed673aa7eec4431
+  rows: 6
+  columns:
+  - component
+  - explained_pct
+  - cumulative_pct
+- stage: 04_features_split
+  path: steps/04_features_split/pca_loadings.csv
+  description: loadings of the first three components
+  bytes: 436
+  sha256: f9b697067fe2184d0ad15e5ad4934a3fb0e37332cf1b81c0771d774dd5f153fe
+  rows: 6
+  columns:
+  - feature
+  - PC1
+  - PC2
+  - PC3
+- stage: 04_features_split
+  path: steps/04_features_split/pca_scores.parquet
+  description: PC1 and PC2 scores of every cell
+  bytes: 264973
+  sha256: 950eac4a4f835ade08b331bc3a6b16a8758fe7aefdfbbfb7be04c6db660ed902
+  rows: 10377
+  columns:
+  - ROW
+  - SPLIT
+  - PC1
+  - PC2
+- stage: 05_cluster_competition
+  path: steps/05_cluster_competition/dbscan_grid.csv
+  description: DBSCAN eps x min_samples grid on fit rows
+  bytes: 1214
+  sha256: ad0769c84a1d0c5fd0d32b0ef43557707857ea39b04a863cfafb333b8e612784
+  rows: 30
+  columns:
+  - eps
+  - min_samples
+  - clusters
+  - noise_pct
+  - silhouette
+- stage: 05_cluster_competition
+  path: steps/05_cluster_competition/comparison.csv
+  description: silhouette, Davies-Bouldin, Calinski-Harabasz and noise per family and period
+  bytes: 1578
+  sha256: d0c750ab4733f8ba08199759f8f0308f13d9076265ee32b4980465f016e57fa5
+  rows: 18
+  columns:
+  - algorithm
+  - split
+  - k
+  - noise_pct
+  - n
+  - silhouette
+  - dbi
+  - ch
+- stage: 05_cluster_competition
+  path: steps/05_cluster_competition/group_sizes.csv
+  description: size of every group (noise = excluded) per family and period
+  bytes: 4180
+  sha256: c8b911192982ceec6ef7551e132c10c35d1d9b65fc76040ded6ec70b5e6efd9c
+  rows: 95
+  columns:
+  - algorithm
+  - split
+  - group
+  - n
+  - share_pct
+  - excluded_noise
+- stage: 05_cluster_competition
+  path: steps/05_cluster_competition/search.csv
+  description: every configuration tried by each family
+  bytes: 3461
+  sha256: fdd12044bd521561a7a865d8287eed2418550a29222b14f15974f7bd888bdfa8
+  rows: 65
+  columns:
+  - algorithm
+  - k
+  - param
+  - inertia
+  - train_silhouette
+  - train_dbi
+  - train_ch
+  - imbalance
+  - bic
+  - cost
+- stage: 05_cluster_competition
+  path: steps/05_cluster_competition/labels.parquet
+  description: group label of every cell for each family (0 = lowest load)
+  bytes: 78685
+  sha256: 84ce295bc4f1bc38605cd0ce81cc88c15527ba80566e612c5a515cb3b6e113be
+  rows: 10377
+  columns:
+  - ROW
+  - SPLIT
+  - kmeans
+  - quantile
+  - gmm
+  - ward
+  - dbscan
+  - kprototypes
+  - HIGH
+- stage: 05_cluster_competition
+  path: steps/05_cluster_competition/selection.json
+  description: chosen configuration of each family and the primary model
+  bytes: 1219
+  sha256: 30f2b6d931c9de17a64c389de33ff7bb4a17757ff9807d27ef14ddd9f62c837f
+- stage: 06_partition_validation
+  path: steps/06_partition_validation/bootstrap_silhouette.csv
+  description: silhouette with 95 % bootstrap interval (500 replicates, 3000 rows each)
+  bytes: 593
+  sha256: 73662620a39fd8783be08fae88c1e50115c1e490424f5936b20a6d57ab775356
+  rows: 6
+  columns:
+  - algorithm
+  - observed
+  - boot_mean
+  - ci_low
+  - ci_high
+  - replicates
+- stage: 06_partition_validation
+  path: steps/06_partition_validation/null_tests.csv
+  description: observed silhouette against label-permutation and column-permutation nulls; 1 vs 2 components
+  bytes: 610
+  sha256: 8b0e9e75ed671399232b6777e1b9c6705ef096552c86b1257150c22c1fc5a6c0
+  rows: 3
+  columns:
+  - test
+  - statistic
+  - observed
+  - null_mean
+  - null_p95
+  - null_max
+  - replicates
+  - p_value
+  - strength
+  - bic_1
+  - bic_2
+  - bic_3
+- stage: 06_partition_validation
+  path: steps/06_partition_validation/column_null.npy
+  description: column-permutation null silhouettes
+  bytes: 1720
+  sha256: d77d14a08e5f4798369169fa91025ad3c86afec7417c13588342e1d62fe16852
+- stage: 06_partition_validation
+  path: steps/06_partition_validation/label_null.npy
+  description: label-permutation null silhouettes
+  bytes: 8120
+  sha256: 72f0640b4568879b5c019d680d5be7a47af771ebeeb57cb07ed9228e7865a50d
+- stage: 06_partition_validation
+  path: steps/06_partition_validation/kruskal_dunn.json
+  description: Kruskal-Wallis on the rate by K-Means cluster, effect sizes, Dunn-Holm
+  bytes: 321
+  sha256: 88f5a24b8c9775c3eca3255d485bfb9c271f7afe77fe200af6c6db23574e2333
+- stage: 06_partition_validation
+  path: steps/06_partition_validation/ari_seed.csv
+  description: ARI of single-initialisation refits with new seeds against the primary fit
+  bytes: 1441
+  sha256: 2c27d2a8d4b908537fc7b0ac809549c75c5f15a00610d7d7e95931c786d8793c
+  rows: 60
+  columns:
+  - algorithm
+  - seed
+  - ari_vs_primary
+- stage: 06_partition_validation
+  path: steps/06_partition_validation/ari_matrix.csv
+  description: pairwise ARI between families on training rows
+  bytes: 726
+  sha256: d1ae1280a0985cc8ae89c57d957d0bac6a991014e2aaf894ce2b50814946ed75
+  rows: 6
+  columns:
+  - algorithm
+  - kmeans
+  - quantile
+  - gmm
+  - ward
+  - dbscan
+  - kprototypes
+- stage: 06_partition_validation
+  path: steps/06_partition_validation/cluster_profiles.csv
+  description: size, load and records of each K-Means cluster per period
+  bytes: 748
+  sha256: 7c73eace2d81b2e65b01b02b2669ac7283088c1dcadc2a2d181cd7091a8b8dae
+  rows: 6
+  columns:
+  - split
+  - cluster
+  - n
+  - share_pct
+  - load_mean
+  - load_median
+  - records_mean
+  - cases_mean
+  - departments
+  - types
+- stage: 06_partition_validation
+  path: steps/06_partition_validation/centroids.csv
+  description: K-Means centroids (fit rows) in standard and original units (observation 7)
+  bytes: 651
+  sha256: 98cb4603d22edfdc38b593a240e9d376f28e5b06621907ae461101ab602f412f
+  rows: 12
+  columns:
+  - cluster
+  - feature
+  - centroid_z
+  - centroid_original_units
+- stage: 07_temporal_stability
+  path: steps/07_temporal_stability/annual_models.csv
+  description: K-Means refitted per training year vs the primary labels
+  bytes: 454
+  sha256: 3482a0dfc964ab6f85ae4800d4fc44bfdd69b58e53496f3b7e95375943c478d0
+  rows: 6
+  columns:
+  - year
+  - cells
+  - ari_vs_primary
+  - silhouette
+  - high_share_pct_refit
+- stage: 07_temporal_stability
+  path: steps/07_temporal_stability/rolling_window.csv
+  description: '3-year rolling window: silhouette and consistency in the next year'
+  bytes: 435
+  sha256: 536765d6d1787562f2415726dd9f01cc62000856de06470a55d26469ae1a8da0
+  rows: 5
+  columns:
+  - test_year
+  - window
+  - silhouette_test
+  - ari_vs_refit_on_test_year
+  - high_share_pct
+- stage: 07_temporal_stability
+  path: steps/07_temporal_stability/composition_drift.csv
+  description: per-year cells, active types, load inside/outside the high cluster, high share and registered
+    cases with all types and with only the types recorded every year
+  bytes: 2057
+  sha256: 3ee66eb8da18a6f82df4bf169585ddbb331aa6dcd89a2decf3b55a0312af9a53
+  rows: 8
+  columns:
+  - year
+  - cells
+  - active_types
+  - high_share_pct
+  - load_mean_high
+  - load_mean_rest
+  - high_share_pct_fixed_types
+  - cases_all_types
+  - cases_fixed_types
+  - composition_effect_pp
+  - fixed_types
+- stage: 07_temporal_stability
+  path: steps/07_temporal_stability/priority_by_year.csv
+  description: 'per year: department share of cells in the high cluster and top-6 membership'
+  bytes: 9268
+  sha256: f0c7a7a214402b2e1f0ab55af08ccb4ed09d1602b18e6faea884d049fb447504
+  rows: 200
+  columns:
+  - year
+  - REGION
+  - in_top_n
+  - high_share
+  - any_cell_high
+  - majority_high
+- stage: 07_temporal_stability
+  path: steps/07_temporal_stability/stress_tests.csv
+  description: 'T1-T4 perturbations: ARI on the real training rows and silhouette of the fitted set'
+  bytes: 8977
+  sha256: b189a9844c1b93fa9077a53d2c9b0dd832872a3f9d039278d27e3fd55c5cfbdf
+  rows: 120
+  columns:
+  - test
+  - replicate
+  - ari_real_rows
+  - silhouette_fit_set
+  - high_share_pct
+- stage: 08_recording_intensity
+  path: steps/08_recording_intensity/population_comparison.csv
+  description: top-N priority lists per year on counts and on rates (RQ1)
+  bytes: 3254
+  sha256: bb6c104f6b42d45ef4cf91050899dec50e2a10d39fb7835d1e89f262ab16dcd5
+  rows: 72
+  columns:
+  - year
+  - REGION
+  - in_counts_list
+  - in_rates_list
+  - status
+  - jaccard_year
+- stage: 08_recording_intensity
+  path: steps/08_recording_intensity/absence_priority_sensitivity.csv
+  description: priority lists on observed cells versus inclusion of assumed zeros
+  bytes: 9171
+  sha256: e02815db3527c42b43299525d3ce5f95fb95e4c0d26c6defdba40f845e462b5c
+  rows: 76
+  columns:
+  - year
+  - REGION
+  - observed_only_priority
+  - with_inferred_zero_priority
+  - jaccard_year
+  - observed_cells
+  - with_inferred_zero_cells
+  - basis
+  - status
+- stage: 08_recording_intensity
+  path: steps/08_recording_intensity/ablation.csv
+  description: K-Means without each feature and without the temporal block (2025)
+  bytes: 1232
+  sha256: 7927a6669cfa16d7d45e8faa0aa99c555041126d0fc5e74fc91cd1080d8b0a20
+  rows: 8
+  columns:
+  - configuration
+  - features
+  - silhouette_test
+  - ari_test_vs_primary
+  - ari_fit_vs_primary
+  - high_share_test_pct
+  - basis
+- stage: 08_recording_intensity
+  path: steps/08_recording_intensity/control_no_records.json
+  description: control replicate without NUM_REGISTROS vs the primary model (2025)
+  bytes: 660
+  sha256: 05035d54b56683b945e766dba9196444c29ffffa590fe47e1bc3aa35b97d315a
+- stage: 08_recording_intensity
+  path: steps/08_recording_intensity/quantile_vs_kmeans.csv
+  description: yearly priority lists of K-Means and of the quantile classification
+  bytes: 1292
+  sha256: f3ca422b0cc34784673122d10057fea18f4aba741f6bde0d44f813d53da91b80
+  rows: 8
+  columns:
+  - year
+  - kmeans_list
+  - quantile_list
+  - jaccard
+  - ari_cells
+- stage: 08_recording_intensity
+  path: steps/08_recording_intensity/priority_overlap.csv
+  description: bootstrap frequency of each department in the 2025 top-6 lists
+  bytes: 756
+  sha256: 09c594f7bf32468b73816dde744df099147a8ebaabcd263124ad3c0c2725a4ad
+  rows: 22
+  columns:
+  - REGION
+  - freq_primary
+  - freq_control
+  - in_primary_list
+  - in_control_list
+- stage: 09_explainability
+  path: steps/09_explainability/surrogate_fidelity.json
+  description: surrogate random forest fidelity, in-sample, 2024 and 2025
+  bytes: 480
+  sha256: 2cd34af82e65e43150656f168be30ddd7cd93adc4e88b9ead8483020d168222e
+- stage: 09_explainability
+  path: steps/09_explainability/shap_sample.parquet
+  description: SHAP values (high-cluster output) for a 2025 sample
+  bytes: 112583
+  sha256: fbe941c3b5c7009618a37b6d3b339d66f97eede0ec62aff2ce0cf7eabc7e565b
+  rows: 1173
+  columns:
+  - SHAP_TASA_100K
+  - SHAP_TASA_MAX
+  - SHAP_NUM_REGISTROS
+  - SHAP_MES_SIN
+  - SHAP_MES_COS
+  - SHAP_YEAR
+  - SHAP_REGION_CODE
+  - SHAP_MODALIDAD_CODE
+  - TASA_100K
+  - TASA_MAX
+  - NUM_REGISTROS
+  - MES_SIN
+  - MES_COS
+  - YEAR
+  - REGION_CODE
+  - MODALIDAD_CODE
+- stage: 09_explainability
+  path: steps/09_explainability/importance_consensus.csv
+  description: normalised SHAP, permutation and impurity importance and their mean
+  bytes: 653
+  sha256: 1dea39ffcf62466a058f5f4af900500db31e2532176ce82a3505a7e09c106fc5
+  rows: 8
+  columns:
+  - feature
+  - shap
+  - permutation
+  - impurity
+  - consensus
+- stage: 10_spatial
+  path: steps/10_spatial/moran_global.csv
+  description: global Moran's I by k and period with permutation p-values
+  bytes: 1169
+  sha256: 7b23868b560c9d4ee628e6efb323eaa1b1f0e09085004197a35ad512b1be3acf
+  rows: 11
+  columns:
+  - period
+  - k
+  - moran_I
+  - expected_I
+  - null_sd
+  - z_perm
+  - p_value
+  - permutations
+- stage: 10_spatial
+  path: steps/10_spatial/local_indicators.csv
+  description: LISA (conditional permutation) and Getis-Ord Gi* per department
+  bytes: 3464
+  sha256: c8d4f3f1a41052f50c768c6ceb91186e31741916f40c29181317e2dd50e2a529
+  rows: 25
+  columns:
+  - REGION
+  - load_mean
+  - z
+  - spatial_lag
+  - local_I
+  - p_local
+  - quadrant
+  - gi_star_z
+  - lat
+  - lon
+  - lisa_significant
+- stage: 11_equity
+  path: steps/11_equity/equity_tests.csv
+  description: chi-square and Cramér's V (marginal and conditional on rate quintile), 2025
+  bytes: 291
+  sha256: 368d0d769473ca1a70f04129f82e89afa8bb78becb5d229b467ea64bac364092
+  rows: 2
+  columns:
+  - variable
+  - chi2
+  - df
+  - p_value
+  - inference_status
+  - cramers_v
+  - cramers_v_conditional_on_rate_quintile
+- stage: 11_equity
+  path: steps/11_equity/mcfadden.csv
+  description: McFadden pseudo-R2 of HIGH ~ log rate (+ department / + type), LR tests
+  bytes: 626
+  sha256: d66d5e77be98adfc9eea1ec64a221d675f7c4d126f21f974f98cb55033324f0a
+  rows: 3
+  columns:
+  - model
+  - loglik
+  - mcfadden_r2
+  - added_params
+  - lr_stat
+  - lr_p
+  - delta_r2
+  - penalty
+  - inference_status
+- stage: 11_equity
+  path: steps/11_equity/alignment.csv
+  description: share of 2025 cells in the high cluster by department and by type
+  bytes: 1754
+  sha256: 3972bc5b5f32a9b1bc922ea418d745e92cf2442099f65ed7b0f2b9d59b8a559b
+  rows: 31
+  columns:
+  - variable
+  - group
+  - cells
+  - high_share
+  - load_mean
+- stage: 12_forecast_models
+  path: steps/12_forecast_models/info_audit.csv
+  description: 'per feature: months it reads, and change when the target month and later are overwritten'
+  bytes: 2432
+  sha256: 0b8cb8a05e15619f9555375bd8884b6fe49540ad56805d7e1283bb5b54e6c4b0
+  rows: 72
+  columns:
+  - target_month
+  - feature
+  - reads
+  - max_change_when_future_overwritten
+  - uses_future
+- stage: 12_forecast_models
+  path: steps/12_forecast_models/predictions.parquet
+  description: cell forecasts of every method, protocol, origin and horizon
+  bytes: 1447759
+  sha256: e469abfcc8bc15ea6b0ac811aac71721de82e5701ace1900b24e498bc1aaee76
+  rows: 123588
+  columns:
+  - protocol
+  - origin
+  - training_end
+  - method
+  - pair
+  - DATE
+  - horizon
+  - y_true
+  - y_pred
+  - scale
+  - REGION
+  - MODALIDAD
+  - scored
+- stage: 12_forecast_models
+  path: steps/12_forecast_models/metrics.csv
+  description: MAE, RMSE, R2, MAPE, WAPE and bias by protocol, period and method
+  bytes: 17201
+  sha256: 0c35ebcdc9efb0385b77e8f83a404f5cc3e7f5681eec9dd1a1abea2272beb7ec
+  rows: 72
+  columns:
+  - protocol
+  - period
+  - method
+  - kind
+  - definition
+  - n
+  - mae
+  - rmse
+  - r2
+  - mape_pct
+  - wape_pct
+  - bias
+  - national_monthly_mae
+  - months
+- stage: 12_forecast_models
+  path: steps/12_forecast_models/metrics_by_group.csv
+  description: MAE by department, type and period for every method (H1 2025 and MS from Dec 2024)
+  bytes: 48357
+  sha256: 448baea95f41dd781d9bee02125770c159ee317c2607562f30480c9ab0835f3b
+  rows: 630
+  columns:
+  - protocol
+  - group_type
+  - group
+  - method
+  - kind
+  - n
+  - mae
+  - cases
+  - learner_better
+- stage: 12_forecast_models
+  path: steps/12_forecast_models/absence_sensitivity.csv
+  description: absence policies evaluated on common cells; eligibility loss reported
+  bytes: 6218
+  sha256: 884c9bb42526aaa8b0ae4c3b10de6163d7b0282793f7ad763078fb18a9ba10ff
+  rows: 36
+  columns:
+  - protocol
+  - method
+  - absence_policy
+  - primary_eligible_n
+  - common_n
+  - primary_cases
+  - common_cases
+  - n
+  - mae
+  - rmse
+  - r2
+  - mape_pct
+  - wape_pct
+  - bias
+- stage: 12_forecast_models
+  path: steps/12_forecast_models/absence_sensitivity_predictions.parquet
+  description: paired predictions for independently checking absence sensitivity
+  bytes: 447962
+  sha256: 6b6fe1e3b75e9adc4f53eeffab35bd49c04db7dc902d56ca8acd4fdc80473acb
+  rows: 17043
+  columns:
+  - protocol
+  - origin
+  - training_end_primary
+  - method
+  - pair
+  - DATE
+  - horizon_primary
+  - y_true_primary
+  - y_pred_primary
+  - scale_primary
+  - REGION
+  - MODALIDAD
+  - scored
+  - training_end_strict
+  - horizon_strict
+  - y_true_strict
+  - y_pred_strict
+  - scale_strict
+- stage: 12_forecast_models
+  path: steps/12_forecast_models/legacy_protocol_metrics.csv
+  description: 'manuscript protocol replicated: no-history learners vs history-based rules'
+  bytes: 1249
+  sha256: 7df4a635515a3b99d26df926f1fc73bf7aaad05301934519baf5351474763a66
+  rows: 7
+  columns:
+  - method
+  - information
+  - n
+  - mae
+  - rmse
+  - r2
+  - mape_pct
+  - wape_pct
+  - bias
+  - note
+- stage: 13_forecast_uncertainty
+  path: steps/13_forecast_uncertainty/conformal_cells.csv
+  description: split-conformal coverage and width on 2025, overall and by cell-size tercile
+  bytes: 1576
+  sha256: aa4698c2f41d7d7bb9efc766dd6173b915e06465463b27f3de667afb3a2b08de
+  rows: 8
+  columns:
+  - score
+  - group
+  - coverage_pct
+  - mean_width
+  - n
+  - method
+  - fit
+  - calibration
+  - evaluation
+  - selection_year
+  - coverage_status
+  - nominal_pct
+- stage: 13_forecast_uncertainty
+  path: steps/13_forecast_uncertainty/annual_reconciliation.csv
+  description: full totals and excluded cases alongside evaluated subtotals
+  bytes: 339
+  sha256: e89182536335285b47190fff94aa8360bae51bdce71f4fc24bcf77a0d45a388d
+  rows: 3
+  columns:
+  - target_year
+  - official_total
+  - observed
+  - excluded_cases
+  - universe
+- stage: 13_forecast_uncertainty
+  path: steps/13_forecast_uncertainty/annual_coverage.csv
+  description: 'annual national total: point sum, bias-corrected total, block and independent intervals,
+    coverage per year'
+  bytes: 1675
+  sha256: 80238c630d06aa4c06d5d71cac234ac3bd00849e2fa6623d197a0fecbc3cf8f2
+  rows: 3
+  columns:
+  - target_year
+  - origin
+  - method
+  - calibration_origins
+  - selection_target_year
+  - calibration_target_year
+  - selection_rule
+  - official_total
+  - excluded_cases
+  - universe
+  - point_sum
+  - bias_corrected
+  - observed
+  - block_low
+  - block_high
+  - observed_in_block
+  - independent_low
+  - independent_high
+  - observed_in_independent
+  - block_width_pct
+  - independent_width_pct
+  - error_point_sum_pct
+  - error_bias_corrected_pct
+  - note
+- stage: 13_forecast_uncertainty
+  path: steps/13_forecast_uncertainty/nowcast_check.csv
+  description: Jan-Mar 2026 forecast issued at the close of 2025-12 against observed registered cases
+  bytes: 5803
+  sha256: 6521ac88bc3d1a9c7f77eb49c7b1af1c3dc5dfd9b7d5a24f99fb886771f8f7ee
+  rows: 27
+  columns:
+  - method
+  - DATE
+  - horizon
+  - observed
+  - forecast
+  - error_pct
+  - cell_mae
+  - low_same_horizon
+  - high_same_horizon
+  - range_n
+  - range_status
+  - official_total
+  - excluded_cases
+  - selected
+  - chosen_for_test
+  - observed_in_range
+- stage: 13_forecast_uncertainty
+  path: steps/13_forecast_uncertainty/selection_audit.csv
+  description: selection/calibration/target chronology for every decision
+  bytes: 528
+  sha256: 25ee938b9ef2868b03b595e44b4abc7379621cd35d9da246c4b2982a04ad88f9
+  rows: 5
+  columns:
+  - protocol
+  - target_year
+  - method
+  - selection_target_year
+  - calibration_target_year
+  - selection_rule
+- stage: 13_forecast_uncertainty
+  path: steps/13_forecast_uncertainty/forecast_2026.csv
+  description: national monthly forecast for the remaining months of 2026 (issued 2026-03)
+  bytes: 549
+  sha256: 468dfbfdd099682c91951999099db7f74af17efec6549a620d9317ffa236d9c7
+  rows: 9
+  columns:
+  - DATE
+  - forecast
+  - method
+  - issued
+- stage: 13_forecast_uncertainty
+  path: steps/13_forecast_uncertainty/annual_interval.json
+  description: '2026 national total: point, bias-corrected, block and independent intervals'
+  bytes: 4908
+  sha256: 597157cc596ff0476125e26e3d042677b5c91587ebc786077c51e0e3dfcb670b
+- stage: 14_statistical_inference
+  path: steps/14_statistical_inference/forecast_tests.csv
+  description: learner - baseline MAE differences, month-block bootstrap CI, Holm, decision
+  bytes: 9622
+  sha256: 163ec8bdc0504bca73484a1cd9a349992d15b1683a4f88f7ca160da6c8c3eca4
+  rows: 40
+  columns:
+  - family
+  - protocol
+  - learner
+  - baseline
+  - months
+  - mae_difference
+  - relative_pct
+  - ci_low
+  - ci_high
+  - se
+  - p_value
+  - p_holm
+  - mde
+  - decision
+  - claim
+- stage: 14_statistical_inference
+  path: steps/14_statistical_inference/claims_tests.csv
+  description: Holm for tested spatial/structure claims; group associations descriptive only
+  bytes: 719
+  sha256: e0a01a40a8b40732a8e9c73ef51ae15c74917c60f9a0dfaa01a27c345111c211
+  rows: 5
+  columns:
+  - family
+  - rq
+  - claim
+  - statistic
+  - effect
+  - p_value
+  - sign_needed
+  - p_holm
+  - decision
+- stage: 15_manuscript_audit
+  path: steps/15_manuscript_audit/manuscript_vs_pipeline.csv
+  description: each manuscript number next to the pipeline value that should reproduce it
+  bytes: 5398
+  sha256: e882c1242cd0b76a2cf94dc89440ef56681339c9c6b108c8fd50fcbe66d42c20
+  rows: 33
+  columns:
+  - id
+  - section
+  - quantity
+  - manuscript
+  - pipeline
+  - difference
+  - relative_difference
+  - status
+  - source
+  - mode
+  - pipeline_basis
+  - comparability_note
+- stage: 15_manuscript_audit
+  path: steps/15_manuscript_audit/internal_inconsistencies.yaml
+  description: contradictions inside the manuscript, with the sections involved
+  bytes: 4874
+  sha256: 0ba8fb7d4fbeae7b10cfe9f2e8f28aed7aaa3d1690afd175081750aa658dbe6d
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig01_overview.png
+  description: 'Fig01_overview: png'
+  bytes: 306140
+  sha256: 9bf713b3567352387557e169b57817a2945e666c858c5591796c05b4e26be0e8
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig01_overview.pdf
+  description: 'Fig01_overview: pdf'
+  bytes: 23829
+  sha256: f885d688bb88286b341860636623e3eeae902a150d2fc3a4b62494df13175155
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig01_overview_data.csv
+  description: 'Fig01_overview: csv'
+  bytes: 874
+  sha256: 8835bc6c819842d4f23452b05c5f54ad478d170074551cb77ca567a99ecfe694
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig02_recording_changes.png
+  description: 'Fig02_recording_changes: png'
+  bytes: 594870
+  sha256: d285fbdd2104c7e00f544405b86c2644c4a73ebda6a5a5bcbf85157a4dc318fe
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig02_recording_changes.pdf
+  description: 'Fig02_recording_changes: pdf'
+  bytes: 33286
+  sha256: 5e79649fe1d963bdb56ad06680713c9232b62d5ed3a8c2033e5d4418ab453e8c
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig02_recording_changes_data.csv
+  description: 'Fig02_recording_changes: csv'
+  bytes: 30004
+  sha256: b53e201cef60d3075240f5cd4845edfca07580d4da93f3de979e7d9a2881b09e
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig03_maps.png
+  description: 'Fig03_maps: png'
+  bytes: 731772
+  sha256: 14b8d9bc4cd416768ae0420e3107796367c6f75b0d9a64cb752f4328f8e2d55e
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig03_maps.pdf
+  description: 'Fig03_maps: pdf'
+  bytes: 144081
+  sha256: 454481661dc0d907ede0eaecbef3d98cfc0f93553dbfa4cc22d6cc656958818b
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig03_maps_data.csv
+  description: 'Fig03_maps: csv'
+  bytes: 992
+  sha256: 36ae46ec3666bc85d3e8586c6be0f30d3ab33d60d66b5f768c1ce57b52dd7064
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig04_rate_heatmap.png
+  description: 'Fig04_rate_heatmap: png'
+  bytes: 880623
+  sha256: 70d07a2a204a97c174d8c24b7ade3e0bfc1ad2c4920c9486ee95c9df909316e2
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig04_rate_heatmap.pdf
+  description: 'Fig04_rate_heatmap: pdf'
+  bytes: 24233
+  sha256: 0f9f5e61f4eb431566e0ea73ba1e27ed15ca55262b180b74971e2d7e1d4e6ad6
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig04_rate_heatmap_data.csv
+  description: 'Fig04_rate_heatmap: csv'
+  bytes: 3919
+  sha256: 49def3e2999212de099294aecab219d761f3e6401c2ca246822273a5f62248be
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig05_counts_vs_rates.png
+  description: 'Fig05_counts_vs_rates: png'
+  bytes: 174455
+  sha256: f5df1b3a8a94f0105dc1a87436e1678863788862430aab77f310b11213cc843f
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig05_counts_vs_rates.pdf
+  description: 'Fig05_counts_vs_rates: pdf'
+  bytes: 15722
+  sha256: daeece12b7b765224c0554aeb7cf7122914d760d798a40dc7a8a8d9292c0ea24
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig05_counts_vs_rates_data.csv
+  description: 'Fig05_counts_vs_rates: csv'
+  bytes: 3254
+  sha256: bb6c104f6b42d45ef4cf91050899dec50e2a10d39fb7835d1e89f262ab16dcd5
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig06_cluster_validation.png
+  description: 'Fig06_cluster_validation: png'
+  bytes: 614765
+  sha256: 90cc6c76a20512f0a07e324c6df437656167956787b843ca64cca413da19a13a
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig06_cluster_validation.pdf
+  description: 'Fig06_cluster_validation: pdf'
+  bytes: 32054
+  sha256: 2fb87522736f9c26237ee57c55d5a25baa3b0625c0ca112bb9abbf6c3a6fdf8b
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig06_cluster_validation_data.csv
+  description: 'Fig06_cluster_validation: csv'
+  bytes: 1562
+  sha256: 5d014b138ea5de62bb3f8370cc1b794c0f76a2dd7271b10989822e04296779c4
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig07_stability.png
+  description: 'Fig07_stability: png'
+  bytes: 458604
+  sha256: e65989fd5f3433dce7864747f4d03fd9217fd6ce0b44c7e746ad290714430642
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig07_stability.pdf
+  description: 'Fig07_stability: pdf'
+  bytes: 28296
+  sha256: 99a08983bd9c64aa79eca52127f22135a020f4454cc5029eff3f1f2174b11603
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig07_stability_data.csv
+  description: 'Fig07_stability: csv'
+  bytes: 1227
+  sha256: f941c27c7da1bf2bcf4a2a930b9ce896fd066548eb3bdbd3ec13505091351380
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig08_forecast_national.png
+  description: 'Fig08_forecast_national: png'
+  bytes: 355200
+  sha256: 266a5006397b5396792c94dcbed7a3fe732eb8be0de129cd48144bcfa31fc00e
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig08_forecast_national.pdf
+  description: 'Fig08_forecast_national: pdf'
+  bytes: 16329
+  sha256: 7e001ac9d50a272b62092bf2a5d922fddf37fedf6db3bde4b79d36413fda9c76
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig08_forecast_national_data.csv
+  description: 'Fig08_forecast_national: csv'
+  bytes: 2490
+  sha256: 96c91ca102cd8d8b2cc73840bd44fcaa1d09753bad9f3d051e82cc77db1818ec
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig09_forecast_matrix.png
+  description: 'Fig09_forecast_matrix: png'
+  bytes: 331999
+  sha256: 0c34b4177323f6d82c8a37341683436f0e50c2d13d49d4a5ead44e20d048209b
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig09_forecast_matrix.pdf
+  description: 'Fig09_forecast_matrix: pdf'
+  bytes: 24473
+  sha256: 4a9213008e75dab6bd455b81495a230e9ccc26ad6461b769b11624090702e0af
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig09_forecast_matrix_data.csv
+  description: 'Fig09_forecast_matrix: csv'
+  bytes: 9515
+  sha256: 54eac4ecac6d54a277b8a60c0e87a887b42f7d01a4eb36c161fd22f40575a560
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig10_uncertainty.png
+  description: 'Fig10_uncertainty: png'
+  bytes: 329308
+  sha256: 3a4656758eef5320ed9e305d46e12c8c950fee039e420becc5818978adeb42b1
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig10_uncertainty.pdf
+  description: 'Fig10_uncertainty: pdf'
+  bytes: 24758
+  sha256: 580503e55a21409414c2647401d1c63f7d7c75d7d8623bcd37e8abe4a8ed0677
+- stage: 16_figures
+  path: steps/16_figures/figures/Fig10_uncertainty_data.csv
+  description: 'Fig10_uncertainty: csv'
+  bytes: 1673
+  sha256: 668ace641c66e2cdd68b21b309579b88fd0182a3e7a285589530085b782a6471
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS01_seasonality.png
+  description: 'FigS01_seasonality: png'
+  bytes: 308271
+  sha256: ff7fc5eb9e3d894f314b806100fa3c06b7b47024143fb2d162458634e98de616
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS01_seasonality.pdf
+  description: 'FigS01_seasonality: pdf'
+  bytes: 18075
+  sha256: 7182e8f29daf909dc5fc87e1cd4ef676967178f0aff8dea4cb38caeea0e2f78d
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS01_seasonality_data.csv
+  description: 'FigS01_seasonality: csv'
+  bytes: 3319
+  sha256: 32d87f55080c40cea3749c7aa3972e179519fe3b5f5a4a00a623ad262e212679
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS02_load_distribution.png
+  description: 'FigS02_load_distribution: png'
+  bytes: 128705
+  sha256: 41a33bd7d9fa49f4d862fbe2445c7974f248f9d827e1ac8ad3281aa0d273b913
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS02_load_distribution.pdf
+  description: 'FigS02_load_distribution: pdf'
+  bytes: 19309
+  sha256: ab215b76c8d5ace90208c0fd479ee98fcec370c3cd0fe535dc0084288e968cb7
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS02_load_distribution_data.csv
+  description: 'FigS02_load_distribution: csv'
+  bytes: 154838
+  sha256: 5606f9e05e25927d6eb7282292aa273239fcd85dbb5c4c64bb84c46f5bbbaae0
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS03_pca.png
+  description: 'FigS03_pca: png'
+  bytes: 225869
+  sha256: 001d2fc37a511c8cd5a9266ebff25035911c9d9303fd643588bed3077a567d69
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS03_pca.pdf
+  description: 'FigS03_pca: pdf'
+  bytes: 21251
+  sha256: b128c20a955f3e26e91c5da68932c669eef947f1c8d2a0152574ffb208597077
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS03_pca_data.csv
+  description: 'FigS03_pca: csv'
+  bytes: 422
+  sha256: ad719477cafab1ce56a648b9efb4df7c8916fe9fe0b53b843002b082d42e35ae
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS04_algorithm_metrics.png
+  description: 'FigS04_algorithm_metrics: png'
+  bytes: 186523
+  sha256: 32da88668f5d065ee22ca23053ad940b40fefe4ea6b6b194830513432d986b67
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS04_algorithm_metrics.pdf
+  description: 'FigS04_algorithm_metrics: pdf'
+  bytes: 27409
+  sha256: e91c671eaa77fed08f85fb36992ec8e83b081df814fb89dad850a8944ce932e6
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS04_algorithm_metrics_data.csv
+  description: 'FigS04_algorithm_metrics: csv'
+  bytes: 1562
+  sha256: 5d014b138ea5de62bb3f8370cc1b794c0f76a2dd7271b10989822e04296779c4
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS05_k_selection.png
+  description: 'FigS05_k_selection: png'
+  bytes: 263315
+  sha256: f94a5b0a67b8cb06cbd527270652b743fdd7a94979ec7f9f095913af39b1f60b
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS05_k_selection.pdf
+  description: 'FigS05_k_selection: pdf'
+  bytes: 20924
+  sha256: 69000ba47ae78aeb0d641cf4eaf81f7bd00155a04e14492b80ee67fd2cda4d5d
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS05_k_selection_data.csv
+  description: 'FigS05_k_selection: csv'
+  bytes: 1031
+  sha256: b360898ff0a9bcf76ad8c6874fb279cec6f8820a1032152ca76841e8929cba4e
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS06_partition.png
+  description: 'FigS06_partition: png'
+  bytes: 770734
+  sha256: acd2f6cc1c09cec47ebf78f7125181c22ac09eb133eca86c0f740213ab98d13a
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS06_partition.pdf
+  description: 'FigS06_partition: pdf'
+  bytes: 46503
+  sha256: 77ad4d7a00e88579db32a1078f525c67645b0d5a62a37a71b77f920e4e48b7cb
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS06_partition_data.csv
+  description: 'FigS06_partition: csv'
+  bytes: 261011
+  sha256: 42a5e29089143c12464462f81778a5e7b473ef508f6ea89158459874551c0edf
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS07_null_models.png
+  description: 'FigS07_null_models: png'
+  bytes: 170151
+  sha256: 70b2431cc0bf0738f0ba74e4f1ea2fa5d25b57e409b4099d8fd68a4df452c411
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS07_null_models.pdf
+  description: 'FigS07_null_models: pdf'
+  bytes: 22027
+  sha256: 44a5e265cca035790758d07f5c6743466af14b8b16233a776ca0fd8e7ed0624b
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS07_null_models_data.csv
+  description: 'FigS07_null_models: csv'
+  bytes: 33742
+  sha256: ba12d42a214607eac669f2ca146e31318c1fc346a3903c5516c1e191a2296098
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS08_high_share.png
+  description: 'FigS08_high_share: png'
+  bytes: 569476
+  sha256: 674210277f7b6183203f038a69f0429eda5d26ee9c24abe6823e100f482281fc
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS08_high_share.pdf
+  description: 'FigS08_high_share: pdf'
+  bytes: 23106
+  sha256: 84c76833f79820d8d752ccda17aaf508e979d6922586fe400fd33d23017057ca
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS08_high_share_data.csv
+  description: 'FigS08_high_share: csv'
+  bytes: 9207
+  sha256: e309911da3bc2477416081bfb1f07953f992f52e063d2cd319d154a9ffa62789
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS09_explainability.png
+  description: 'FigS09_explainability: png'
+  bytes: 150494
+  sha256: a1d8bd41c409271f5f41549bc00fef1a0fefc7eb98e27256eb8012ba5149f31f
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS09_explainability.pdf
+  description: 'FigS09_explainability: pdf'
+  bytes: 13317
+  sha256: ac7172e8b15a5f32dab82ad33180cc27a9bc51a6d054e8ac281a599155dadc9d
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS09_explainability_data.csv
+  description: 'FigS09_explainability: csv'
+  bytes: 621
+  sha256: 919b0a63e2be66e7b88bc4d23f8ca11952c8fe3be0c1e5aa730ea3a2e0a7d901
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS10_moran.png
+  description: 'FigS10_moran: png'
+  bytes: 301328
+  sha256: e9308c287742749297134883fb8aadd658556c5db812f86b0fade53b2c16b20e
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS10_moran.pdf
+  description: 'FigS10_moran: pdf'
+  bytes: 67675
+  sha256: 9f1f5b29fc56dddc4ceb156566a7bb55efe6f4fc53adf870a66a8ab6a83e15c5
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS10_moran_data.csv
+  description: 'FigS10_moran: csv'
+  bytes: 3418
+  sha256: b2a0aabdc1f81691953d6cc29de2b1d24976b00c1f1bdeb9a6c687d9b28416e3
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS11_equity.png
+  description: 'FigS11_equity: png'
+  bytes: 404231
+  sha256: b490bca273a76776826c7489cd1201e674cbb883b3e49b3499fccf3944873b0b
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS11_equity.pdf
+  description: 'FigS11_equity: pdf'
+  bytes: 23843
+  sha256: 45f905cc84ed1c5fcbd4aa11aa627a07976c27f80dcb7154e1b791296aabfeec
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS11_equity_data.csv
+  description: 'FigS11_equity: csv'
+  bytes: 1738
+  sha256: 94f3e5c2ce8e7cae5159fde26c3139073cf906151f5f2cd0e81d4e34ddb5acbd
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS12_forecast_tests.png
+  description: 'FigS12_forecast_tests: png'
+  bytes: 670581
+  sha256: 8671cfb012dcae9ee8088388bd919aa1b08e61d44448f8c6d099e7a8f53a0676
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS12_forecast_tests.pdf
+  description: 'FigS12_forecast_tests: pdf'
+  bytes: 23300
+  sha256: b76955a4e32d45d0dd075f53ccc5244b3ff0f029f0381394fd582fa398ef2425
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS12_forecast_tests_data.csv
+  description: 'FigS12_forecast_tests: csv'
+  bytes: 9515
+  sha256: 54eac4ecac6d54a277b8a60c0e87a887b42f7d01a4eb36c161fd22f40575a560
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS13_errors_by_department.png
+  description: 'FigS13_errors_by_department: png'
+  bytes: 290685
+  sha256: 0444f68837f6afc24d5cf10be7591b22ed369a421af85ae2270e700b3bb562b0
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS13_errors_by_department.pdf
+  description: 'FigS13_errors_by_department: pdf'
+  bytes: 16335
+  sha256: 1bf8ba0c6cc22425daa73399fc5c765c4140e0ebd0dc934a48967342dc7d2dba
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS13_errors_by_department_data.csv
+  description: 'FigS13_errors_by_department: csv'
+  bytes: 1855
+  sha256: cc2eb5e1620e39fa96237262464dd396ce39c1a086244a27caa6c40693f52d12
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS14_legacy_protocol.png
+  description: 'FigS14_legacy_protocol: png'
+  bytes: 152828
+  sha256: 685670810acb15e218bfd2fe9b76e270b2f3d4565044bcc1dc50d38ee3b31695
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS14_legacy_protocol.pdf
+  description: 'FigS14_legacy_protocol: pdf'
+  bytes: 13766
+  sha256: fc3e440f46d5b167d6c4f5f5173c66010cd300631b2cb3f603138cdc058eac34
+- stage: 16_figures
+  path: steps/16_figures/figures/FigS14_legacy_protocol_data.csv
+  description: 'FigS14_legacy_protocol: csv'
+  bytes: 1239
+  sha256: 99255a1feaa3b92ae106f13777214810c0de9e306fcde2c8c4dcf9ee7c4cfd17
+- stage: 16_figures
+  path: steps/16_figures/figure_index.csv
+  description: every figure with role, caption, research sub-question, layout check and files
+  bytes: 13509
+  sha256: cb61a4f83d4e1682f2de75fb3fa18ec6061acd15616ac6de346b28c7db486f89
+  rows: 24
+  columns:
+  - figure
+  - role
+  - rq
+  - caption
+  - layout_issues
+  - files
+- stage: 16_figures
+  path: steps/16_figures/captions.yaml
+  description: figure captions
+  bytes: 9667
+  sha256: e9ddbe80f6c84168f754f3c9d8b6fb2d70b906a951f8072051138e0b1a5610cc
+- stage: 16_figures
+  path: steps/16_figures/figure_text.csv
+  description: every string drawn in every figure (spelling review)
+  bytes: 29485
+  sha256: dcabf4e316c7fbdbeba58571541745e83f9e54a024dd7e0a015d9b5dc8803966
+  rows: 1051
+  columns:
+  - figure
+  - text
+- stage: 16_figures
+  path: steps/16_figures/figures_with_captions.pdf
+  description: all figures with their captions, one A4 page each (review)
+  bytes: 2359725
+  sha256: 7ba5d2b18a533428727604ecf33d873ea4d7e32df599c39b83093c757410d59c
+rag_files:
+- rag/rq_answers.yaml
+- rag/final_answer.yaml
+- rag/claims.yaml
+- rag/index.json
+- rag/pipeline.json
+- rag/glossary.yaml
+- rag/REPORT.md
+- rag/actualizacion_manuscrito_ES.txt
+- rag/revision_status.json
+- rag/tabla_actualizacion_manuscrito.csv

@@ -1,0 +1,239 @@
+paper: c25-2026
+generated_utc: '2026-11-30T01:41:14+00:00'
+mode: full
+modes_of_inputs:
+- full
+title_en: Territorial stratification and monthly forecasting of registered cases of violence against women
+  and family-group members in Peru
+title_es: Estratificación territorial y pronóstico mensual de casos registrados de violencia contra la
+  mujer e integrantes del grupo familiar en Perú
+rate_meaning: registered cases per 100,000 inhabitants (not a percentage of victims, not unique persons)
+research_question: How stable and interpretable are the territorial priorities derived from clustering
+  the load of registered cases of violence against women and family-group members in Peru (2018-2025),
+  once population size and changes in administrative recording are taken into account; and to what extent
+  do machine-learning models improve monthly forecasts, and the coverage of their prediction intervals,
+  relative to simple reference methods evaluated on the same observations?
+research_question_es: ¿Qué tan estables e interpretables son las prioridades territoriales derivadas del
+  agrupamiento de la carga de casos registrados de violencia contra la mujer e integrantes del grupo familiar
+  en Perú (2018-2025), considerando el tamaño poblacional y los cambios en el registro administrativo,
+  y en qué medida los modelos de aprendizaje automático mejoran el pronóstico mensual y la cobertura de
+  sus intervalos frente a métodos simples de referencia evaluados sobre las mismas observaciones?
+research_question_plain_es: ¿Podemos identificar qué territorios presentan mayor carga de casos registrados
+  de violencia contra la mujer e integrantes del grupo familiar, comprobar que esa clasificación sea consistente
+  y anticipar los registros futuros mejor que con una regla sencilla, indicando qué tan confiables son
+  las estimaciones?
+decision_rule: supported = Holm-adjusted p < 0.05 with the claimed sign; contradicted = Holm p < 0.05
+  with the opposite sign; not_detected = otherwise, with interval and MDE, never equivalence; descriptive
+  = no test; incomplete = an input (the population denominator) is missing.
+claims:
+- id: RQ0-01
+  rq: RQ0
+  statement: 'Official file verified: 194,425 rows, period 2018-01..2026-03, SHA-256 pinned, 2,538,277
+    registered cases 2018-2025 and 71,901 in 2026; checks failed: none.'
+  status: descriptive
+  source: steps/01_data_qc/data_quality.json
+- id: RQ0-02
+  rq: RQ0
+  statement: 'A row is a district x month x type aggregate; CANTIDAD counts registered cases, not persons
+    or distinct women; the source covers women and family-group members (Law 30364) and has no sex or
+    age of the victim; year and month are those of the act. Official data dictionary: https://www.datosabiertos.gob.pe/dataset/violencia-contra-la-mujer-e-integrantes-del-grupo-familiar-enero-2025.'
+  status: descriptive
+  source: steps/01_data_qc/data_dictionary.yaml
+- id: RQ0-03
+  rq: RQ0
+  statement: 'Cell states: {''observed'': 10670, ''zero'': 5230, ''not_recorded'': 3880, ''residual'':
+    20}; discontinued types: {''MALTRATO SIN LESION'': ''2019-08'', ''VIOLENCIA FISICA Y PSICOLOGICA'':
+    ''2019-12''}.'
+  status: descriptive
+  source: steps/02_population_rates/modality_states.csv
+- id: RQ0-04
+  rq: RQ0
+  statement: 'Denominator: primary = total population; rates complete: True. Clustering basis of this
+    run: rates.'
+  status: descriptive
+  source: steps/02_population_rates/denominator_status.json
+- id: RQ1-01
+  rq: RQ1
+  statement: 'Counts vs rates priority lists: mean yearly Jaccard 0.364; 2025 changes {''AYACUCHO'': ''rates_only'',
+    ''CUSCO'': ''counts_only'', ''HUANCAVELICA'': ''counts_only'', ''LIMA'': ''counts_only'', ''MADRE
+    DE DIOS'': ''rates_only'', ''TUMBES'': ''rates_only''}.'
+  status: descriptive
+  source: steps/08_recording_intensity/population_comparison.csv
+- id: RQ2-01
+  rq: RQ2
+  statement: Partition exceeds the column-permutation null by 0.158 silhouette (Holm p = 0.0100).
+  status: supported
+  source: steps/06_partition_validation/null_tests.csv
+- id: RQ2-02
+  rq: RQ2
+  statement: 'kmeans: k = 2, silhouette 0.292 / 0.363 / 0.344 (2018-2023 / 2024 / 2025), noise in 2025
+    0.0 %.'
+  status: descriptive
+  source: steps/05_cluster_competition/comparison.csv
+- id: RQ2-03
+  rq: RQ2
+  statement: 'quantile: k = 2, silhouette 0.244 / 0.325 / 0.314 (2018-2023 / 2024 / 2025), noise in 2025
+    0.0 %.'
+  status: descriptive
+  source: steps/05_cluster_competition/comparison.csv
+- id: RQ2-04
+  rq: RQ2
+  statement: 'gmm: k = 20, silhouette 0.015 / 0.088 / 0.117 (2018-2023 / 2024 / 2025), noise in 2025 0.0
+    %.'
+  status: descriptive
+  source: steps/05_cluster_competition/comparison.csv
+- id: RQ2-05
+  rq: RQ2
+  statement: 'ward: k = 2, silhouette 0.268 / 0.327 / 0.303 (2018-2023 / 2024 / 2025), noise in 2025 0.0
+    %.'
+  status: descriptive
+  source: steps/05_cluster_competition/comparison.csv
+- id: RQ2-06
+  rq: RQ2
+  statement: 'dbscan: k = 2, silhouette 0.427 / 0.415 / 0.391 (2018-2023 / 2024 / 2025), noise in 2025
+    0.9 %.'
+  status: descriptive
+  source: steps/05_cluster_competition/comparison.csv
+- id: RQ2-07
+  rq: RQ2
+  statement: 'kprototypes: k = 5, silhouette 0.204 / 0.279 / 0.273 (2018-2023 / 2024 / 2025), noise in
+    2025 0.0 %.'
+  status: descriptive
+  source: steps/05_cluster_competition/comparison.csv
+- id: RQ2-08
+  rq: RQ2
+  statement: K-Means seeds ARI 0.998; annual refits ARI 0.855; K-Means vs quantile classification ARI
+    0.705 (lists Jaccard 0.550).
+  status: descriptive
+  source: steps/08_recording_intensity/quantile_vs_kmeans.csv
+- id: RQ2-09
+  rq: RQ2
+  statement: 'Top-6 priority lists change between consecutive years (mean Jaccard 0.467); departments
+    in the list every fit year: 1; in >= 90 % of 2025 bootstrap lists: [''MOQUEGUA''].'
+  status: descriptive
+  source: steps/07_temporal_stability/priority_by_year.csv
+- id: RQ3-01
+  rq: RQ3
+  statement: 'Types retired from the records: {''MALTRATO SIN LESION'': ''2019-08'', ''VIOLENCIA FISICA
+    Y PSICOLOGICA'': ''2019-12''}; 16 residual cases after retirement.'
+  status: descriptive
+  source: steps/02_population_rates/modality_states.csv
+- id: RQ3-02
+  rq: RQ3
+  statement: High-group share changes 18.1 pp with all types and 22.4 pp with only the types recorded
+    every year; cases of those types change 136.9 % over the same span, largely by absorbing the retired
+    category.
+  status: descriptive
+  source: steps/07_temporal_stability/composition_drift.csv
+- id: RQ3-03
+  rq: RQ3
+  statement: 'Without NUM_REGISTROS: 2025 ARI 0.956, priority Jaccard 1.000 (bootstrap mean 0.924).'
+  status: descriptive
+  source: steps/08_recording_intensity/control_no_records.json
+- id: RQ4-01
+  rq: RQ4
+  statement: 'Surrogate trained on the real K-Means labels: fidelity 99.96 % (fit), 99.59 % (2024), 98.12
+    % (2025).'
+  status: descriptive
+  source: steps/09_explainability/surrogate_fidelity.json
+- id: RQ4-02
+  rq: RQ4
+  statement: 'Top driver: TASA_100K; largest centroid separation: TASA_100K; most disruptive removal:
+    without TASA_MAX; Spearman SHAP-permutation 0.913.'
+  status: descriptive
+  source: steps/09_explainability/importance_consensus.csv
+- id: RQ4-03
+  rq: RQ4
+  statement: 'Cramér''s V between the high group and type: 0.923; with department: 0.261 (2025).'
+  status: descriptive
+  source: steps/11_equity/equity_tests.csv
+- id: RQ5-01
+  rq: RQ5
+  statement: 'departmental loads are spatially autocorrelated: effect 0.2301, Holm p = 0.0397.'
+  status: supported
+  source: steps/14_statistical_inference/claims_tests.csv
+- id: RQ5-02
+  rq: RQ5
+  statement: 'REGION adds information beyond the load: effect 0.0929, Holm p = n/a.'
+  status: descriptive
+  source: steps/14_statistical_inference/claims_tests.csv
+- id: RQ5-03
+  rq: RQ5
+  statement: 'MODALIDAD adds information beyond the load: effect 0.0288, Holm p = n/a.'
+  status: descriptive
+  source: steps/14_statistical_inference/claims_tests.csv
+- id: RQ6-01
+  rq: RQ6
+  statement: 'one month ahead, 2025: 8 of 20 learner-reference comparisons favour the learner and 1 favour
+    the reference after Holm; learners beat the same-month-last-year rule in 3 of 5 comparisons and the
+    12-month mean in 0 of 5.'
+  status: supported
+  source: steps/14_statistical_inference/forecast_tests.csv
+- id: RQ6-02
+  rq: RQ6
+  statement: 'horizons 1-12 jointly from Dec 2024: 3 of 20 learner-reference comparisons favour the learner
+    and 0 favour the reference after Holm; learners beat the same-month-last-year rule in 0 of 5 comparisons
+    and the 12-month mean in 0 of 5.'
+  status: supported
+  source: steps/14_statistical_inference/forecast_tests.csv
+- id: RQ6-03
+  rq: RQ6
+  statement: 'Information audit: no feature reads the month forecast or later (check FC-04); every method
+    is scored on the same cells (FC-03).'
+  status: supported
+  source: steps/12_forecast_models/info_audit.csv
+- id: RQ6-04
+  rq: RQ6
+  statement: 'Best learner / best reference MAE ratio: 1.040 (one month, 2025), 0.896 (12 months from
+    Dec 2024); learners win in 3 departments (one month, 2025).'
+  status: descriptive
+  source: steps/12_forecast_models/metrics_by_group.csv
+- id: RQ6-05
+  rq: RQ6
+  statement: 'Manuscript protocol replicated: 3-month mean MAE 22.01 vs XGBoost without lags 37.16: the
+    gap reflects unequal information.'
+  status: descriptive
+  source: steps/12_forecast_models/legacy_protocol_metrics.csv
+- id: RQ7-01
+  rq: RQ7
+  statement: 'Cell intervals (method selected on 2023, refit 2021-2023, calibrated 2024, evaluated 2025):
+    coverage 95.4 % constant width, 95.0 % scaled width; coverage range across cell sizes 13.7 pp and
+    13.3 pp.'
+  status: descriptive
+  source: steps/13_forecast_uncertainty/conformal_cells.csv
+- id: RQ7-02
+  rq: RQ7
+  statement: 'Annual eligible subtotals (2023, 2024, 2025): observed inside the block interval in 0/3
+    years and inside the independent-cells interval in 0/3.'
+  status: descriptive
+  source: steps/13_forecast_uncertainty/annual_coverage.csv
+- id: RQ7-03
+  rq: RQ7
+  statement: 'Retrospective Dec 2025 simulation for Jan-Mar 2026: total error 21.4 % for the operational
+    method (seasonal_moving_average_3, chosen before the reserved calibration year); lowest cell error:
+    ridge.'
+  status: descriptive
+  source: steps/13_forecast_uncertainty/nowcast_check.csv
+- id: RQ7-04
+  rq: RQ7
+  statement: '2026 (retrospective Mar 2026 simulation; full observed months plus eligible future pairs):
+    sum 311,718, bias-corrected 282,719, nominal 95 % block range, without a coverage guarantee, 279,090-290,967
+    (seasonal_moving_average_3).'
+  status: descriptive
+  source: steps/13_forecast_uncertainty/annual_interval.json
+- id: RQ7-05
+  rq: RQ7
+  statement: 'The 2026 total depends on the method: 252,911 to 311,718 across the nine methods (21.4 %
+    of the median).'
+  status: descriptive
+  source: steps/13_forecast_uncertainty/annual_interval.json
+- id: RQ8-01
+  rq: RQ8
+  statement: 'Manuscript numbers: 17 reproduced, 16 discrepant, 0 not computed (of 33).'
+  status: descriptive
+  source: steps/15_manuscript_audit/manuscript_vs_pipeline.csv
+- id: RQ8-02
+  rq: RQ8
+  statement: 17 statements contradict each other or the source.
+  status: descriptive
+  source: steps/15_manuscript_audit/internal_inconsistencies.yaml

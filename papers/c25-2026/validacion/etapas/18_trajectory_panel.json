@@ -1,0 +1,195 @@
+{
+  "stage": "18_trajectory_panel",
+  "title": "Departmental monthly series (rates per 100,000), audit of units, states and denominators, reproduction of the exploratory diagnostic",
+  "rq": [
+    "DQ0"
+  ],
+  "status": "ok",
+  "mode": "smoke",
+  "results_version": 2,
+  "started": "2026-11-26T22:11:33-05:00",
+  "finished": "2026-11-26T22:11:34-05:00",
+  "elapsed_s": 1.2,
+  "depends_on": [
+    {
+      "stage": "02_population_rates",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:01:18-05:00",
+      "results_version": 5
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/02_population_rates/panel_states.parquet",
+      "bytes": 179144,
+      "sha256": "c9ce6f7393dfb61fbe3e417b19c873967f93bb15833241db4be1696003404769"
+    }
+  ],
+  "declared_outputs": [
+    "steps/18_trajectory_panel/series.parquet",
+    "steps/18_trajectory_panel/type_series.parquet",
+    "steps/18_trajectory_panel/audit.yaml",
+    "steps/18_trajectory_panel/diagnostic_reproduction.json"
+  ],
+  "steps": [
+    {
+      "step": "series",
+      "seconds": 0.097,
+      "status": "ok"
+    },
+    {
+      "step": "checks",
+      "seconds": 0.009,
+      "status": "ok"
+    },
+    {
+      "step": "audit",
+      "seconds": 0.011,
+      "status": "ok"
+    },
+    {
+      "step": "exploratory diagnostic",
+      "seconds": 1.078,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "items": [
+      {
+        "codigo": "TJ-01",
+        "test": "25 territorial units, Lima unified and Callao separate",
+        "estado": "PASA",
+        "detalle": "25 units"
+      },
+      {
+        "codigo": "TJ-02",
+        "test": "one row per department and month",
+        "estado": "PASA",
+        "detalle": "0 duplicates"
+      },
+      {
+        "codigo": "TJ-03",
+        "test": "rate = cases / population x 100,000",
+        "estado": "PASA",
+        "detalle": "max abs error 0.00e+00"
+      },
+      {
+        "codigo": "TJ-04",
+        "test": "96 months (2018-01 to 2025-12) for every department",
+        "estado": "PASA",
+        "detalle": "min 96, max 96"
+      },
+      {
+        "codigo": "TJ-05",
+        "test": "2026 is partial and excluded from every series",
+        "estado": "PASA",
+        "detalle": "3 months of 2026 in the panel, none used"
+      },
+      {
+        "codigo": "TJ-06",
+        "test": "department totals conserve the cases of the recorded cells",
+        "estado": "PASA",
+        "detalle": "2,538,256 cases"
+      },
+      {
+        "codigo": "TJ-07",
+        "test": "population constant within a year and equal to population_total.csv",
+        "estado": "PASA",
+        "detalle": "0 department-years without a match"
+      }
+    ]
+  },
+  "key_results": [
+    {
+      "key": "departments",
+      "value": 25,
+      "unit": "units",
+      "description": "territorial units",
+      "source": "steps/18_trajectory_panel/series.parquet"
+    },
+    {
+      "key": "months",
+      "value": 96,
+      "unit": "months",
+      "description": "complete months used (2018-2025)",
+      "source": "steps/18_trajectory_panel/series.parquet"
+    },
+    {
+      "key": "diagnostic_reproduced",
+      "value": true,
+      "unit": "",
+      "description": "exploratory diagnostic reproduced to 3 decimals",
+      "source": "steps/18_trajectory_panel/diagnostic_reproduction.json"
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/18_trajectory_panel/series.parquet",
+      "description": "department x month: cases, population, rate per 100,000, y = log1p(rate); variant cases (inferred zeros imputed from the past, residual types included, psychological + physical only)",
+      "bytes": 115145,
+      "sha256": "0d36cfc0678f574bcc4f54e1eae6a1a3e21cc1db8b6dfd4b9687ff239244ecdb",
+      "rows": 2400,
+      "columns": [
+        "REGION",
+        "DATE",
+        "cases",
+        "pop",
+        "rate",
+        "value",
+        "y",
+        "cases_impute_past",
+        "cases_with_residual",
+        "cases_psych_phys"
+      ]
+    },
+    {
+      "path": "steps/18_trajectory_panel/type_series.parquet",
+      "description": "department x type x month (recorded cells only)",
+      "bytes": 107332,
+      "sha256": "81e7e9cc7df595236d9606b2e90a5546d0a4a781054af360e4ce4ea9477d0732",
+      "rows": 15450,
+      "columns": [
+        "REGION",
+        "MODALIDAD",
+        "DATE",
+        "cases",
+        "pop",
+        "rate"
+      ]
+    },
+    {
+      "path": "steps/18_trajectory_panel/audit.yaml",
+      "description": "units, period, states, denominators and leakage audit of the extension",
+      "bytes": 3503,
+      "sha256": "157e8e2210fb7118a1fe52eb163541fa1176e746e721661e010dc88c4f6aef3c"
+    },
+    {
+      "path": "steps/18_trajectory_panel/diagnostic_reproduction.json",
+      "description": "reproduction of the exploratory diagnostic (not evidence)",
+      "bytes": 1562,
+      "sha256": "63e5a9222cf0ea2a0c4d7ad4be54de01b6db6764aba0fc88497f5679ce30b1da"
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 16,
+    "colab": false,
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "statsmodels": null,
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "error": null
+}

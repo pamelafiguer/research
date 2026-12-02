@@ -1,0 +1,174 @@
+{
+  "stage": "15_manuscript_audit",
+  "title": "Manuscript numbers against pipeline results, and internal contradictions",
+  "rq": [
+    "RQ8"
+  ],
+  "status": "ok",
+  "mode": "full",
+  "results_version": 4,
+  "started": "2026-11-30T01:39:45+00:00",
+  "finished": "2026-11-30T01:39:45+00:00",
+  "elapsed_s": 0.3,
+  "depends_on": [
+    {
+      "stage": "03_descriptives",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:19:47+00:00",
+      "results_version": 4
+    },
+    {
+      "stage": "06_partition_validation",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:35:03+00:00",
+      "results_version": 4
+    },
+    {
+      "stage": "07_temporal_stability",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:35:28+00:00",
+      "results_version": 4
+    },
+    {
+      "stage": "08_recording_intensity",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:35:38+00:00",
+      "results_version": 4
+    },
+    {
+      "stage": "09_explainability",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:36:05+00:00",
+      "results_version": 4
+    },
+    {
+      "stage": "10_spatial",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:36:16+00:00",
+      "results_version": 4
+    },
+    {
+      "stage": "11_equity",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:36:18+00:00",
+      "results_version": 4
+    },
+    {
+      "stage": "13_forecast_uncertainty",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:38:51+00:00",
+      "results_version": 4
+    }
+  ],
+  "inputs": [],
+  "declared_outputs": [
+    "steps/15_manuscript_audit/manuscript_vs_pipeline.csv",
+    "steps/15_manuscript_audit/internal_inconsistencies.yaml"
+  ],
+  "steps": [
+    {
+      "step": "compare",
+      "seconds": 0.152,
+      "status": "ok"
+    },
+    {
+      "step": "contradictions",
+      "seconds": 0.026,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "items": []
+  },
+  "key_results": [
+    {
+      "key": "manuscript_reproduced",
+      "value": 17,
+      "unit": "numbers",
+      "description": "manuscript numbers reproduced",
+      "source": "steps/15_manuscript_audit/manuscript_vs_pipeline.csv",
+      "total": 33
+    },
+    {
+      "key": "manuscript_discrepant",
+      "value": 16,
+      "unit": "numbers",
+      "description": "manuscript numbers discrepant",
+      "source": "steps/15_manuscript_audit/manuscript_vs_pipeline.csv",
+      "total": 33
+    },
+    {
+      "key": "manuscript_not_computed",
+      "value": 0,
+      "unit": "numbers",
+      "description": "manuscript numbers not computed",
+      "source": "steps/15_manuscript_audit/manuscript_vs_pipeline.csv",
+      "total": 33
+    },
+    {
+      "key": "manuscript_contradictions",
+      "value": 17,
+      "unit": "items",
+      "description": "internal contradictions listed",
+      "source": "steps/15_manuscript_audit/internal_inconsistencies.yaml"
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/15_manuscript_audit/manuscript_vs_pipeline.csv",
+      "description": "each manuscript number next to the pipeline value that should reproduce it",
+      "bytes": 5398,
+      "sha256": "e882c1242cd0b76a2cf94dc89440ef56681339c9c6b108c8fd50fcbe66d42c20",
+      "rows": 33,
+      "columns": [
+        "id",
+        "section",
+        "quantity",
+        "manuscript",
+        "pipeline",
+        "difference",
+        "relative_difference",
+        "status",
+        "source",
+        "mode",
+        "pipeline_basis",
+        "comparability_note"
+      ]
+    },
+    {
+      "path": "steps/15_manuscript_audit/internal_inconsistencies.yaml",
+      "description": "contradictions inside the manuscript, with the sections involved",
+      "bytes": 4874,
+      "sha256": "0ba8fb7d4fbeae7b10cfe9f2e8f28aed7aaa3d1690afd175081750aa658dbe6d"
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "colab": true,
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "statsmodels": "0.15.0",
+    "matplotlib": "3.10.0",
+    "pyarrow": "23.0.1"
+  },
+  "error": null
+}

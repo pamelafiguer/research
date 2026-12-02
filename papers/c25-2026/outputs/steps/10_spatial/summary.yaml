@@ -1,0 +1,98 @@
+stage: 10_spatial
+title: Global Moran's I, LISA and Getis-Ord Gi* under k-nearest-neighbour weights
+rq:
+- RQ5
+status: ok
+mode: full
+results_version: 4
+started: '2026-11-30T01:36:07+00:00'
+finished: '2026-11-30T01:36:16+00:00'
+elapsed_s: 9.0
+depends_on:
+- stage: 04_features_split
+  status: ok
+  mode: full
+  finished: '2026-11-30T01:19:50+00:00'
+  results_version: 4
+inputs:
+- path: steps/04_features_split/features.parquet
+  bytes: 475654
+  sha256: 95f787a2247f43ddb8fb34f1bacd54cb82e935e64e37b383cbf6ec9f67e9152f
+declared_outputs:
+- steps/10_spatial/moran_global.csv
+- steps/10_spatial/local_indicators.csv
+steps:
+- step: global moran
+  seconds: 2.461
+  status: ok
+- step: local indicators
+  seconds: 6.43
+  status: ok
+checks:
+  passed: 0
+  failed: 0
+  skipped: 0
+  items: []
+key_results:
+- key: moran_I
+  value: 0.1884313135917477
+  unit: ''
+  description: global Moran's I, 2018-2023 mean load, k=4
+  source: steps/10_spatial/moran_global.csv
+  p: 0.0397
+- key: moran_p
+  value: 0.0397
+  unit: ''
+  description: permutation p-value of Moran's I
+  source: steps/10_spatial/moran_global.csv
+- key: moran_significant_any_k
+  value: true
+  unit: ''
+  description: significant for any k (2018-2023)
+  source: steps/10_spatial/moran_global.csv
+- key: lisa_hh_significant
+  value:
+  - CUSCO
+  unit: ''
+  description: departments with a significant high-high LISA
+  source: steps/10_spatial/local_indicators.csv
+- key: gi_hotspots
+  value:
+  - CUSCO
+  unit: ''
+  description: Gi* z > 1.96
+  source: steps/10_spatial/local_indicators.csv
+notes: []
+artifacts:
+- path: steps/10_spatial/moran_global.csv
+  description: global Moran's I by k and period with permutation p-values
+  bytes: 1169
+  sha256: 7b23868b560c9d4ee628e6efb323eaa1b1f0e09085004197a35ad512b1be3acf
+  rows: 11
+  columns:
+  - period
+  - k
+  - moran_I
+  - expected_I
+  - null_sd
+  - z_perm
+  - p_value
+  - permutations
+- path: steps/10_spatial/local_indicators.csv
+  description: LISA (conditional permutation) and Getis-Ord Gi* per department
+  bytes: 3464
+  sha256: c8d4f3f1a41052f50c768c6ceb91186e31741916f40c29181317e2dd50e2a529
+  rows: 25
+  columns:
+  - REGION
+  - load_mean
+  - z
+  - spatial_lag
+  - local_I
+  - p_local
+  - quadrant
+  - gi_star_z
+  - lat
+  - lon
+  - lisa_significant
+error: null

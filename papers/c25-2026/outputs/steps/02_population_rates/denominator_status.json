@@ -1,0 +1,24 @@
+{
+  "primary": "total",
+  "rates_available": true,
+  "files": {
+    "total": {
+      "path": "population_total.csv",
+      "present": true
+    },
+    "female": {
+      "path": "population_female.csv",
+      "present": false
+    },
+    "female_15plus": {
+      "path": "population_female_15plus.csv",
+      "present": false
+    }
+  },
+  "justification": "SIDPOL cases of violence against women and family-group members (Law 30364) include victims of any sex and age and the file has no sex or age of the victim; the reference population is therefore the whole population of the department (INEI projection at 30 June), as in MININTER's own rates per inhabitant.",
+  "scope": "women AND members of the family group (Law 30364); the file carries no sex or age of the victim, so no exclusively female subset can be separated",
+  "source": "INEI, \"Peru: Poblacion total proyectada al 30 de junio de cada ano, segun departamento, provincia y distrito, 2018-2025\" (https://www.gob.pe/institucion/inei/informes-publicaciones/6894980-peru-poblacion-total-proyectada-al-30-de-junio-de-cada-ano-segun-departamento-provincia-y-distrito-2018-2025)",
+  "sha256": "3b9bfa827940ed69e1bbacbfaa8f76a7d0c7ddb736ae9f9907abe5613bf9de0c",
+  "rate_meaning": "registered cases per 100,000 inhabitants (not a percentage of victims, not unique persons)",
+  "department_years_matched": 225
+}

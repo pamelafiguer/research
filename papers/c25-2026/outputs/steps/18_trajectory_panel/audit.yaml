@@ -1,0 +1,105 @@
+unit: department (24 departments with Lima as one unit, plus Callao) x calendar month
+departments:
+- AMAZONAS
+- ANCASH
+- APURIMAC
+- AREQUIPA
+- AYACUCHO
+- CAJAMARCA
+- CALLAO
+- CUSCO
+- HUANCAVELICA
+- HUANUCO
+- ICA
+- JUNIN
+- LA LIBERTAD
+- LAMBAYEQUE
+- LIMA
+- LORETO
+- MADRE DE DIOS
+- MOQUEGUA
+- PASCO
+- PIURA
+- PUNO
+- SAN MARTIN
+- TACNA
+- TUMBES
+- UCAYALI
+period_used: '2018-01 to 2025-12 (2026 partial: 3 months, never used)'
+series: y = log(1 + r), r = registered cases per 100,000 inhabitants in the month; department total of
+  the types recorded in that month (not_recorded and residual cells excluded; inferred zeros = 0)
+monthly_rate_range:
+  min: 6.033716798743431
+  median: 81.30464956505509
+  max: 286.518114503685
+units_of_distance: differences of log(1 + rate); with monthly rates of this size a gap of 0.10 means one
+  rate is about 10.5 % higher than the other; a relative increase of a distance is not an increase of
+  violence or of cases
+cell_states_2021_2025:
+  AMENAZA GRAVE:
+    not_recorded: 0
+    observed: 282
+    residual: 0
+    zero: 1218
+  COACCION GRAVE:
+    not_recorded: 0
+    observed: 181
+    residual: 0
+    zero: 1319
+  MALTRATO SIN LESION:
+    not_recorded: 1500
+    observed: 0
+    residual: 0
+    zero: 0
+  VIOLENCIA ECONOMICA O PATRIMONIAL:
+    not_recorded: 0
+    observed: 1436
+    residual: 0
+    zero: 64
+  VIOLENCIA FISICA:
+    not_recorded: 0
+    observed: 1500
+    residual: 0
+    zero: 0
+  VIOLENCIA FISICA Y PSICOLOGICA:
+    not_recorded: 1495
+    observed: 0
+    residual: 5
+    zero: 0
+  VIOLENCIA PSICOLOGICA:
+    not_recorded: 0
+    observed: 1500
+    residual: 0
+    zero: 0
+  VIOLENCIA SEXUAL:
+    not_recorded: 0
+    observed: 1104
+    residual: 0
+    zero: 396
+retired_types:
+  MALTRATO SIN LESION: 2019-08
+  VIOLENCIA FISICA Y PSICOLOGICA: 2019-12
+population:
+  source: 'INEI, "Peru: Poblacion total proyectada al 30 de junio de cada ano, segun departamento, provincia
+    y distrito, 2018-2025" (https://www.gob.pe/institucion/inei/informes-publicaciones/6894980-peru-poblacion-total-proyectada-al-30-de-junio-de-cada-ano-segun-departamento-provincia-y-distrito-2018-2025)'
+  denominator: total population projected at 30 June, one value per department-year
+  vintage_limitation: 'only the current vintage of the INEI projections is available, not the projections
+    published before each origin: every exercise is retrospective, not a reproduction of real-time operation'
+leakage_audit_of_earlier_stages:
+  04_features_split: 'scaling, PCA and TASA_MAX fitted on 2018-2023: not reused'
+  05_cluster_competition: 'partitions of department x month x type cells fitted on 2018-2023: not reused;
+    they are not trajectory clusters'
+  12_forecast_models: 'cell-level models and their hyperparameters fitted with 2018-2023 targets: not
+    reused; stage 21 refits every family at every origin'
+  02_population_rates: type states inferred only through 2020-12, before the evaluated origins; raw-future
+    perturbation tested in stage 02. Inferred dates, not official retirement dates. Earlier training history
+    is reconstructed with this frozen taxonomy, available at model fitting.
+type_coverage_2021_2025:
+  AMENAZA GRAVE: 0.812
+  COACCION GRAVE: 0.8793
+  MALTRATO SIN LESION: 0.0
+  VIOLENCIA ECONOMICA O PATRIMONIAL: 0.0427
+  VIOLENCIA FISICA: 0.0
+  VIOLENCIA FISICA Y PSICOLOGICA: 0.0
+  VIOLENCIA PSICOLOGICA: 0.0
+  VIOLENCIA SEXUAL: 0.264

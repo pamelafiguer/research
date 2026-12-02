@@ -1,0 +1,66 @@
+{
+  "methods": [
+    "seasonal_naive",
+    "mean_12m",
+    "mean_3m",
+    "ets",
+    "count_glm",
+    "lightgbm",
+    "chronos_bolt_small",
+    "chronos_2",
+    "chronos_2_grouped",
+    "chronos_2_cross",
+    "ens_equal",
+    "ens_select"
+  ],
+  "foundation_methods": [
+    "chronos_bolt_small",
+    "chronos_2",
+    "chronos_2_grouped",
+    "chronos_2_cross"
+  ],
+  "reconciliations": [
+    "base",
+    "bottom_up",
+    "ols",
+    "wls_structural",
+    "mint_shrink"
+  ],
+  "draws": 500,
+  "origins": [
+    "2023-12",
+    "2024-01",
+    "2024-02",
+    "2024-03",
+    "2024-04",
+    "2024-05",
+    "2024-06",
+    "2024-07",
+    "2024-08",
+    "2024-09",
+    "2024-10",
+    "2024-11",
+    "2024-12"
+  ],
+  "pool_paths": 12,
+  "block_months": 3,
+  "mint_covariance": "one-step residuals of every earlier origin",
+  "path_variants": {
+    "primary": "raw",
+    "sensitivity": "centred"
+  },
+  "base_incoherence_dept_vs_national": {
+    "chronos_2": 0.01985,
+    "chronos_2_cross": 0.01089,
+    "chronos_2_grouped": 0.01844,
+    "chronos_bolt_small": 0.0183,
+    "count_glm": 0.01178,
+    "ens_equal": 0.01172,
+    "ens_select": 0.0254,
+    "ets": 0.01852,
+    "lightgbm": 0.01661,
+    "mean_12m": 0.00842,
+    "mean_3m": 0.01224,
+    "seasonal_naive": 0.01302
+  }
+}

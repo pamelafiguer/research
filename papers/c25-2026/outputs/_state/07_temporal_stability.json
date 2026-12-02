@@ -1,0 +1,10 @@
+{
+  "stage": "07_temporal_stability",
+  "scheme": 3,
+  "key": "b26abf48d5d31f419c96a4254097acba4f2687f0ee1b2a750bf46526419b905b",
+  "mode": "full",
+  "results_version": 4,
+  "code_sha": "68f98443c826713419d93ce0789271ed5471244e3accef0b359f2e17b73e0dc7",
+  "elapsed_s": 25.75,
+  "finished": "2026-11-30T01:35:29+00:00"
+}

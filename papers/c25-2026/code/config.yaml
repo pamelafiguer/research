@@ -1,0 +1,275 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Jerremi Aron Chancan Labajos
+# papers/c25-2026/experiments/config.yaml
+#
+# Every number that decides a result of the c25-2026 pipeline lives here.
+# Stages read it through _common.CONFIG; it is hashed into every stage
+# fingerprint (colab.yaml shared_modules), so editing a value re-runs the
+# stages that follow.
+
+seed: 42
+drive_folder: paper-code/c25-2026
+
+data:
+  # Observation 1: the official file, January 2018 - March 2026, pinned by hash,
+  # period and totals. Stage 01 fails if any of them does not match.
+  csv: Base_datos_DenunciasViolenciaMujer_Marzo2026.csv
+  sha256: 9f63a08349aed3e7bbf33e8423fa9536ef0f86b79aacc4b308377717cc2748d5
+  period: {start: "2018-01", end: "2026-03"}
+  expected:
+    rows: 194425
+    cases_total: 2610178
+    cases_2018_2025: 2538277
+    cases_2026: 71901
+  encodings: [utf-8-sig, utf-8, latin1]
+  # Canonical name -> accepted header spellings (accents and case are folded).
+  columns:
+    MODALIDAD: [MODALIDAD, TIPO, TIPO_VIOLENCIA]
+    PROV_HECHO: [PROV_HECHO, PROVINCIA]
+    DIST_HECHO: [DIST_HECHO, DISTRITO]
+    UBIGEO_HECHO: [UBIGEO_HECHO, UBIGEO]
+    YEAR: [ANO, ANIO, YEAR, ANO_HECHO]
+    MONTH: [MES, MONTH, MES_HECHO]
+    DPTO_HECHO: [DPTO_HECHO, DEPARTAMENTO, DPTO, REGION]
+    CANTIDAD: [CANTIDAD, CASOS, N_CASOS, COUNT]
+  # Observation 4: one territorial definition for reports and population.
+  # Lima Metropolitana + Lima Region -> LIMA (INEI publishes one Lima);
+  # the file spells Callao "PROV. CONST. DEL CALLAO". Keys are accent-folded.
+  department_aliases:
+    LIMA METROPOLITANA: LIMA
+    REGION LIMA: LIMA
+    LIMA REGION: LIMA
+    LIMA PROVINCIAS: LIMA
+    EL CALLAO: CALLAO
+    PROV. CONST. DEL CALLAO: CALLAO
+    PROVINCIA CONSTITUCIONAL DEL CALLAO: CALLAO
+  expected_departments: 25
+  expected_types: 8
+
+# Observation 2: what a record is. Written by stage 01 into
+# steps/01_data_qc/data_dictionary.yaml together with what the data show.
+scope:
+  dataset: "Violencia contra la Mujer e Integrantes del Grupo Familiar [MININTER, Observatorio Nacional de Seguridad Ciudadana]"
+  portal: "https://www.datosabiertos.gob.pe/dataset/violencia-contra-la-mujer-e-integrantes-del-grupo-familiar-enero-2025"
+  system: "SIDPOL - Sistema de Denuncias Policiales, Policia Nacional del Peru"
+  victims: >-
+    women AND members of the family group (Law 30364); the file carries no sex or age of the
+    victim, so no exclusively female subset can be separated
+  record: "one row = district (UBIGEO_HECHO) x year x month x MODALIDAD; missing rows do not by themselves establish a confirmed zero"
+  cantidad: >-
+    CANTIDAD = number of cases (cantidad de casos) registered for that district, month and type;
+    NOT persons, NOT distinct women or victims
+  dates: "AÑO and MES are the year and month in which the act occurred (fecha del hecho), per the official dictionary"
+  official_dictionary: "https://www.datosabiertos.gob.pe/dataset/violencia-contra-la-mujer-e-integrantes-del-grupo-familiar-enero-2025 (resource: Diccionario de datos Violencia contra la Mujer e Integrantes del Grupo Familiar, xlsx)"
+  title_scope_note: >-
+    title and question cover violence against women AND family-group members; rates are registered
+    cases per 100,000 inhabitants, never a share of victims or of unique persons
+
+population:
+  # Observation 3: the denominator must match the scope. Cases include family
+  # members of any sex and age, so the primary denominator is the TOTAL population
+  # of the department-year. Female population (all ages) is a sensitivity analysis;
+  # female 15+ is NOT used unless `allow_female_15plus` is set with a justification.
+  primary: total
+  files:
+    total: population_total.csv              # DEPARTMENT, YEAR, POPULATION (25 units x 2018-2026)
+    female: population_female.csv            # DEPARTMENT, YEAR, POPULATION (optional sensitivity)
+    female_15plus: population_female_15plus.csv
+  # population_total.csv as supplied on 2026-11-25: 225 rows, Lima unified, Callao separate,
+  # all ages and sexes; annual sums match the INEI national totals.
+  sha256: {total: 3b9bfa827940ed69e1bbacbfaa8f76a7d0c7ddb736ae9f9907abe5613bf9de0c}
+  expected_rows: {total: 225}
+  source: >-
+    INEI, "Peru: Poblacion total proyectada al 30 de junio de cada ano, segun departamento, provincia y
+    distrito, 2018-2025" (https://www.gob.pe/institucion/inei/informes-publicaciones/6894980-peru-poblacion-total-proyectada-al-30-de-junio-de-cada-ano-segun-departamento-provincia-y-distrito-2018-2025)
+  allow_female_15plus: false
+  justification: >-
+    SIDPOL cases of violence against women and family-group members (Law 30364)
+    include victims of any sex and age and the file has no sex or age of the victim;
+    the reference population is therefore the whole population of the department
+    (INEI projection at 30 June), as in MININTER's own rates per inhabitant.
+  per: 100000
+  rate_meaning: "registered cases per 100,000 inhabitants (not a percentage of victims, not unique persons)"
+  # If the primary file is absent the rate analysis is INCOMPLETE: stages run on
+  # counts, every output says so (basis = counts), RQ1 is reported as incomplete
+  # and no rate is ever imputed.
+
+panel:
+  # Observation 4: zero, absent and discontinued are different states.
+  # A type is "in the recording system" from its first national month until it
+  # is discontinued: the first month after which its national monthly count stays
+  # below `discontinue_share` of its median over the previous `window` months for
+  # every remaining month. Cells of a discontinued type are NOT zeros.
+  state_fit_end: "2020-12"
+  absence_policy: inferred_zero
+  absence_note: "Absence within an inferred active modality is assumed zero, not officially confirmed. Strict-missing sensitivity is mandatory."
+  discontinue_share: 0.05
+  discontinue_window: 12
+
+split:
+  # Observation 5: fit / select / evaluate are separate periods.
+  train_years: [2018, 2023]      # clustering fit, forecasting fit
+  validation_year: 2024          # clustering selection; forecasting calibration ONLY
+  test_year: 2025                # final evaluation, never used for a choice
+  nowcast_year: 2026             # Jan-Mar 2026 observed
+
+features:
+  # Clustering features per basis. LOAD is the basis' load measure (used to
+  # order clusters and rank departments). *_MAX = historical maximum of the
+  # department-type pair over the training years only.
+  rates: [TASA_100K, TASA_MAX, NUM_REGISTROS, MES_SIN, MES_COS, YEAR]
+  counts: [LOG_CASOS, LOG_CASOS_MAX, NUM_REGISTROS, MES_SIN, MES_COS, YEAR]
+  load: {rates: TASA_100K, counts: TOTAL_CASOS}
+  records: NUM_REGISTROS
+  temporal_block: [MES_SIN, MES_COS, YEAR]
+
+clustering:
+  basis: auto                    # auto = rates if the primary denominator exists, else counts (flagged)
+  kmeans_k: [2, 10]
+  gmm_k: [2, 20]
+  gmm_covariance: [diag, full]
+  ward_k: [2, 10]
+  ward_neighbors: 15
+  kprototypes_k: [2, 10]          # needs kmodes; skipped with a recorded reason otherwise
+  dbscan_eps: [0.3, 0.5, 0.8, 1.0, 1.5, 2.0]
+  dbscan_min_samples: [5, 10, 15, 20, 30]
+  dbscan_noise_cap_pct: 10.0
+  n_init: 10
+  sample_cap: 3000
+  # Observation 6: transparent reference = groups cut at training quantiles of LOAD
+  # (same number of groups as K-Means).
+  quantile_baseline: true
+
+validation:
+  bootstrap: {full: 500, smoke: 40}
+  permutations: {full: 999, smoke: 49}
+  column_null_refits: {full: 199, smoke: 19}
+  seeds: {full: 30, smoke: 5}
+  priority_top_n: 6
+  stress_noise_sd: 0.3
+  stress_contamination: 0.30
+  stress_drop: 0.05
+
+spatial:
+  knn: [3, 4, 5]
+  main_k: 4
+  permutations: {full: 9999, smoke: 199}
+  coords:
+    AMAZONAS: [-6.23, -77.87]
+    ANCASH: [-9.53, -77.53]
+    APURIMAC: [-13.63, -72.88]
+    AREQUIPA: [-16.40, -71.54]
+    AYACUCHO: [-13.16, -74.22]
+    CAJAMARCA: [-7.16, -78.51]
+    CALLAO: [-12.06, -77.13]
+    CUSCO: [-13.53, -71.97]
+    HUANCAVELICA: [-12.79, -74.97]
+    HUANUCO: [-9.93, -76.24]
+    ICA: [-14.07, -75.74]
+    JUNIN: [-12.07, -75.21]
+    LA LIBERTAD: [-8.11, -79.03]
+    LAMBAYEQUE: [-6.77, -79.84]
+    LIMA: [-12.04, -77.03]
+    LORETO: [-3.74, -73.25]
+    MADRE DE DIOS: [-12.59, -69.19]
+    MOQUEGUA: [-17.19, -70.93]
+    PASCO: [-10.68, -76.26]
+    PIURA: [-5.19, -80.62]
+    PUNO: [-15.84, -70.02]
+    SAN MARTIN: [-6.03, -76.97]
+    TACNA: [-18.01, -70.25]
+    TUMBES: [-3.57, -80.45]
+    UCAYALI: [-8.38, -74.55]
+
+explain:
+  rf_trees: {full: 400, smoke: 60}
+  shap_sample: {full: 2000, smoke: 200}
+  permutation_repeats: {full: 10, smoke: 3}
+
+forecast:
+  target: TOTAL_CASOS
+  lags: [1, 2, 3, 12]
+  # Training targets start in 2021-01: the Nov-Dec 2019 reclassification of
+  # "violencia fisica y psicologica" breaks every lag-12 feature before 2021.
+  train_start: "2021-01"
+  selection_year: 2023
+  calibration_year: 2024
+  annual_fallback: seasonal_naive
+  models: [ridge, lasso, random_forest, xgboost, lightgbm]
+  # Observation 8: same month of the previous year and a clearly defined
+  # historical mean (mean of the previous 12 months) are always in the race.
+  baselines: [seasonal_naive, historical_mean_12m, moving_average_3, seasonal_moving_average_3]
+  # Multi-step origins: successive historical evaluations (observation 5) and
+  # the two declared issuance moments for 2026.
+  rolling_origins: ["2021-12", "2022-12", "2023-12", "2024-12"]
+  issuance:
+    primary: "2025-12"           # 2026 forecast issued at the close of December 2025; Jan-Mar 2026 = out-of-sample check
+    update: "2026-03"            # updated forecast for Apr-Dec 2026 issued at the close of March 2026
+  conformal_alpha: 0.05
+  annual_block_months: 3
+  annual_replicates: {full: 4000, smoke: 400}
+  xgboost: {n_estimators: 600, learning_rate: 0.05, max_depth: 6, subsample: 0.8, colsample_bytree: 0.8}
+  lightgbm: {n_estimators: 600, learning_rate: 0.05, num_leaves: 31, subsample: 0.8, colsample_bytree: 0.8}
+  random_forest: {n_estimators: 400, min_samples_leaf: 2}
+  smoke_estimators: 60
+
+inference:
+  alpha: 0.05
+  bootstrap: {full: 4000, smoke: 300}
+  block_months: 3
+
+manuscript:
+  tolerance_rel: 0.05
+  values:
+    - {id: M01, section: "2.1", text: "rows in the processed matrix", value: 194425, pipeline: "01_data_qc:rows_raw"}
+    - {id: M02, section: "2.1", text: "case records 2018-2025", value: 2538277, pipeline: "01_data_qc:cases_2018_2025"}
+    - {id: M03, section: "2.1", text: "case records Jan-Mar 2026", value: 71901, pipeline: "01_data_qc:cases_2026"}
+    - {id: M04, section: "2.3", text: "aggregated observations", value: 10593, pipeline: "02_population_rates:panel_rows"}
+    - {id: M05, section: "2.3", text: "department-type pairs", value: 199, pipeline: "02_population_rates:pairs_total"}
+    - {id: M06, section: "2.3", text: "pairs active in 2024", value: 128, pipeline: "02_population_rates:pairs_active_2024"}
+    - {id: M07, section: "2.3", text: "training observations", value: 9224, pipeline: "04_features_split:n_cells_2018_2024"}
+    - {id: M08, section: "2.3", text: "validation observations", value: 1173, pipeline: "04_features_split:n_cells_2025"}
+    - {id: M09, section: "3.1", text: "annual cases 2018", value: 254071, pipeline: "03_descriptives:cases_2018"}
+    - {id: M10, section: "3.1", text: "annual cases 2023 (peak)", value: 347494, pipeline: "03_descriptives:cases_2023"}
+    - {id: M11, section: "3.1", text: "annual cases 2025", value: 300694, pipeline: "03_descriptives:cases_2025"}
+    - {id: M12, section: "3.1", text: "median monthly rate per 100k", value: 13.50, pipeline: "03_descriptives:rate_median"}
+    - {id: M13, section: "3.2", text: "PC1 explained variance (%)", value: 60.11, pipeline: "04_features_split:pc1_pct"}
+    - {id: M14, section: "3.2", text: "PC1+PC2 explained variance (%)", value: 76.84, pipeline: "04_features_split:pc12_pct"}
+    - {id: M15, section: "3.3", text: "K-Means silhouette train (fit years)", value: 0.4036, pipeline: "05_cluster_competition:kmeans_sil_train"}
+    - {id: M16, section: "3.3", text: "K-Means silhouette validation", value: 0.4787, pipeline: "05_cluster_competition:kmeans_sil_test"}
+    - {id: M17, section: "3.3", text: "K-Means k", value: 2, pipeline: "05_cluster_competition:kmeans_k"}
+    - {id: M18, section: "3.3", text: "K-Means high-cluster share (%)", value: 37.28, pipeline: "05_cluster_competition:kmeans_high_share_pct"}
+    - {id: M19, section: "3.4", text: "bootstrap silhouette K-Means", value: 0.4064, pipeline: "06_partition_validation:boot_kmeans_mean"}
+    - {id: M20, section: "3.4", text: "Kruskal-Wallis H", value: 6911.10, pipeline: "06_partition_validation:kw_H"}
+    - {id: M21, section: "3.4", text: "eta squared", value: 0.7493, pipeline: "06_partition_validation:kw_eta2"}
+    - {id: M22, section: "3.4", text: "ARI seed stability K-Means", value: 0.9986, pipeline: "06_partition_validation:ari_seed_kmeans"}
+    - {id: M23, section: "3.4", text: "ARI K-Means vs Ward", value: 0.7787, pipeline: "06_partition_validation:ari_kmeans_ward"}
+    - {id: M24, section: "3.4", text: "ARI K-Means vs GMM", value: 0.1348, pipeline: "06_partition_validation:ari_kmeans_gmm"}
+    - {id: M25, section: "3.5", text: "surrogate RF fidelity (%)", value: 99.97, pipeline: "09_explainability:fidelity_train_pct"}
+    - {id: M26, section: "3.6", text: "global Moran's I", value: -0.0352, pipeline: "10_spatial:moran_I"}
+    - {id: M27, section: "3.7", text: "mean ARI of annual models", value: 0.8197, pipeline: "07_temporal_stability:annual_ari_mean"}
+    - {id: M28, section: "3.7", text: "control without NUM_REGISTROS ARI", value: 0.679, pipeline: "08_recording_intensity:control_ari"}
+    - {id: M29, section: "3.8", text: "high-cluster share in validation (%)", value: 54.95, pipeline: "11_equity:high_share_test_pct"}
+    - {id: M30, section: "3.10", text: "MAE moving average 3", value: 32.51, pipeline: "12_forecast_models:legacy_mae_ma3"}
+    - {id: M31, section: "3.10", text: "MAE XGBoost (no lags, legacy protocol)", value: 42.2, pipeline: "12_forecast_models:legacy_mae_xgboost"}
+    - {id: M32, section: "3.10", text: "conformal empirical coverage (%)", value: 95.54, pipeline: "13_forecast_uncertainty:cell_coverage_pct"}
+    - {id: M33, section: "Abstract", text: "projected 2026 total", value: 282430, pipeline: "13_forecast_uncertainty:annual_2026_median"}
+  # Statements that contradict each other inside the manuscript (text vs text).
+  internal_inconsistencies:
+    - {id: I01, where: ["Abstract", "3.7", "Conclusions"], issue: "Abstract says no jurisdiction kept the maximum-priority label in every year; Section 3.7 and the Conclusions say 25 of 26 jurisdictions stayed in the high group for 6 or more of 7 years."}
+    - {id: I02, where: ["2.2", "3.7", "Conclusions"], issue: "Section 2.2 defines 25 analysis units after merging Lima; 3.7 and the Conclusions count 26 jurisdictions."}
+    - {id: I03, where: ["3.3"], issue: "Section 3.3 reports K-Means silhouettes of 0.4036/0.4787 and, two paragraphs later, describes the coefficient as 0.28 (moderate separation)."}
+    - {id: I04, where: ["3.3", "3.4"], issue: "Section 3.3 says K-Prototypes chose four clusters; the bootstrap paragraph reports K-Prototypes 0.225 [0.218, 0.231], a value from an earlier five-cluster run."}
+    - {id: I05, where: ["Abstract", "3.6", "Conclusions"], issue: "Global Moran's I is -0.035 (Abstract), -0.0352 (3.6) and -0.032 (Conclusions)."}
+    - {id: I06, where: ["3.3", "3.8", "Abstract"], issue: "The high-severity cluster holds 37.28 % of training observations (3.3) but 54.9-54.95 % in the Abstract and 3.8, without stating that the latter refers to 2025."}
+    - {id: I07, where: ["3.8"], issue: "McFadden pseudo-R2 is said to 'move from 0.9613 to 0.9597' when jurisdiction is added (a decrease) and is then called an increase of +2.11 %."}
+    - {id: I08, where: ["2.3", "3.2", "3.4"], issue: "Methods define clustering on population rates (TASA_100K, TASA_MAX); the reported PCA (60.11 %/76.84 %), silhouettes (0.4036/0.4787), bootstrap (0.4064) and H = 6911.10 coincide exactly with the legacy audit run in PROXY mode, i.e. log-transformed raw counts without any population denominator."}
+    - {id: I09, where: ["2.3", "3.1"], issue: "NUM_REGISTROS counts district-level rows per cell (geographic spread of reports), not administrative entries; 3.1 interprets it as recording granularity."}
+    - {id: I10, where: ["2.7", "3.10", "4.2"], issue: "The moving-average baseline uses the three preceding observed months, while the regression models use only year, month and label encodings (no lags): the comparison gives the baseline more information than the models, so 'a simple rule beats XGBoost' is confounded."}
+    - {id: I11, where: ["2.3", "2.7"], issue: "Clustering and forecasting use different temporal splits (train 2018-2024/validate 2025 vs train <=2023/validate 2024-2025) without justification."}
+    - {id: I12, where: ["3.4"], issue: "The label-permutation test (999 permutations) compares the silhouette against labels assigned at random to the same points; any non-trivial partition passes it, so it cannot 'confirm that the structure responds to properties of the data'."}
+    - {id: I13, where: ["Tables 1-8", "Figs 1-14"], issue: "Tables 1-8 and Figures 1-14 are cited in the text but are not embedded in the submitted DOCX or PDF."}
+    - {id: I14, where: ["3.10", "Conclusions"], issue: "The 2026 total is given as a point (282,430) with an interval the text itself declares unusable (4.3), and the Conclusions give a range 282,430-292,670 that mixes two estimators."}
+    - {id: I15, where: ["legacy notebook", "Abstract", "2.1"], issue: "The legacy notebook reads a file cut at February 2026 (DATASET_Viol_Cont_Muj_Ene_2018_a_Feb_2026.csv) and treats only January-February 2026 as observed, while the manuscript and the official file cover January-March 2026."}
+    - {id: I16, where: ["Title", "2.1", "2.2"], issue: "The title and the denominator (women aged 15+) assume female victims, but the source (official dictionary: 'Violencia contra la Mujer e Integrantes del Grupo Familiar') counts cases against women AND family-group members (Law 30364) with no sex or age field; the denominator does not match the scope. Resolved here: title widened, denominator = total population, rates = registered cases per 100,000 inhabitants."}
+    - {id: I17, where: ["2.3", "3.7"], issue: "The Nov-Dec 2019 reclassification (VIOLENCIA FISICA Y PSICOLOGICA falls from ~10,000 to ~6 reports a month while VIOLENCIA FISICA rises from ~2,700 to ~13,800) is not mentioned; the drift of the high cluster attributed to time is partly this administrative change."}

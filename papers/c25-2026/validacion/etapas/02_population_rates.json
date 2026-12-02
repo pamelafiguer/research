@@ -1,0 +1,290 @@
+{
+  "stage": "02_population_rates",
+  "title": "Denominator compatible with the scope, panel with zero / absent / discontinued states, rates",
+  "rq": [
+    "RQ0",
+    "RQ1",
+    "RQ3"
+  ],
+  "status": "ok",
+  "mode": "smoke",
+  "results_version": 5,
+  "started": "2026-11-26T22:01:17-05:00",
+  "finished": "2026-11-26T22:01:18-05:00",
+  "elapsed_s": 1.8,
+  "depends_on": [
+    {
+      "stage": "01_data_qc",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:01:14-05:00",
+      "results_version": 4
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/01_data_qc/records_clean.parquet",
+      "bytes": 1493532,
+      "sha256": "ee616b4110ac3111982ea7af5388d6c7f83a551e0a90e34e129534d5c85242db"
+    }
+  ],
+  "declared_outputs": [
+    "steps/02_population_rates/panel_rates.parquet",
+    "steps/02_population_rates/panel_states.parquet",
+    "steps/02_population_rates/modality_states.csv",
+    "steps/02_population_rates/denominator_status.json",
+    "steps/02_population_rates/absence_policy.json"
+  ],
+  "steps": [
+    {
+      "step": "denominator",
+      "seconds": 0.095,
+      "status": "ok"
+    },
+    {
+      "step": "type states",
+      "seconds": 0.494,
+      "status": "ok"
+    },
+    {
+      "step": "panel with states",
+      "seconds": 0.96,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "items": [
+      {
+        "codigo": "RATE-00",
+        "test": "population file SHA-256 equals config.yaml population.sha256",
+        "estado": "PASA",
+        "detalle": "3b9bfa827940ed69e1bbacbfaa8f76a7d0c7ddb736ae9f9907abe5613bf9de0c"
+      },
+      {
+        "codigo": "RATE-03",
+        "test": "225 population rows",
+        "estado": "PASA",
+        "detalle": "225 rows"
+      },
+      {
+        "codigo": "RATE-01",
+        "test": "every department-year has a primary denominator",
+        "estado": "PASA",
+        "detalle": "missing: "
+      },
+      {
+        "codigo": "RATE-02",
+        "test": "denominators are positive",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "RATE-04",
+        "test": "population for every department and every year of the period",
+        "estado": "PASA",
+        "detalle": "0 department-years missing"
+      },
+      {
+        "codigo": "RATE-05",
+        "test": "population units match the territorial units of the cases",
+        "estado": "PASA",
+        "detalle": "extra: none"
+      },
+      {
+        "codigo": "PANEL-03",
+        "test": "state inference is unchanged when future raw counts are replaced",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "PANEL-02",
+        "test": "state classification cutoff precedes forecast training",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "PANEL-01",
+        "test": "panel conserves every registered case",
+        "estado": "PASA",
+        "detalle": ""
+      }
+    ]
+  },
+  "key_results": [
+    {
+      "key": "rates_available",
+      "value": true,
+      "unit": "",
+      "description": "rate analysis complete (primary denominator present)",
+      "source": "steps/02_population_rates/denominator_status.json",
+      "primary": "total"
+    },
+    {
+      "key": "types_discontinued",
+      "value": {
+        "MALTRATO SIN LESION": "2019-08",
+        "VIOLENCIA FISICA Y PSICOLOGICA": "2019-12"
+      },
+      "unit": "",
+      "description": "types that stopped being recorded, with the first month outside the system",
+      "source": "steps/02_population_rates/modality_states.csv"
+    },
+    {
+      "key": "residual_reports_after_discontinuation",
+      "value": 16,
+      "unit": "cases",
+      "description": "cases registered under a type after its discontinuation",
+      "source": "steps/02_population_rates/modality_states.csv"
+    },
+    {
+      "key": "panel_rows",
+      "value": 10377,
+      "unit": "cells",
+      "description": "observed cells 2018-2025",
+      "source": "steps/02_population_rates/panel_rates.parquet"
+    },
+    {
+      "key": "cell_states",
+      "value": {
+        "observed": 10670,
+        "zero": 5230,
+        "not_recorded": 3880,
+        "residual": 20
+      },
+      "unit": "cells",
+      "description": "cells per state, whole period",
+      "source": "steps/02_population_rates/panel_states.parquet"
+    },
+    {
+      "key": "pairs_total",
+      "value": 199,
+      "unit": "pairs",
+      "description": "department-type pairs with observed cells",
+      "source": "steps/02_population_rates/panel_rates.parquet"
+    },
+    {
+      "key": "pairs_active_2024",
+      "value": 131,
+      "unit": "pairs",
+      "description": "pairs with at least one report in 2024",
+      "source": "steps/02_population_rates/panel_rates.parquet"
+    },
+    {
+      "key": "pairs_active_2025",
+      "value": 129,
+      "unit": "pairs",
+      "description": "pairs with at least one report in 2025",
+      "source": "steps/02_population_rates/panel_rates.parquet"
+    }
+  ],
+  "notes": [
+    "cell states: {'observed': 10670, 'zero': 5230, 'not_recorded': 3880, 'residual': 20}"
+  ],
+  "artifacts": [
+    {
+      "path": "steps/02_population_rates/denominator.csv",
+      "description": "total population per department-year",
+      "bytes": 4907,
+      "sha256": "d2150d723ea8fd2a19e10872b2cd6234cdb17373da82678eeb7bcd189fdfe4cc",
+      "rows": 225,
+      "columns": [
+        "REGION",
+        "YEAR",
+        "POPULATION"
+      ]
+    },
+    {
+      "path": "steps/02_population_rates/denominator_status.json",
+      "description": "which denominator is used, why, and whether rates are complete",
+      "bytes": 1391,
+      "sha256": "e70aafa6abe4eb2a0072bfbb63c5429a94a382bc5ac476233f86738688ab3ce8"
+    },
+    {
+      "path": "steps/02_population_rates/absence_policy.json",
+      "description": "explicit assumptions, frozen state cutoff and sensitivity outputs",
+      "bytes": 389,
+      "sha256": "7150a0a51d855442884344a35cfd6882acbe364ccc9fccac944faf04afe0ab41"
+    },
+    {
+      "path": "steps/02_population_rates/modality_states.csv",
+      "description": "first month, discontinuation and residual cases of each type",
+      "bytes": 1252,
+      "sha256": "923ba22326ce5c6d8de9d11f160ff5f26ec314cf532c646738cca65faeca3028",
+      "rows": 8,
+      "columns": [
+        "MODALIDAD",
+        "first_month",
+        "discontinued_from",
+        "last_active_month",
+        "reports_before",
+        "residual_reports_after",
+        "median_last_12_active",
+        "state_fit_end",
+        "status_evidence"
+      ]
+    },
+    {
+      "path": "steps/02_population_rates/panel_states.parquet",
+      "description": "every department x type x month with its state (observed/zero/not_recorded/residual)",
+      "bytes": 179144,
+      "sha256": "c9ce6f7393dfb61fbe3e417b19c873967f93bb15833241db4be1696003404769",
+      "rows": 19800,
+      "columns": [
+        "REGION",
+        "MODALIDAD",
+        "YEAR",
+        "MONTH",
+        "TOTAL_CASOS",
+        "NUM_REGISTROS",
+        "PROM_CASOS",
+        "MAX_CASOS",
+        "STATE",
+        "ZERO_INFERRED",
+        "DATE",
+        "POP",
+        "TASA_100K"
+      ]
+    },
+    {
+      "path": "steps/02_population_rates/panel_rates.parquet",
+      "description": "observed cells (state = observed) with counts and, if available, rates",
+      "bytes": 170719,
+      "sha256": "a96ee86c34f2744947a0b04dfd56a46f8ff0529ce2672ce3b187813b81b3a158",
+      "rows": 10670,
+      "columns": [
+        "REGION",
+        "MODALIDAD",
+        "YEAR",
+        "MONTH",
+        "TOTAL_CASOS",
+        "NUM_REGISTROS",
+        "PROM_CASOS",
+        "MAX_CASOS",
+        "ZERO_INFERRED",
+        "DATE",
+        "POP",
+        "TASA_100K"
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 16,
+    "colab": false,
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "statsmodels": null,
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "error": null
+}

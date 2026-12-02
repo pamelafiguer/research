@@ -1,0 +1,12 @@
+{
+  "variable": "LOAD (TASA_100K)",
+  "H": 5601.963642512303,
+  "df": 1,
+  "n": 7999,
+  "p_value": 0.0,
+  "eta2": 0.7003830989761539,
+  "epsilon2": 0.7004205604541514,
+  "circular": true,
+  "note": "LOAD builds the clusters: an internal coherence check, never an external validation (observation 7)",
+  "dunn_holm": []
+}

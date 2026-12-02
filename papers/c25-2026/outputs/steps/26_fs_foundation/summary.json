@@ -1,0 +1,123 @@
+{
+  "stage": "26_fs_foundation",
+  "title": "Zero-shot foundation models (Chronos-Bolt, Chronos-2) on the same origins; skipped and recorded when unavailable",
+  "rq": [
+    "FQ1"
+  ],
+  "status": "ok",
+  "mode": "full",
+  "results_version": 2,
+  "started": "2026-11-30T01:53:23+00:00",
+  "finished": "2026-11-30T01:54:19+00:00",
+  "elapsed_s": 56.4,
+  "depends_on": [
+    {
+      "stage": "25_fs_base_forecasts",
+      "status": "ok",
+      "mode": "full",
+      "finished": "2026-11-30T01:53:22+00:00",
+      "results_version": 2
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/24_fs_hierarchy/hierarchy_counts.parquet",
+      "bytes": 23570,
+      "sha256": "56a19f0066791fa0a694c85dd4d2cf3f79a5cf01f34e59950f4b461181e967ba"
+    },
+    {
+      "path": "steps/25_fs_base_forecasts/base_forecasts.npz",
+      "bytes": 1966239,
+      "sha256": "07451e56222eb58b34b78d2477de33cc558f2957d57606bb78ae0481d90f1302"
+    }
+  ],
+  "declared_outputs": [
+    "steps/26_fs_foundation/foundation_status.json"
+  ],
+  "steps": [
+    {
+      "step": "chronos_bolt_small",
+      "seconds": 13.835,
+      "status": "ok"
+    },
+    {
+      "step": "chronos_2",
+      "seconds": 9.577,
+      "status": "ok"
+    },
+    {
+      "step": "chronos_2_grouped",
+      "seconds": 2.624,
+      "status": "ok"
+    },
+    {
+      "step": "chronos_2_cross",
+      "seconds": 2.786,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "items": [
+      {
+        "codigo": "FF-02",
+        "test": "every context ends at its origin (no month after s)",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "FF-01",
+        "test": "foundation models available",
+        "estado": "PASA",
+        "detalle": "chronos_bolt_small, chronos_2, chronos_2_grouped, chronos_2_cross"
+      }
+    ]
+  },
+  "key_results": [
+    {
+      "key": "foundation_models_available",
+      "value": 4,
+      "unit": "models",
+      "description": "foundation models that produced forecasts",
+      "source": "steps/26_fs_foundation/foundation_status.json"
+    }
+  ],
+  "notes": [
+    "installing chronos-forecasting==2.3.2 (Colab)",
+    "chronos_bolt_small: 5096 contexts in 14 s on cuda",
+    "chronos_2: 5096 contexts in 10 s on cuda"
+  ],
+  "artifacts": [
+    {
+      "path": "steps/26_fs_foundation/foundation_forecasts.npz",
+      "description": "log1p median paths and native 10/90 % quantiles (origins x horizons x series)",
+      "bytes": 3934680,
+      "sha256": "6629a7afb3420c15ddd0e6aecbfff1d8aa6978b03336bbc1d21d37383e76a967"
+    },
+    {
+      "path": "steps/26_fs_foundation/foundation_status.json",
+      "description": "availability, device and time of the foundation models",
+      "bytes": 802,
+      "sha256": "c10d0d014d1785bb90331da615b3d6eac546aae493a99b6a3513c54afde4f135"
+    }
+  ],
+  "environment": {
+    "python": "3.13.16",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "colab": true,
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "statsmodels": "0.15.0",
+    "matplotlib": "3.10.0",
+    "pyarrow": "23.0.1"
+  },
+  "error": null
+}

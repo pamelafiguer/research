@@ -1,0 +1,148 @@
+{
+  "stage": "10_spatial",
+  "title": "Global Moran's I, LISA and Getis-Ord Gi* under k-nearest-neighbour weights",
+  "rq": [
+    "RQ5"
+  ],
+  "status": "ok",
+  "mode": "smoke",
+  "results_version": 4,
+  "started": "2026-11-26T22:04:24-05:00",
+  "finished": "2026-11-26T22:04:24-05:00",
+  "elapsed_s": 0.3,
+  "depends_on": [
+    {
+      "stage": "04_features_split",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:01:26-05:00",
+      "results_version": 4
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/04_features_split/features.parquet",
+      "bytes": 475654,
+      "sha256": "a56fd7ff31be03b943d962901fc236f58ec3d06f19b33b472471b477af8c7f30"
+    }
+  ],
+  "declared_outputs": [
+    "steps/10_spatial/moran_global.csv",
+    "steps/10_spatial/local_indicators.csv"
+  ],
+  "steps": [
+    {
+      "step": "global moran",
+      "seconds": 0.062,
+      "status": "ok"
+    },
+    {
+      "step": "local indicators",
+      "seconds": 0.088,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 0,
+    "failed": 0,
+    "skipped": 0,
+    "items": []
+  },
+  "key_results": [
+    {
+      "key": "moran_I",
+      "value": 0.1884313135917477,
+      "unit": "",
+      "description": "global Moran's I, 2018-2023 mean load, k=4",
+      "source": "steps/10_spatial/moran_global.csv",
+      "p": 0.06
+    },
+    {
+      "key": "moran_p",
+      "value": 0.06,
+      "unit": "",
+      "description": "permutation p-value of Moran's I",
+      "source": "steps/10_spatial/moran_global.csv"
+    },
+    {
+      "key": "moran_significant_any_k",
+      "value": true,
+      "unit": "",
+      "description": "significant for any k (2018-2023)",
+      "source": "steps/10_spatial/moran_global.csv"
+    },
+    {
+      "key": "lisa_hh_significant",
+      "value": [],
+      "unit": "",
+      "description": "departments with a significant high-high LISA",
+      "source": "steps/10_spatial/local_indicators.csv"
+    },
+    {
+      "key": "gi_hotspots",
+      "value": [
+        "CUSCO"
+      ],
+      "unit": "",
+      "description": "Gi* z > 1.96",
+      "source": "steps/10_spatial/local_indicators.csv"
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/10_spatial/moran_global.csv",
+      "description": "global Moran's I by k and period with permutation p-values",
+      "bytes": 1157,
+      "sha256": "4384b2ab3d655e9d54bea64b17a06a71d050674a28d12435d262a53fb565e622",
+      "rows": 11,
+      "columns": [
+        "period",
+        "k",
+        "moran_I",
+        "expected_I",
+        "null_sd",
+        "z_perm",
+        "p_value",
+        "permutations"
+      ]
+    },
+    {
+      "path": "steps/10_spatial/local_indicators.csv",
+      "description": "LISA (conditional permutation) and Getis-Ord Gi* per department",
+      "bytes": 3453,
+      "sha256": "3134341fe1379cca93bcb4fb8ba09e12400e14aca79c6757d229565161dda982",
+      "rows": 25,
+      "columns": [
+        "REGION",
+        "load_mean",
+        "z",
+        "spatial_lag",
+        "local_I",
+        "p_local",
+        "quadrant",
+        "gi_star_z",
+        "lat",
+        "lon",
+        "lisa_significant"
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 16,
+    "colab": false,
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "statsmodels": null,
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "error": null
+}

@@ -1,0 +1,94 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Jerremi Aron Chancan Labajos
+#
+# Configuration of the trajectory-divergence extension (stages 18-23).
+# Written before the main comparison was run; the reasons for every value are in
+# DIVERGENCE_PROTOCOL.md. This file is separate from config.yaml on purpose: it is
+# hashed only into the keys of stages 18-23 (colab.yaml `stage_files`), so editing
+# it re-runs the extension and never invalidates stages 01-17.
+
+question_es: >-
+  ¿En qué medida divergen las trayectorias de casos registrados de violencia contra
+  las mujeres e integrantes del grupo familiar entre departamentos del Perú
+  inicialmente similares, y pueden los modelos de aprendizaje automático anticipar
+  esa divergencia mejor que métodos convencionales, considerando la población y los
+  cambios en los registros?
+question_en: >-
+  To what extent do the trajectories of registered cases of violence against women
+  and family-group members diverge between initially similar Peruvian departments,
+  and can machine-learning models anticipate that divergence better than
+  conventional methods, given population size and changes in recording?
+
+series:
+  # y = log(1 + r), r = registered cases per 100,000 inhabitants in the month
+  # (department total of the types recorded in that month; annual INEI population).
+  value: rate                      # rate | count (count is a sensitivity)
+  transform: log1p
+  per: 100000
+  # Cells of types that are no longer recorded (state not_recorded / residual) are
+  # excluded; inferred zeros (type recorded, no published row) count as 0.
+  include_residual: false
+  missing: zero                    # zero | impute_past (sensitivity)
+  types: all_recorded              # all_recorded | psych_phys (sensitivity)
+  study_end: "2025-12"             # last complete year; 2026 (Jan-Mar) is partial and never used
+
+design:
+  window_months: 24                # similarity window W (ends at the origin)
+  post_months: 12                  # divergence window P (the 12 months after the origin)
+  origins: ["2022-12", "2023-12", "2024-12"]      # primary
+  origins_sensitivity: ["2021-12"]                # window 2020-2021 contains the 2020 lockdown
+  selection: decile                # lowest 10 % of D_W among the 300 pairs (30 pairs), fixed a priori
+  selection_fraction: 0.10
+
+reference:
+  variants: [R1_stable_levels, R2_continued_trends]
+  replicates: {full: 1000, smoke: 60}
+  block_months: 3                  # moving blocks of joint residual rows (all departments together)
+  per_pair_quantile: 0.95
+
+forecast:
+  train_first_origin: "2019-12"    # first month used as a forecast origin when building training rows
+  horizons: 12
+  protocols: [MS, H1]              # MS: 1-12 months from the origin; H1: one month ahead with updated lags
+  models: [ridge, lasso, random_forest, xgboost, lightgbm]
+  baselines: [seasonal_naive, last_12m_mean, last_value]
+  separation_baselines: [stable_distance, reference_R1_expectation]
+  grids:
+    ridge: {alpha: [0.1, 1.0, 10.0]}
+    lasso: {alpha: [0.0005, 0.005, 0.05]}
+    random_forest: {min_samples_leaf: [3, 10], n_estimators: [300]}
+    xgboost: {max_depth: [2, 4], n_estimators: [300], learning_rate: [0.05]}
+    lightgbm: {num_leaves: [7, 15], n_estimators: [300], learning_rate: [0.05]}
+  smoke_estimators: 40
+  interval_level: 0.90
+  interval_draws: {full: 1000, smoke: 100}
+  fit_policy: refit_at_origin_A3        # A2 (frozen T-12 fit) is reported as a sensitivity
+  interval_block_months: 3
+  interval_block_sensitivity: [1, 6]  # reported separately, never selected by test coverage
+  explain_origin: "2024-12"
+
+sensitivity:
+  replicates: {full: 400, smoke: 40}
+  loo_replicates: {full: 200, smoke: 20}
+  loo_departments: {full: all, smoke: 4}
+  scenarios:
+    - {id: S01_origin_2021, origins: ["2021-12"]}
+    - {id: S02_window_12m, window_months: 12}
+    - {id: S03_window_36m, window_months: 36, origins: ["2023-12", "2024-12"]}   # 2022-12 would reach into 2020
+    - {id: S04_shape_similarity, similarity: shape}
+    - {id: S05_quintile, selection: quintile, selection_fraction: 0.20}
+    - {id: S06_nearest_neighbour, selection: nearest}
+    - {id: S07_counts, value: count}
+    - {id: S08_missing_imputed, missing: impute_past}
+    - {id: S09_with_residual_types, include_residual: true}
+    - {id: S10_psych_phys_only, types: psych_phys}
+  types:
+    # monthly analysis when the median department-month count (2021-2025) is >= 10,
+    # quarterly when the median department-quarter count is >= 10, otherwise annual
+    # description only (no reference simulation, no forecasting)
+    min_median_count: 10
+
+figures:
+  first_main: 11                   # continues Fig01-Fig10
+  first_supplementary: 15          # continues FigS01-FigS14
+  examples_per_origin: 8           # the 8 most similar pairs at W (chosen by D_W, never by later separation)

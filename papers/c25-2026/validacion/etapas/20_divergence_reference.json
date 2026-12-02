@@ -1,0 +1,334 @@
+{
+  "stage": "20_divergence_reference",
+  "title": "Regression-to-the-mean reference (no structural change, R1 stable levels and R2 continued trends) with the selection repeated in every replicate",
+  "rq": [
+    "DQ2"
+  ],
+  "status": "ok",
+  "mode": "smoke",
+  "results_version": 1,
+  "started": "2026-11-26T22:11:37-05:00",
+  "finished": "2026-11-26T22:11:37-05:00",
+  "elapsed_s": 0.2,
+  "depends_on": [
+    {
+      "stage": "19_similarity_divergence",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:11:36-05:00",
+      "results_version": 1
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/18_trajectory_panel/series.parquet",
+      "bytes": 115145,
+      "sha256": "0d36cfc0678f574bcc4f54e1eae6a1a3e21cc1db8b6dfd4b9687ff239244ecdb"
+    },
+    {
+      "path": "steps/19_similarity_divergence/pairs_all.csv",
+      "bytes": 193716,
+      "sha256": "49bebec794b7781bf2710c5a25448d8d8b95beee8548210347f3ccd5880d10de"
+    }
+  ],
+  "declared_outputs": [
+    "steps/20_divergence_reference/reference_summary.csv",
+    "steps/20_divergence_reference/reference_pairs.csv",
+    "steps/20_divergence_reference/reference_draws.csv"
+  ],
+  "steps": [
+    {
+      "step": "2022-12 R1_stable_levels",
+      "seconds": 0.013,
+      "status": "ok"
+    },
+    {
+      "step": "2022-12 R2_continued_trends",
+      "seconds": 0.013,
+      "status": "ok"
+    },
+    {
+      "step": "2022-12 RF-01",
+      "seconds": 0.012,
+      "status": "ok"
+    },
+    {
+      "step": "2022-12 block 1",
+      "seconds": 0.006,
+      "status": "ok"
+    },
+    {
+      "step": "2022-12 block 6",
+      "seconds": 0.005,
+      "status": "ok"
+    },
+    {
+      "step": "2023-12 R1_stable_levels",
+      "seconds": 0.014,
+      "status": "ok"
+    },
+    {
+      "step": "2023-12 R2_continued_trends",
+      "seconds": 0.014,
+      "status": "ok"
+    },
+    {
+      "step": "2023-12 RF-01",
+      "seconds": 0.011,
+      "status": "ok"
+    },
+    {
+      "step": "2023-12 block 1",
+      "seconds": 0.006,
+      "status": "ok"
+    },
+    {
+      "step": "2023-12 block 6",
+      "seconds": 0.006,
+      "status": "ok"
+    },
+    {
+      "step": "2024-12 R1_stable_levels",
+      "seconds": 0.014,
+      "status": "ok"
+    },
+    {
+      "step": "2024-12 R2_continued_trends",
+      "seconds": 0.013,
+      "status": "ok"
+    },
+    {
+      "step": "2024-12 RF-01",
+      "seconds": 0.011,
+      "status": "ok"
+    },
+    {
+      "step": "2024-12 block 1",
+      "seconds": 0.007,
+      "status": "ok"
+    },
+    {
+      "step": "2024-12 block 6",
+      "seconds": 0.006,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 15,
+    "failed": 0,
+    "skipped": 0,
+    "items": [
+      {
+        "codigo": "RF-02-2022-12-R1",
+        "test": "selection repeated inside every replicate",
+        "estado": "PASA",
+        "detalle": "60 distinct selections in 60 replicates"
+      },
+      {
+        "codigo": "RF-03-2022-12-R1",
+        "test": "window residuals centred per department",
+        "estado": "PASA",
+        "detalle": "max |mean| 1.6e-15"
+      },
+      {
+        "codigo": "RF-02-2022-12-R2",
+        "test": "selection repeated inside every replicate",
+        "estado": "PASA",
+        "detalle": "60 distinct selections in 60 replicates"
+      },
+      {
+        "codigo": "RF-03-2022-12-R2",
+        "test": "window residuals centred per department",
+        "estado": "PASA",
+        "detalle": "max |mean| 1.6e-15"
+      },
+      {
+        "codigo": "RF-01-2022-12",
+        "test": "reference parameters and draws use the window only",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "RF-02-2023-12-R1",
+        "test": "selection repeated inside every replicate",
+        "estado": "PASA",
+        "detalle": "60 distinct selections in 60 replicates"
+      },
+      {
+        "codigo": "RF-03-2023-12-R1",
+        "test": "window residuals centred per department",
+        "estado": "PASA",
+        "detalle": "max |mean| 1.1e-15"
+      },
+      {
+        "codigo": "RF-02-2023-12-R2",
+        "test": "selection repeated inside every replicate",
+        "estado": "PASA",
+        "detalle": "60 distinct selections in 60 replicates"
+      },
+      {
+        "codigo": "RF-03-2023-12-R2",
+        "test": "window residuals centred per department",
+        "estado": "PASA",
+        "detalle": "max |mean| 1.2e-15"
+      },
+      {
+        "codigo": "RF-01-2023-12",
+        "test": "reference parameters and draws use the window only",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "RF-02-2024-12-R1",
+        "test": "selection repeated inside every replicate",
+        "estado": "PASA",
+        "detalle": "60 distinct selections in 60 replicates"
+      },
+      {
+        "codigo": "RF-03-2024-12-R1",
+        "test": "window residuals centred per department",
+        "estado": "PASA",
+        "detalle": "max |mean| 1.1e-15"
+      },
+      {
+        "codigo": "RF-02-2024-12-R2",
+        "test": "selection repeated inside every replicate",
+        "estado": "PASA",
+        "detalle": "60 distinct selections in 60 replicates"
+      },
+      {
+        "codigo": "RF-03-2024-12-R2",
+        "test": "window residuals centred per department",
+        "estado": "PASA",
+        "detalle": "max |mean| 1.2e-15"
+      },
+      {
+        "codigo": "RF-01-2024-12",
+        "test": "reference parameters and draws use the window only",
+        "estado": "PASA",
+        "detalle": ""
+      }
+    ]
+  },
+  "key_results": [
+    {
+      "key": "excess_2022-12_R1",
+      "value": 0.0504,
+      "unit": "log1p-rate units",
+      "description": "observed minus reference mean dD of the selected pairs (R1_stable_levels, origin 2022-12); share of replicates >= observed 0.000: above reference",
+      "source": "steps/20_divergence_reference/reference_summary.csv"
+    },
+    {
+      "key": "excess_2022-12_R2",
+      "value": 0.0238,
+      "unit": "log1p-rate units",
+      "description": "observed minus reference mean dD of the selected pairs (R2_continued_trends, origin 2022-12); share of replicates >= observed 0.033: above reference",
+      "source": "steps/20_divergence_reference/reference_summary.csv"
+    },
+    {
+      "key": "excess_2023-12_R1",
+      "value": 0.0185,
+      "unit": "log1p-rate units",
+      "description": "observed minus reference mean dD of the selected pairs (R1_stable_levels, origin 2023-12); share of replicates >= observed 0.083: within reference",
+      "source": "steps/20_divergence_reference/reference_summary.csv"
+    },
+    {
+      "key": "excess_2023-12_R2",
+      "value": -0.0036,
+      "unit": "log1p-rate units",
+      "description": "observed minus reference mean dD of the selected pairs (R2_continued_trends, origin 2023-12); share of replicates >= observed 0.617: within reference",
+      "source": "steps/20_divergence_reference/reference_summary.csv"
+    },
+    {
+      "key": "excess_2024-12_R1",
+      "value": 0.0158,
+      "unit": "log1p-rate units",
+      "description": "observed minus reference mean dD of the selected pairs (R1_stable_levels, origin 2024-12); share of replicates >= observed 0.117: within reference",
+      "source": "steps/20_divergence_reference/reference_summary.csv"
+    },
+    {
+      "key": "excess_2024-12_R2",
+      "value": -0.018,
+      "unit": "log1p-rate units",
+      "description": "observed minus reference mean dD of the selected pairs (R2_continued_trends, origin 2024-12); share of replicates >= observed 0.983: below reference",
+      "source": "steps/20_divergence_reference/reference_summary.csv"
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/20_divergence_reference/reference_summary.csv",
+      "description": "observed mean dD of the selected pairs against the no-structural-change reference (R1, R2), per origin; model-based percentiles, not p-values",
+      "bytes": 2547,
+      "sha256": "cf717a77aa3fdd4098b1bec929559d650b3ea3dadaf9cdd0793ba65900ecfc5c",
+      "rows": 12,
+      "columns": [
+        "origin",
+        "variant",
+        "block_months",
+        "replicates",
+        "role",
+        "observed_mean_dD",
+        "reference_mean",
+        "reference_q025",
+        "reference_q975",
+        "share_ge_observed",
+        "share_le_observed",
+        "excess",
+        "distinct_selections",
+        "verdict"
+      ]
+    },
+    {
+      "path": "steps/20_divergence_reference/reference_pairs.csv",
+      "description": "per pair: R1/R2 expectation of D_P and dD, and the descriptive 95th-percentile flag for selected pairs",
+      "bytes": 311985,
+      "sha256": "cf54dd7346ca5ce53c6e2fcd11208cc9a1a05fe0f028d89450bcd8158aa3db6b",
+      "rows": 1800,
+      "columns": [
+        "origin",
+        "a",
+        "b",
+        "selected",
+        "D_W",
+        "D_P",
+        "dD",
+        "variant",
+        "ref_mean_DP",
+        "ref_mean_dD",
+        "ref_q95_selected",
+        "exceeds_q95"
+      ]
+    },
+    {
+      "path": "steps/20_divergence_reference/reference_draws.csv",
+      "description": "mean dD* of the selected pairs per replicate",
+      "bytes": 18461,
+      "sha256": "dae8753a454c0f104ebed167a889b991ea625b80551536c95330d4f8cb9bcf8c",
+      "rows": 360,
+      "columns": [
+        "origin",
+        "variant",
+        "replicate",
+        "mean_dD_selected"
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 16,
+    "colab": false,
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "statsmodels": null,
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "error": null
+}

@@ -1,0 +1,331 @@
+{
+  "stage": "08_recording_intensity",
+  "title": "Counts vs rates priorities, ablation, control without NUM_REGISTROS, quantile vs K-Means lists",
+  "rq": [
+    "RQ1",
+    "RQ3",
+    "RQ4"
+  ],
+  "status": "ok",
+  "mode": "smoke",
+  "results_version": 4,
+  "started": "2026-11-26T22:04:07-05:00",
+  "finished": "2026-11-26T22:04:09-05:00",
+  "elapsed_s": 1.7,
+  "depends_on": [
+    {
+      "stage": "05_cluster_competition",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:02:40-05:00",
+      "results_version": 4
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/04_features_split/features.parquet",
+      "bytes": 475654,
+      "sha256": "a56fd7ff31be03b943d962901fc236f58ec3d06f19b33b472471b477af8c7f30"
+    },
+    {
+      "path": "steps/05_cluster_competition/labels.parquet",
+      "bytes": 77616,
+      "sha256": "502befd83d1ddc8d219437c30b8d31714883bdc0e9a6d621cec1a3466926d627"
+    }
+  ],
+  "declared_outputs": [
+    "steps/08_recording_intensity/ablation.csv",
+    "steps/08_recording_intensity/control_no_records.json",
+    "steps/08_recording_intensity/priority_overlap.csv",
+    "steps/08_recording_intensity/population_comparison.csv",
+    "steps/08_recording_intensity/quantile_vs_kmeans.csv",
+    "steps/08_recording_intensity/absence_priority_sensitivity.csv"
+  ],
+  "steps": [
+    {
+      "step": "population: counts vs rates",
+      "seconds": 0.271,
+      "status": "ok"
+    },
+    {
+      "step": "assumed-zero sensitivity",
+      "seconds": 0.18,
+      "status": "ok"
+    },
+    {
+      "step": "ablation",
+      "seconds": 0.516,
+      "status": "ok"
+    },
+    {
+      "step": "control replicate",
+      "seconds": 0.121,
+      "status": "ok"
+    },
+    {
+      "step": "quantile vs k-means",
+      "seconds": 0.113,
+      "status": "ok"
+    },
+    {
+      "step": "priority bootstrap",
+      "seconds": 0.385,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "items": [
+      {
+        "codigo": "POP-01",
+        "test": "counts vs rates priorities compared",
+        "estado": "PASA",
+        "detalle": "mean Jaccard 0.364"
+      }
+    ]
+  },
+  "key_results": [
+    {
+      "key": "population_jaccard_mean",
+      "value": 0.36428571428571427,
+      "unit": "",
+      "description": "mean yearly Jaccard of counts vs rates top-N lists",
+      "source": "steps/08_recording_intensity/population_comparison.csv",
+      "by_year": {
+        "2018": 0.0,
+        "2019": 0.333,
+        "2020": 0.2,
+        "2021": 0.5,
+        "2022": 0.714,
+        "2023": 0.5,
+        "2024": 0.333,
+        "2025": 0.333
+      }
+    },
+    {
+      "key": "population_changes_test_year",
+      "value": {
+        "AYACUCHO": "rates_only",
+        "CUSCO": "counts_only",
+        "HUANCAVELICA": "counts_only",
+        "LIMA": "counts_only",
+        "MADRE DE DIOS": "rates_only",
+        "TUMBES": "rates_only"
+      },
+      "unit": "",
+      "description": "departments that enter or leave the 2025 list when population is considered",
+      "source": "steps/08_recording_intensity/population_comparison.csv"
+    },
+    {
+      "key": "absence_priority_jaccard_mean",
+      "value": 0.26969696969696966,
+      "unit": "",
+      "description": "priority-list stability to inclusion of assumed zeros",
+      "source": "steps/08_recording_intensity/absence_priority_sensitivity.csv"
+    },
+    {
+      "key": "ablation_sil_without_load",
+      "value": 0.2986343963444195,
+      "unit": "",
+      "description": "2025 silhouette without TASA_100K",
+      "source": "steps/08_recording_intensity/ablation.csv"
+    },
+    {
+      "key": "ablation_ari_without_records",
+      "value": 0.9561229686703713,
+      "unit": "",
+      "description": "2025 ARI vs primary without NUM_REGISTROS",
+      "source": "steps/08_recording_intensity/ablation.csv"
+    },
+    {
+      "key": "ablation_most_disruptive",
+      "value": "without TASA_MAX",
+      "unit": "",
+      "description": "removal that changes the 2025 partition most",
+      "source": "steps/08_recording_intensity/ablation.csv"
+    },
+    {
+      "key": "control_ari",
+      "value": 0.9561229686703713,
+      "unit": "",
+      "description": "2025 ARI, control without NUM_REGISTROS vs primary",
+      "source": "steps/08_recording_intensity/control_no_records.json"
+    },
+    {
+      "key": "control_priority_jaccard",
+      "value": 1.0,
+      "unit": "",
+      "description": "Jaccard of the 2025 top-N lists, control vs primary",
+      "source": "steps/08_recording_intensity/control_no_records.json",
+      "main": [
+        "MOQUEGUA",
+        "PASCO",
+        "TACNA",
+        "TUMBES",
+        "AYACUCHO",
+        "MADRE DE DIOS"
+      ],
+      "control": [
+        "MOQUEGUA",
+        "PASCO",
+        "TACNA",
+        "TUMBES",
+        "AYACUCHO",
+        "MADRE DE DIOS"
+      ]
+    },
+    {
+      "key": "priority_2025",
+      "value": [
+        "MOQUEGUA",
+        "PASCO",
+        "TACNA",
+        "TUMBES",
+        "AYACUCHO",
+        "MADRE DE DIOS"
+      ],
+      "unit": "",
+      "description": "2025 top-6 departments (primary, basis rates)",
+      "source": "steps/08_recording_intensity/control_no_records.json"
+    },
+    {
+      "key": "quantile_vs_kmeans_jaccard_mean",
+      "value": 0.5500541125541125,
+      "unit": "",
+      "description": "mean yearly Jaccard of K-Means vs quantile priority lists",
+      "source": "steps/08_recording_intensity/quantile_vs_kmeans.csv"
+    },
+    {
+      "key": "quantile_vs_kmeans_ari_mean",
+      "value": 0.704879747405333,
+      "unit": "",
+      "description": "mean yearly ARI between K-Means and quantile groups",
+      "source": "steps/08_recording_intensity/quantile_vs_kmeans.csv"
+    },
+    {
+      "key": "priority_jaccard_boot",
+      "value": 0.9071428571428571,
+      "unit": "",
+      "description": "bootstrap mean Jaccard, control vs primary list",
+      "source": "steps/08_recording_intensity/priority_overlap.csv",
+      "ci": [
+        0.7142857142857143,
+        1.0
+      ]
+    },
+    {
+      "key": "priority_stable_90",
+      "value": [
+        "MOQUEGUA"
+      ],
+      "unit": "",
+      "description": "departments in the 2025 primary list in >= 90 % of replicates",
+      "source": "steps/08_recording_intensity/priority_overlap.csv"
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/08_recording_intensity/population_comparison.csv",
+      "description": "top-N priority lists per year on counts and on rates (RQ1)",
+      "bytes": 3327,
+      "sha256": "bb1f30620ae941dcaf8a8828297269aa2f8f6d301596e45fa1f0ddee5e66db17",
+      "rows": 72,
+      "columns": [
+        "year",
+        "REGION",
+        "in_counts_list",
+        "in_rates_list",
+        "status",
+        "jaccard_year"
+      ]
+    },
+    {
+      "path": "steps/08_recording_intensity/absence_priority_sensitivity.csv",
+      "description": "priority lists on observed cells versus inclusion of assumed zeros",
+      "bytes": 9248,
+      "sha256": "1d53d11426f909294305944f7abd2b030d9404dbd987987cb5094157c2122788",
+      "rows": 76,
+      "columns": [
+        "year",
+        "REGION",
+        "observed_only_priority",
+        "with_inferred_zero_priority",
+        "jaccard_year",
+        "observed_cells",
+        "with_inferred_zero_cells",
+        "basis",
+        "status"
+      ]
+    },
+    {
+      "path": "steps/08_recording_intensity/ablation.csv",
+      "description": "K-Means without each feature and without the temporal block (2025)",
+      "bytes": 1241,
+      "sha256": "80196a211480d1a2b20187b14a29da1513eed884d35fcf05dd849d569b87779e",
+      "rows": 8,
+      "columns": [
+        "configuration",
+        "features",
+        "silhouette_test",
+        "ari_test_vs_primary",
+        "ari_fit_vs_primary",
+        "high_share_test_pct",
+        "basis"
+      ]
+    },
+    {
+      "path": "steps/08_recording_intensity/control_no_records.json",
+      "description": "control replicate without NUM_REGISTROS vs the primary model (2025)",
+      "bytes": 694,
+      "sha256": "600759058d9eb8ccdc73f128b7da7c106159bceb5566c70ef0595a12f7928b76"
+    },
+    {
+      "path": "steps/08_recording_intensity/quantile_vs_kmeans.csv",
+      "description": "yearly priority lists of K-Means and of the quantile classification",
+      "bytes": 1301,
+      "sha256": "898c87706666257fcec429e58bbe2576ede9dddf2f393c56ee46cf85ec870622",
+      "rows": 8,
+      "columns": [
+        "year",
+        "kmeans_list",
+        "quantile_list",
+        "jaccard",
+        "ari_cells"
+      ]
+    },
+    {
+      "path": "steps/08_recording_intensity/priority_overlap.csv",
+      "description": "bootstrap frequency of each department in the 2025 top-6 lists",
+      "bytes": 670,
+      "sha256": "d5d6feaab7943961d48ae9506eaad0d15c44b37a4a4aad3e0201fa7aea49c9f7",
+      "rows": 19,
+      "columns": [
+        "REGION",
+        "freq_primary",
+        "freq_control",
+        "in_primary_list",
+        "in_control_list"
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 16,
+    "colab": false,
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "statsmodels": null,
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "error": null
+}

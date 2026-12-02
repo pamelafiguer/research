@@ -1,0 +1,26 @@
+test_absence_policy_preserves_observed_zeros (test_revision.RevisionTests.test_absence_policy_preserves_observed_zeros) ... ok
+test_annual_selection_cannot_read_calibration_or_target (test_revision.RevisionTests.test_annual_selection_cannot_read_calibration_or_target) ... ok
+test_forecast_features_do_not_read_future (test_revision.RevisionTests.test_forecast_features_do_not_read_future) ... ok
+test_h1_origin_is_month_before_target (test_revision.RevisionTests.test_h1_origin_is_month_before_target) ... ok
+test_h1_selection_ignores_calibration_winner (test_revision.RevisionTests.test_h1_selection_ignores_calibration_winner) ... ok
+test_invalid_absence_policy_rejected (test_revision.RevisionTests.test_invalid_absence_policy_rejected) ... ok
+test_no_selection_data_uses_declared_fallback (test_revision.RevisionTests.test_no_selection_data_uses_declared_fallback) ... ok
+test_population_duplicates_rejected (test_revision.RevisionTests.test_population_duplicates_rejected) ... ok
+test_ranges_use_own_model_errors (test_revision.RevisionTests.test_ranges_use_own_model_errors) ... ok
+test_state_classification_ignores_future_counts (test_revision.RevisionTests.test_state_classification_ignores_future_counts) ... ok
+test_all_stages_complete (test_trajectory.ArtifactTests.test_all_stages_complete) ... ok
+test_chronology_and_shap_saved_rows (test_trajectory.ArtifactTests.test_chronology_and_shap_saved_rows) ... ok
+test_interval_metrics_reconstruct_from_export (test_trajectory.ArtifactTests.test_interval_metrics_reconstruct_from_export) ... ok
+test_primary_intervals_reproduce_from_saved_residuals (test_trajectory.ArtifactTests.test_primary_intervals_reproduce_from_saved_residuals) ... ok
+test_distance_decomposition (test_trajectory.TrajectoryTests.test_distance_decomposition) ... ok
+test_forecast_features_do_not_read_future (test_trajectory.TrajectoryTests.test_forecast_features_do_not_read_future) ... ok
+test_independent_shap_expected_value_linear_and_tree (test_trajectory.TrajectoryTests.test_independent_shap_expected_value_linear_and_tree) ... ok
+test_interval_table_and_block_reproduction (test_trajectory.TrajectoryTests.test_interval_table_and_block_reproduction) ... ok
+test_selection_and_fit_do_not_read_calibration_or_future (test_trajectory.TrajectoryTests.test_selection_and_fit_do_not_read_calibration_or_future) ... ok
+test_selection_ignores_future_distance (test_trajectory.TrajectoryTests.test_selection_ignores_future_distance) ... ok
+test_short_history_rejected (test_trajectory.TrajectoryTests.test_short_history_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 1.507s
+
+OK

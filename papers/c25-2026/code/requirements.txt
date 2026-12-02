@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Jerremi Aron Chancan Labajos
+# papers/c25-2026/experiments/requirements.txt
+#
+# Extra packages installed once per Colab runtime (colab.yaml `pip`).
+# NumPy, pandas, SciPy and Matplotlib are left to the Colab image on purpose:
+# pinning them forces a runtime restart, and the versions actually used are
+# recorded in outputs/steps/*/summary.json (`environment`) on every run.
+scikit-learn==1.6.1
+xgboost==3.4.1
+lightgbm==4.6.0
+shap==0.54.1
+# K-Prototypes (stage 05); without it the family is skipped with a recorded reason.
+kmodes==0.12.2
+# Exponential smoothing (stage 25); preinstalled on Colab, listed for local runs.
+statsmodels
+# Not part of every Colab image: unpinned, any current wheel works.
+pyarrow
+pyyaml
+# Optional (stage 26, zero-shot foundation models): installed by that stage on Colab when missing.
+# chronos-forecasting==2.3.2

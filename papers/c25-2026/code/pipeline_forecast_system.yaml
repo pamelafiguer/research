@@ -1,0 +1,98 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Jerremi Aron Chancan Labajos
+#
+# Stage contracts of the forecasting-system extension (stages 24-30).
+# _common.py appends these stages to PIPELINE["stages"] at load time; colab.yaml
+# `stage_files` hashes this file and forecast_system.yaml into the keys of 24-30 only.
+# Protocol: FORECAST_SYSTEM_PROTOCOL.md; parameters: forecast_system.yaml.
+
+sub_questions:
+  FQ0: Which hierarchy of monthly counts (national, type groups, departments, department x type group) is coherent with the registered cases, 2020-2025?
+  FQ1: Under rolling origins, do the exponential-smoothing, count and global machine-learning models (and zero-shot foundation models, when available) beat simple rules in point and probabilistic accuracy (MAE, CRPS, WIS), and at which levels?
+  FQ2: Does forecast reconciliation (bottom-up, OLS, structural WLS, MinT-shrink) improve accuracy and make the forecasts of all levels coherent?
+  FQ3: Do the 80 % and 95 % predictive intervals reach their coverage for monthly values and for 12-month totals?
+  FQ4: Does adaptive conformal inference keep one-month-ahead intervals at their target coverage under the changes of 2024-2025, where a static rule does not?
+  FQ5: Which differences survive Diebold-Mariano tests with the Holm correction, against the seasonal naive rule and (F3) against every simple rule at horizons 1-3?
+  FQ6: What do the frozen forecasts for April 2026 - March 2027 say, and how will they be scored once published (F8)?
+
+stages:
+  24_fs_hierarchy:
+    title: Grouped hierarchy of monthly registered cases (national, 3 type groups, 25 departments, 75 cells), 2020-2025, and its audit
+    rq: [FQ0]
+    gpu: false
+    depends_on: [02_population_rates]
+    inputs:
+    - steps/02_population_rates/panel_states.parquet
+    outputs:
+    - steps/24_fs_hierarchy/hierarchy_counts.parquet
+    - steps/24_fs_hierarchy/summing_matrix.csv
+    - steps/24_fs_hierarchy/audit.yaml
+  25_fs_base_forecasts:
+    title: Rolling-origin base forecasts of every series (rules, exponential smoothing, pooled count GLM, global LightGBM)
+    rq: [FQ1]
+    gpu: false
+    depends_on: [24_fs_hierarchy]
+    inputs:
+    - steps/24_fs_hierarchy/hierarchy_counts.parquet
+    - steps/24_fs_hierarchy/summing_matrix.csv
+    outputs:
+    - steps/25_fs_base_forecasts/base_forecasts.npz
+    - steps/25_fs_base_forecasts/forecast_rows.parquet
+    - steps/25_fs_base_forecasts/fit_audit.csv
+  26_fs_foundation:
+    title: Zero-shot foundation models (Chronos-Bolt, Chronos-2) on the same origins; skipped and recorded when unavailable
+    rq: [FQ1]
+    gpu: optional
+    depends_on: [25_fs_base_forecasts]
+    inputs:
+    - steps/24_fs_hierarchy/hierarchy_counts.parquet
+    - steps/25_fs_base_forecasts/base_forecasts.npz
+    outputs:
+    - steps/26_fs_foundation/foundation_status.json
+  27_fs_evaluate:
+    title: Predictive paths, reconciliation, proper scores, interval coverage, 12-month totals and Diebold-Mariano tests
+    rq: [FQ1, FQ2, FQ3, FQ5]
+    gpu: false
+    depends_on: [25_fs_base_forecasts, 26_fs_foundation]
+    inputs:
+    - steps/25_fs_base_forecasts/base_forecasts.npz
+    - steps/26_fs_foundation/foundation_status.json
+    outputs:
+    - steps/27_fs_evaluate/scores_by_level.csv
+    - steps/27_fs_evaluate/scores_rows.parquet
+    - steps/27_fs_evaluate/totals_12m.csv
+    - steps/27_fs_evaluate/dm_tests.csv
+  28_fs_adaptive_calibration:
+    title: One-month-ahead intervals, static split conformal vs adaptive conformal inference, 2023-12 to 2025-11
+    rq: [FQ4]
+    gpu: false
+    depends_on: [25_fs_base_forecasts, 26_fs_foundation]
+    inputs:
+    - steps/25_fs_base_forecasts/base_forecasts.npz
+    - steps/26_fs_foundation/foundation_status.json
+    outputs:
+    - steps/28_fs_adaptive_calibration/aci_coverage.csv
+    - steps/28_fs_adaptive_calibration/aci_paths.parquet
+  29_fs_prospective:
+    title: Frozen prospective forecasts for April 2026 - March 2027 with SHA-256 of code, configuration and data (F8)
+    rq: [FQ6]
+    gpu: false
+    depends_on: [25_fs_base_forecasts, 26_fs_foundation, 27_fs_evaluate]
+    inputs:
+    - steps/25_fs_base_forecasts/base_forecasts.npz
+    - steps/26_fs_foundation/foundation_status.json
+    outputs:
+    - steps/29_fs_prospective/frozen_forecasts.parquet
+    - steps/29_fs_prospective/protocol_freeze.json
+    - steps/29_fs_prospective/PROSPECTIVE_PLAN.md
+  30_fs_report:
+    title: Figures (Fig18-, FigS19-), answers FQ0-FQ6 and the report of the forecasting-system extension
+    rq: [FQ0, FQ1, FQ2, FQ3, FQ4, FQ5, FQ6]
+    gpu: false
+    depends_on: [24_fs_hierarchy, 25_fs_base_forecasts, 26_fs_foundation, 27_fs_evaluate, 28_fs_adaptive_calibration, 29_fs_prospective]
+    inputs:
+    - steps/27_fs_evaluate/scores_by_level.csv
+    - steps/28_fs_adaptive_calibration/aci_coverage.csv
+    outputs:
+    - steps/30_fs_report/fsys_answers.yaml
+    - steps/30_fs_report/FORECAST_SYSTEM_REPORT.md

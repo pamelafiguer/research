@@ -1,0 +1,268 @@
+{
+  "stage": "05_cluster_competition",
+  "title": "Five clustering families and a quantile classification, explicit rules, metrics on fit, validation and test years",
+  "rq": [
+    "RQ2"
+  ],
+  "status": "ok",
+  "mode": "smoke",
+  "results_version": 4,
+  "started": "2026-11-26T22:01:30-05:00",
+  "finished": "2026-11-26T22:02:40-05:00",
+  "elapsed_s": 70.0,
+  "depends_on": [
+    {
+      "stage": "04_features_split",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:01:26-05:00",
+      "results_version": 4
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/04_features_split/features.parquet",
+      "bytes": 475654,
+      "sha256": "a56fd7ff31be03b943d962901fc236f58ec3d06f19b33b472471b477af8c7f30"
+    }
+  ],
+  "declared_outputs": [
+    "steps/05_cluster_competition/search.csv",
+    "steps/05_cluster_competition/comparison.csv",
+    "steps/05_cluster_competition/labels.parquet",
+    "steps/05_cluster_competition/selection.json",
+    "steps/05_cluster_competition/dbscan_grid.csv"
+  ],
+  "steps": [
+    {
+      "step": "kmeans",
+      "seconds": 8.903,
+      "status": "ok"
+    },
+    {
+      "step": "quantile baseline",
+      "seconds": 0.001,
+      "status": "ok"
+    },
+    {
+      "step": "gmm",
+      "seconds": 0.723,
+      "status": "ok"
+    },
+    {
+      "step": "ward",
+      "seconds": 12.672,
+      "status": "ok"
+    },
+    {
+      "step": "dbscan",
+      "seconds": 4.427,
+      "status": "ok"
+    },
+    {
+      "step": "kprototypes",
+      "seconds": 32.539,
+      "status": "ok"
+    },
+    {
+      "step": "comparison",
+      "seconds": 10.568,
+      "status": "ok"
+    },
+    {
+      "step": "labels",
+      "seconds": 0.037,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 0,
+    "items": [
+      {
+        "codigo": "CL-01",
+        "test": "labels align with the feature rows",
+        "estado": "PASA",
+        "detalle": ""
+      }
+    ]
+  },
+  "key_results": [
+    {
+      "key": "kmeans_k",
+      "value": 2,
+      "unit": "clusters",
+      "description": "K-Means clusters (max fit silhouette)",
+      "source": "steps/05_cluster_competition/comparison.csv",
+      "basis": "rates"
+    },
+    {
+      "key": "kmeans_sil_train",
+      "value": 0.29154254931262896,
+      "unit": "",
+      "description": "K-Means silhouette, train period",
+      "source": "steps/05_cluster_competition/comparison.csv",
+      "basis": "rates"
+    },
+    {
+      "key": "kmeans_sil_val",
+      "value": 0.36274077646340275,
+      "unit": "",
+      "description": "K-Means silhouette, validation period",
+      "source": "steps/05_cluster_competition/comparison.csv",
+      "basis": "rates"
+    },
+    {
+      "key": "kmeans_sil_test",
+      "value": 0.344244750960197,
+      "unit": "",
+      "description": "K-Means silhouette, test period",
+      "source": "steps/05_cluster_competition/comparison.csv",
+      "basis": "rates"
+    },
+    {
+      "key": "kmeans_high_share_pct",
+      "value": 39.86748343542943,
+      "unit": "%",
+      "description": "fit cells in the highest-load K-Means cluster",
+      "source": "steps/05_cluster_competition/selection.json"
+    },
+    {
+      "key": "kmeans_high_share_test_pct",
+      "value": 47.655583972719526,
+      "unit": "%",
+      "description": "2025 cells in the highest-load K-Means cluster",
+      "source": "steps/05_cluster_competition/selection.json"
+    },
+    {
+      "key": "gmm_k",
+      "value": 6,
+      "unit": "components",
+      "description": "GMM components (min BIC)",
+      "source": "steps/05_cluster_competition/search.csv",
+      "covariance": "diag"
+    },
+    {
+      "key": "validation_winner_silhouette",
+      "value": "kmeans",
+      "unit": "",
+      "description": "family with the best 2024 silhouette",
+      "source": "steps/05_cluster_competition/comparison.csv"
+    }
+  ],
+  "notes": [
+    "basis: rates - registered cases per 100,000 inhabitants (primary denominator present)",
+    "K-Means: silhouette -> k=2, DBI -> k=4, CH -> k=2",
+    "GMM BIC minimum on the border of the grid (k=6): the optimum may lie outside it",
+    "2024 (validation) winners: {'silhouette': 'kmeans', 'dbi': 'kprototypes', 'ch': 'kmeans'}"
+  ],
+  "artifacts": [
+    {
+      "path": "steps/05_cluster_competition/dbscan_grid.csv",
+      "description": "DBSCAN eps x min_samples grid on fit rows",
+      "bytes": 482,
+      "sha256": "3c2865c0757c9663b414622a21f0c973c9e12b9beabf7825b2565d6b3c372aea",
+      "rows": 9,
+      "columns": [
+        "eps",
+        "min_samples",
+        "clusters",
+        "noise_pct",
+        "silhouette"
+      ]
+    },
+    {
+      "path": "steps/05_cluster_competition/comparison.csv",
+      "description": "silhouette, Davies-Bouldin, Calinski-Harabasz and noise per family and period",
+      "bytes": 1467,
+      "sha256": "6e637047ed9665ffa55f79d54e4ce107730c1d543cd1cb808d90bdb86cf8dbff",
+      "rows": 18,
+      "columns": [
+        "algorithm",
+        "split",
+        "k",
+        "noise_pct",
+        "n",
+        "silhouette",
+        "dbi",
+        "ch"
+      ]
+    },
+    {
+      "path": "steps/05_cluster_competition/group_sizes.csv",
+      "description": "size of every group (noise = excluded) per family and period",
+      "bytes": 2280,
+      "sha256": "c49d8b8923b06b8bb02f2123fdf464d482aa71e38fc8e5fe9447f7dffb237017",
+      "rows": 49,
+      "columns": [
+        "algorithm",
+        "split",
+        "group",
+        "n",
+        "share_pct",
+        "excluded_noise"
+      ]
+    },
+    {
+      "path": "steps/05_cluster_competition/search.csv",
+      "description": "every configuration tried by each family",
+      "bytes": 1579,
+      "sha256": "06f7ded5b3819af4898066d0fc180d96e9682d0a853bfbaf448442909ed5506b",
+      "rows": 25,
+      "columns": [
+        "algorithm",
+        "k",
+        "param",
+        "inertia",
+        "train_silhouette",
+        "train_dbi",
+        "train_ch",
+        "imbalance",
+        "bic",
+        "cost"
+      ]
+    },
+    {
+      "path": "steps/05_cluster_competition/labels.parquet",
+      "description": "group label of every cell for each family (0 = lowest load)",
+      "bytes": 77616,
+      "sha256": "502befd83d1ddc8d219437c30b8d31714883bdc0e9a6d621cec1a3466926d627",
+      "rows": 10377,
+      "columns": [
+        "ROW",
+        "SPLIT",
+        "kmeans",
+        "quantile",
+        "gmm",
+        "ward",
+        "dbscan",
+        "kprototypes",
+        "HIGH"
+      ]
+    },
+    {
+      "path": "steps/05_cluster_competition/selection.json",
+      "description": "chosen configuration of each family and the primary model",
+      "bytes": 1275,
+      "sha256": "e90ac513c82e6f435402a075947dfb53aa0ddc1528f96bdb9f55d53864fc6766"
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 16,
+    "colab": false,
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "statsmodels": null,
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "error": null
+}

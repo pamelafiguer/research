@@ -1,0 +1,7 @@
+{
+  "absence_policy": "inferred_zero",
+  "note": "Absence within an inferred active modality is assumed zero, not officially confirmed. Strict-missing sensitivity is mandatory.",
+  "state_fit_end": "2020-12",
+  "clustering_universe": "observed cells; compare inclusion of assumed zeros in stage 08",
+  "forecast_universe": "eligible cells; strict missing sensitivity in stage 12"
+}

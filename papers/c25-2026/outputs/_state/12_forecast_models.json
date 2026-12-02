@@ -1,0 +1,10 @@
+{
+  "stage": "12_forecast_models",
+  "scheme": 3,
+  "key": "5c6ef97fbcf7eba96cabab3a5eb5071ac06aa26f5be5dd4ae8d54664c92635b0",
+  "mode": "full",
+  "results_version": 4,
+  "code_sha": "49d06c1c61503bf46f2975d408b559305a2a75ceccc8cdde4b9434e49cfa1a77",
+  "elapsed_s": 148.12,
+  "finished": "2026-11-30T01:38:47+00:00"
+}

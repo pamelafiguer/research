@@ -1,0 +1,257 @@
+{
+  "stage": "04_features_split",
+  "title": "Features for counts and rates, chronological split 2018-2023 / 2024 / 2025, training-only scaling and PCA",
+  "rq": [
+    "RQ0"
+  ],
+  "status": "ok",
+  "mode": "smoke",
+  "results_version": 4,
+  "started": "2026-11-26T22:01:25-05:00",
+  "finished": "2026-11-26T22:01:26-05:00",
+  "elapsed_s": 0.3,
+  "depends_on": [
+    {
+      "stage": "02_population_rates",
+      "status": "ok",
+      "mode": "smoke",
+      "finished": "2026-11-26T22:01:18-05:00",
+      "results_version": 5
+    }
+  ],
+  "inputs": [
+    {
+      "path": "steps/02_population_rates/panel_rates.parquet",
+      "bytes": 170719,
+      "sha256": "a96ee86c34f2744947a0b04dfd56a46f8ff0529ce2672ce3b187813b81b3a158"
+    }
+  ],
+  "declared_outputs": [
+    "steps/04_features_split/features.parquet",
+    "steps/04_features_split/scaler.json",
+    "steps/04_features_split/pca_variance.csv",
+    "steps/04_features_split/pca_loadings.csv",
+    "steps/04_features_split/pca_scores.parquet",
+    "steps/04_features_split/basis.json"
+  ],
+  "steps": [
+    {
+      "step": "basis",
+      "seconds": 0.008,
+      "status": "ok"
+    },
+    {
+      "step": "features",
+      "seconds": 0.143,
+      "status": "ok"
+    },
+    {
+      "step": "scaling",
+      "seconds": 0.054,
+      "status": "ok"
+    },
+    {
+      "step": "pca",
+      "seconds": 0.059,
+      "status": "ok"
+    }
+  ],
+  "checks": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "items": [
+      {
+        "codigo": "LEAK-01",
+        "test": "*_MAX features use fit years only",
+        "estado": "PASA",
+        "detalle": ""
+      },
+      {
+        "codigo": "LEAK-02",
+        "test": "scaler fitted on fit rows only",
+        "estado": "PASA",
+        "detalle": ""
+      }
+    ]
+  },
+  "key_results": [
+    {
+      "key": "basis",
+      "value": "rates",
+      "unit": "",
+      "description": "primary clustering basis",
+      "source": "steps/04_features_split/basis.json",
+      "rates_complete": true
+    },
+    {
+      "key": "excluded_cells",
+      "value": {
+        "zero": 5073,
+        "not_recorded": 3730,
+        "residual": 20
+      },
+      "unit": "cells",
+      "description": "cells excluded from clustering by state (2018-2025)",
+      "source": "steps/02_population_rates/panel_states.parquet"
+    },
+    {
+      "key": "n_train",
+      "value": 7999,
+      "unit": "cells",
+      "description": "observed cells in the train period",
+      "source": "steps/04_features_split/features.parquet"
+    },
+    {
+      "key": "n_validation",
+      "value": 1205,
+      "unit": "cells",
+      "description": "observed cells in the validation period",
+      "source": "steps/04_features_split/features.parquet"
+    },
+    {
+      "key": "n_test",
+      "value": 1173,
+      "unit": "cells",
+      "description": "observed cells in the test period",
+      "source": "steps/04_features_split/features.parquet"
+    },
+    {
+      "key": "n_cells_2018_2024",
+      "value": 9204,
+      "unit": "cells",
+      "description": "observed cells 2018-2024 (manuscript's training span)",
+      "source": "steps/04_features_split/features.parquet"
+    },
+    {
+      "key": "n_cells_2025",
+      "value": 1173,
+      "unit": "cells",
+      "description": "observed cells 2025",
+      "source": "steps/04_features_split/features.parquet"
+    },
+    {
+      "key": "pc1_pct",
+      "value": 38.67397999119207,
+      "unit": "%",
+      "description": "variance explained by PC1",
+      "source": "steps/04_features_split/pca_variance.csv",
+      "basis": "rates"
+    },
+    {
+      "key": "pc12_pct",
+      "value": 55.46948124645106,
+      "unit": "%",
+      "description": "variance explained by PC1 + PC2",
+      "source": "steps/04_features_split/pca_variance.csv",
+      "basis": "rates"
+    }
+  ],
+  "notes": [],
+  "artifacts": [
+    {
+      "path": "steps/04_features_split/basis.json",
+      "description": "primary clustering basis of this run and whether rates are complete",
+      "bytes": 223,
+      "sha256": "bf71a80316d37ac05de3efcccfa908b415db01fb332eccaad66b121ab7955da1"
+    },
+    {
+      "path": "steps/04_features_split/scaler.json",
+      "description": "standardisation parameters (fit rows)",
+      "bytes": 847,
+      "sha256": "6da3a1fd1858f917dfb240ce03b04afef44a2947ebde7193d00e91ea3359dcaa"
+    },
+    {
+      "path": "steps/04_features_split/features.parquet",
+      "description": "clustering features (raw and Z_) with split, LOAD and ROW",
+      "bytes": 475654,
+      "sha256": "a56fd7ff31be03b943d962901fc236f58ec3d06f19b33b472471b477af8c7f30",
+      "rows": 10377,
+      "columns": [
+        "REGION",
+        "MODALIDAD",
+        "YEAR",
+        "MONTH",
+        "TOTAL_CASOS",
+        "NUM_REGISTROS",
+        "PROM_CASOS",
+        "MAX_CASOS",
+        "ZERO_INFERRED",
+        "DATE",
+        "POP",
+        "TASA_100K",
+        "SPLIT",
+        "LOG_CASOS",
+        "MES_SIN",
+        "MES_COS",
+        "LOG_CASOS_MAX",
+        "TASA_MAX",
+        "LOAD",
+        "ROW",
+        "Z_LOG_CASOS",
+        "Z_LOG_CASOS_MAX",
+        "Z_MES_COS",
+        "Z_MES_SIN",
+        "Z_NUM_REGISTROS",
+        "Z_TASA_100K",
+        "Z_TASA_MAX",
+        "Z_YEAR"
+      ]
+    },
+    {
+      "path": "steps/04_features_split/pca_variance.csv",
+      "description": "variance explained by each component (rates basis, fit rows)",
+      "bytes": 275,
+      "sha256": "727de39702b404bbcd538db00917a2b4fa9826b1ecd79cf9a6453fda016c07ef",
+      "rows": 6,
+      "columns": [
+        "component",
+        "explained_pct",
+        "cumulative_pct"
+      ]
+    },
+    {
+      "path": "steps/04_features_split/pca_loadings.csv",
+      "description": "loadings of the first three components",
+      "bytes": 436,
+      "sha256": "8ad7dacf561a3c646322129b1f1e6c9aaa34266c5f14f1976c52fa46f576df76",
+      "rows": 6,
+      "columns": [
+        "feature",
+        "PC1",
+        "PC2",
+        "PC3"
+      ]
+    },
+    {
+      "path": "steps/04_features_split/pca_scores.parquet",
+      "description": "PC1 and PC2 scores of every cell",
+      "bytes": 264973,
+      "sha256": "5497edee9a753f6fab790f28ac94d0e9c347636070a33d996031b6b3b78f234c",
+      "rows": 10377,
+      "columns": [
+        "ROW",
+        "SPLIT",
+        "PC1",
+        "PC2"
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_count": 16,
+    "colab": false,
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1",
+    "lightgbm": "4.6.0",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "statsmodels": null,
+    "matplotlib": "3.11.2",
+    "pyarrow": "26.0.1"
+  },
+  "error": null
+}

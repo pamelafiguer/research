@@ -1,0 +1,10 @@
+{
+  "stage": "22_divergence_sensitivity",
+  "scheme": 3,
+  "key": "25a2e718f7a3616613f39ffd0e3eec3ae38df5c744cf1d649c45662d436c8a78",
+  "mode": "full",
+  "results_version": 2,
+  "code_sha": "badcf7cb5d96d2e27b860ab9676b4ad20a01baf313742b5046d00e5d5ac383ae",
+  "elapsed_s": 17.66,
+  "finished": "2026-11-30T01:44:50+00:00"
+}

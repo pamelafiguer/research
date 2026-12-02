@@ -1,0 +1,18 @@
+{
+  "target": "HIGH: the real label of the primary K-Means model (observation 7)",
+  "features": [
+    "TASA_100K",
+    "TASA_MAX",
+    "NUM_REGISTROS",
+    "MES_SIN",
+    "MES_COS",
+    "YEAR",
+    "REGION_CODE",
+    "MODALIDAD_CODE"
+  ],
+  "basis": "rates",
+  "fidelity_train_pct": 99.96249531191398,
+  "fidelity_2024_pct": 99.5850622406639,
+  "fidelity_val_pct": 98.12446717817562,
+  "note": "fit fidelity is in-sample; 2024 and 2025 are later years the surrogate never saw"
+}
